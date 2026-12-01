@@ -11,24 +11,24 @@ interface ICapability {
 
 const CAPABILITIES: ICapability[] = [
   {
-    icon: "document",
-    label: "Capture",
-    text: "Notes, files, and recordings land as atoms.",
-  },
-  {
-    icon: "cube",
-    label: "Organize",
-    text: "Neurons group atoms by project or topic.",
+    icon: "microphone",
+    label: "Record & Transcribe",
+    text: "Live English & Burmese speech turns into searchable text.",
   },
   {
     icon: "sparkles",
-    label: "Ask",
-    text: "Chat with any atom, neuron, or everything.",
+    label: "Instant Summaries",
+    text: "Decisions, key points, and next steps ready when you stop.",
   },
   {
-    icon: "microphone",
-    label: "Transcribe",
-    text: "Live meeting audio becomes searchable text.",
+    icon: "cube",
+    label: "Organize in Molecules",
+    text: "Group related atoms by project, client, or team.",
+  },
+  {
+    icon: "document",
+    label: "Ask Across Everything",
+    text: "Get grounded answers from one meeting or a whole molecule.",
   },
 ];
 

@@ -13,6 +13,7 @@ export interface ILandingNavProps {
 
 const NAV_ITEMS = [
   { label: "Features", href: "#Features" },
+  { label: "Pricing", href: "#Pricing" },
   { label: "Platforms", href: "#Platforms" },
   { label: "FAQ", href: "#FAQ" },
   { label: "Support", href: "#Support" },
@@ -75,7 +76,7 @@ export const LandingNav: React.FC<ILandingNavProps> = ({
         full ? "px-5! py-2!" : "py-1.5! px-4! text-xs!"
       }`}
     >
-      Open app
+      Start free
     </Button>
   );
 

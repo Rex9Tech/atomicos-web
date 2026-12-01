@@ -2,6 +2,8 @@
 
 import React from "react";
 import { iconsLib } from "../../../assets";
+import { Button, ButtonVariants, ComponentSizes } from "../../../design";
+import { useOpenApp } from "../helpers";
 
 interface IFlowStep {
   icon: keyof typeof iconsLib;
@@ -30,8 +32,10 @@ const FLOW_STEPS: IFlowStep[] = [
 ];
 
 export const MeetingFlow: React.FC = () => {
+  const openApp = useOpenApp();
+
   return (
-    <section className="py-12 sm:py-16">
+    <section id="HowItWorks" className="py-12 sm:py-16 scroll-mt-24">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         {/* Visual: the record to summary flow */}
         <div className="lg:col-span-6 order-2 lg:order-1">
@@ -81,6 +85,17 @@ export const MeetingFlow: React.FC = () => {
             meeting ends, the recording, transcript, and AI summary stay
             together as one atom you can revisit, search, or ask about later.
           </p>
+          <div className="pt-2">
+            <Button
+              variant={ButtonVariants.PRIMARY}
+              size={ComponentSizes.MD}
+              onClick={openApp}
+              className="bg-primary! border-primary! text-primary-content! font-bold px-6! shadow-[0_6px_26px_rgba(var(--color-primary-rgb),0.25)] hover:bg-primary-dark! hover:border-primary-dark! hover:text-white!"
+            >
+              Try it on your next meeting
+              <iconsLib.arrowRight className="w-4 h-4 ml-2" />
+            </Button>
+          </div>
         </div>
       </div>
     </section>
