@@ -20,6 +20,7 @@ export interface IAdminFeedback {
   category: AdminFeedbackCategory | string;
   priority: AdminFeedbackPriority | string;
   status: AdminFeedbackStatus | string;
+  featured?: boolean;
   platform?: string | null;
   version_id?: string | null;
   version_code?: string | null;
@@ -42,6 +43,7 @@ export interface IUpdateFeedbackPayload {
   category?: string;
   priority?: string;
   admin_notes?: string;
+  featured?: boolean;
 }
 
 export interface IAdminFeedbackFilters {
@@ -52,6 +54,7 @@ export interface IAdminFeedbackFilters {
   priority?: string;
   platform?: string;
   user_id?: string;
+  featured?: boolean;
   sort_by?: string;
   sort_order?: TSortOrder;
 }

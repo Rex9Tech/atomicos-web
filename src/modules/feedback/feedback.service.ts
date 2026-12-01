@@ -23,6 +23,18 @@ export class FeedbackService {
   }
 
   /**
+   * Public: Get admin-curated featured feedbacks for landing page
+   */
+  async getFeaturedFeedbacks(
+    params?: Pick<IFeedbackListParams, "page" | "limit">,
+  ): Promise<IApiResponse<IApiEnvelope<IJsonApiResource<IFeedback>[]>>> {
+    return await api.get<IJsonApiResource<IFeedback>[]>(
+      AppRoutes.server.public.FEEDBACKS_FEATURED,
+      params,
+    );
+  }
+
+  /**
    * Get authenticated user's feedback history
    */
   async getMyFeedbacks(

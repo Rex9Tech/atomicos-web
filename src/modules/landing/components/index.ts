@@ -8,6 +8,7 @@ export { FeatureBento } from "./FeatureBento";
 export { MeetingFlow } from "./MeetingFlow";
 export { PlatformsSection } from "./PlatformsSection";
 export { PricingPreviewSection } from "./PricingPreviewSection";
+export { FeedbackSection } from "./FeedbackSection";
 export { SupportCta } from "./SupportCta";
 export { LegalLayout } from "./LegalLayout";
 export { FaqSection, GENERAL_FAQS, COMPARISON_FAQS } from "./FaqSection";

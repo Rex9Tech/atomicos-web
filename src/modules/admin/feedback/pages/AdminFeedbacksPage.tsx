@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import AppRoutes from "../../../../AppRoutes";
 import { useLoading } from "../../../../contexts/LoadingContext";
+import { useToast } from "../../../../contexts/ToastContext";
 import {
   useDocumentTitle,
   usePermissions,
@@ -14,11 +15,13 @@ import type { IApiPagination } from "../../../../models";
 import { iconsLib } from "../../../../assets";
 import {
   Button,
+  ComponentSizes,
   Dropdown,
   DropdownSizes,
   getCategoryBadgeVariant,
   getPriorityBadgeVariant,
   StatusBadge,
+  Toggle,
 } from "../../../../design";
 import { ButtonTypes, ButtonVariants } from "../../../../design/constants";
 import { DateTime, DateTimeFormats } from "../../../../design";
@@ -50,11 +53,13 @@ export const AdminFeedbacksPage: React.FC = () => {
   useDocumentTitle(`${t(AppLocales.Admin.Feedback.Title)} | Admin`);
 
   const navigate = useNavigate();
+  const toast = useToast();
   const [searchParams, setSearchParams] = useSearchParams();
   const page = parseInt(searchParams.get("page") || "1", 10);
   const statusFilter = searchParams.get("status") || "";
   const categoryFilter = searchParams.get("category") || "";
   const priorityFilter = searchParams.get("priority") || "";
+  const featuredFilter = searchParams.get("featured") || "";
 
   const { sortBy, sortOrder, handleSort } = useSort({
     defaultSortBy: ADMIN_FEEDBACK_SORT_KEYS.CREATED_AT,
@@ -67,6 +72,7 @@ export const AdminFeedbacksPage: React.FC = () => {
   const [feedbacks, setFeedbacks] = useState<IAdminFeedback[]>([]);
   const [pagination, setPagination] = useState<IApiPagination | null>(null);
   const [error, setError] = useState("");
+  const [togglingIds, setTogglingIds] = useState<Record<string, boolean>>({});
 
   const updateFilters = useCallback(
     (updates: {
@@ -74,6 +80,7 @@ export const AdminFeedbacksPage: React.FC = () => {
       status?: string;
       category?: string;
       priority?: string;
+      featured?: string;
     }) => {
       setSearchParams(
         (prev) => {
@@ -94,12 +101,48 @@ export const AdminFeedbacksPage: React.FC = () => {
             if (updates.priority) next.set("priority", updates.priority);
             else next.delete("priority");
           }
+          if (updates.featured !== undefined) {
+            if (updates.featured) next.set("featured", updates.featured);
+            else next.delete("featured");
+          }
           return next;
         },
         { replace: true },
       );
     },
     [setSearchParams],
+  );
+
+  const handleToggleFeatured = useCallback(
+    async (item: IAdminFeedback, nextFeatured: boolean) => {
+      setTogglingIds((prev) => ({ ...prev, [item.id]: true }));
+      const result = await Admin.FeedbackController.updateFeedback(item.id, {
+        featured: nextFeatured,
+      });
+      setTogglingIds((prev) => {
+        const next = { ...prev };
+        delete next[item.id];
+        return next;
+      });
+
+      if (result.success) {
+        setFeedbacks((prev) =>
+          prev.map((row) =>
+            row.id === item.id ? { ...row, featured: nextFeatured } : row,
+          ),
+        );
+        toast.success(
+          nextFeatured
+            ? "Feedback featured on public landing page."
+            : "Feedback removed from public landing page.",
+        );
+      } else {
+        toast.error(
+          result.error || t(AppLocales.Admin.Feedback.Errors.UpdateStatusFailed),
+        );
+      }
+    },
+    [toast, t],
   );
 
   const loadFeedbacks = useCallback(async () => {
@@ -114,6 +157,12 @@ export const AdminFeedbacksPage: React.FC = () => {
       status: statusFilter || undefined,
       category: categoryFilter || undefined,
       priority: priorityFilter || undefined,
+      featured:
+        featuredFilter === "true"
+          ? true
+          : featuredFilter === "false"
+            ? false
+            : undefined,
       sort_by: sortBy,
       sort_order: sortOrder,
     });
@@ -134,6 +183,7 @@ export const AdminFeedbacksPage: React.FC = () => {
     statusFilter,
     categoryFilter,
     priorityFilter,
+    featuredFilter,
     setLoading,
     sortBy,
     sortOrder,
@@ -238,6 +288,24 @@ export const AdminFeedbacksPage: React.FC = () => {
         ),
       },
       {
+        key: ADMIN_FEEDBACK_TABLE_KEYS.FEATURED,
+        header: "Web Featured",
+        className: "text-center",
+        render: (item) => (
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="inline-flex items-center justify-center"
+          >
+            <Toggle
+              size={ComponentSizes.SM}
+              checked={item.featured === true}
+              disabled={Boolean(togglingIds[item.id])}
+              onCheckedChange={(checked) => void handleToggleFeatured(item, checked)}
+            />
+          </div>
+        ),
+      },
+      {
         key: ADMIN_FEEDBACK_TABLE_KEYS.CREATED_AT,
         header: t(AppLocales.Admin.Common.Table.CreatedAt),
         sortKey: ADMIN_FEEDBACK_SORT_KEYS.CREATED_AT,
@@ -247,7 +315,7 @@ export const AdminFeedbacksPage: React.FC = () => {
         ),
       },
     ],
-    [navigate, t],
+    [handleToggleFeatured, navigate, t, togglingIds],
   );
 
   return (
@@ -348,6 +416,19 @@ export const AdminFeedbacksPage: React.FC = () => {
                 value: ADMIN_FEEDBACK_PRIORITY.LOW,
                 label: t(AppLocales.Admin.Feedback.Filters.Low),
               },
+            ]}
+          />
+        </div>
+
+        <div className="w-full sm:w-48">
+          <Dropdown
+            size={DropdownSizes.MD}
+            value={featuredFilter}
+            onValueChange={(val) => updateFilters({ featured: val, page: 1 })}
+            options={[
+              { value: "", label: "All visibility" },
+              { value: "true", label: "Featured on web" },
+              { value: "false", label: "Not featured" },
             ]}
           />
         </div>

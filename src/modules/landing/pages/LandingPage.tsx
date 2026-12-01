@@ -9,6 +9,7 @@ import {
   MeetingFlow,
   PlatformsSection,
   PricingPreviewSection,
+  FeedbackSection,
   FaqSection,
   SupportCta,
   LandingFooter,
@@ -19,7 +20,15 @@ export interface ILandingPageProps {
   hideEnter?: boolean;
 }
 
-const SECTION_IDS = ["Home", "Features", "Pricing", "Platforms", "FAQ", "Support"];
+const SECTION_IDS = [
+  "Home",
+  "Features",
+  "Pricing",
+  "Platforms",
+  "Feedback",
+  "FAQ",
+  "Support",
+];
 
 export const LandingPage: React.FC<ILandingPageProps> = ({ hideEnter }) => {
   const [activeSection, setActiveSection] = useState("#Home");
@@ -104,6 +113,7 @@ export const LandingPage: React.FC<ILandingPageProps> = ({ hideEnter }) => {
           <MeetingFlow />
           <PricingPreviewSection />
           <PlatformsSection />
+          <FeedbackSection />
           <FaqSection variant="general" className="my-8" />
           <SupportCta />
           <LandingFooter activePage="home" />

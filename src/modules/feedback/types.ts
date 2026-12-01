@@ -12,6 +12,7 @@ export interface IFeedback {
   category: TFeedbackCategory;
   priority: TFeedbackPriority;
   status: TFeedbackStatus;
+  featured?: boolean;
   platform: string;
   app_version?: string | null;
   os?: string | null;
@@ -45,6 +46,7 @@ export interface IUpdateAdminFeedbackRequest {
   category?: TFeedbackCategory;
   priority?: TFeedbackPriority;
   admin_notes?: string;
+  featured?: boolean;
 }
 
 export interface IFeedbackListParams extends Record<string, unknown> {
@@ -55,4 +57,5 @@ export interface IFeedbackListParams extends Record<string, unknown> {
   priority?: TFeedbackPriority;
   platform?: string;
   user_id?: string;
+  featured?: boolean;
 }

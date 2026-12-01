@@ -15,6 +15,7 @@ const NAV_ITEMS = [
   { label: "Features", href: "#Features" },
   { label: "Pricing", href: "#Pricing" },
   { label: "Platforms", href: "#Platforms" },
+  { label: "Feedback", href: "#Feedback" },
   { label: "FAQ", href: "#FAQ" },
   { label: "Support", href: "#Support" },
 ];

@@ -11,6 +11,7 @@ import {
   Dropdown,
   StatusBadge,
   TextArea,
+  Toggle,
 } from "../../../../design/components";
 import {
   BadgeVariants,
@@ -45,6 +46,7 @@ export const AdminFeedbackDetailPage: React.FC = () => {
     ADMIN_FEEDBACK_PRIORITY.MEDIUM,
   );
   const [adminNotes, setAdminNotes] = useState<string>("");
+  const [featured, setFeatured] = useState<boolean>(false);
   const [error, setError] = useState("");
   const [alertMessage, setAlertMessage] = useState("");
 
@@ -109,6 +111,7 @@ export const AdminFeedbackDetailPage: React.FC = () => {
         setStatus(result.feedback.status || ADMIN_FEEDBACK_STATUS.NEW);
         setPriority(result.feedback.priority || ADMIN_FEEDBACK_PRIORITY.MEDIUM);
         setAdminNotes(result.feedback.admin_notes || "");
+        setFeatured(result.feedback.featured === true);
       } else {
         setError(
           result.error || t(AppLocales.Admin.Feedback.Errors.LoadListFailed),
@@ -129,6 +132,7 @@ export const AdminFeedbackDetailPage: React.FC = () => {
       status,
       priority,
       admin_notes: adminNotes,
+      featured,
     });
     setLoading(false, { overlay: false });
 
@@ -276,6 +280,21 @@ export const AdminFeedbackDetailPage: React.FC = () => {
                     onValueChange={(val) => setPriority(val)}
                     options={priorityOptions}
                     size={DropdownSizes.MD}
+                  />
+                </div>
+
+                <div className="rounded-lg border border-base-200 bg-base-200/40 p-4 flex items-center justify-between gap-4">
+                  <div>
+                    <div className="text-sm font-semibold text-base-content">
+                      Show on public landing page
+                    </div>
+                    <div className="text-xs text-base-content/60">
+                      Feature this user feedback in the public reviews section on the web landing page.
+                    </div>
+                  </div>
+                  <Toggle
+                    checked={featured}
+                    onCheckedChange={setFeatured}
                   />
                 </div>
 

@@ -106,6 +106,15 @@ export class FeedbackController {
   }
 
   /**
+   * Public: fetch admin-curated featured feedbacks for the landing page
+   */
+  static async getFeaturedFeedbacks(limit = 6): Promise<IFeedback[]> {
+    const response = await feedbackService.getFeaturedFeedbacks({ limit });
+    const parsed = parsePagyList<IFeedback>(response);
+    return parsed.records;
+  }
+
+  /**
    * Admin: fetch paginated feedbacks
    */
   static async getAdminFeedbacks(params?: IFeedbackListParams) {

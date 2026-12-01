@@ -138,6 +138,7 @@ class AppRoutes {
 
       // Feedback
       FEEDBACK: AppRoutes.api("/feedbacks"), // POST
+      FEEDBACKS_FEATURED: AppRoutes.api("/feedbacks/featured"), // GET (Public curated testimonials)
     },
 
     protected: {

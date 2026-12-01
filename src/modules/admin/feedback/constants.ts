@@ -38,6 +38,7 @@ export const ADMIN_FEEDBACK_TABLE_HEADERS = {
   USER: "User",
   STATUS: "Status",
   PRIORITY: "Priority",
+  FEATURED: "Web Featured",
   CREATED_AT: "Received",
 } as const;
 
@@ -47,6 +48,7 @@ export const ADMIN_FEEDBACK_TABLE_KEYS = {
   USER: "user",
   STATUS: "status",
   PRIORITY: "priority",
+  FEATURED: "featured",
   CREATED_AT: "created_at",
   ACTIONS: "actions",
 } as const;
