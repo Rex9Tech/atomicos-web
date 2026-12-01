@@ -113,3 +113,19 @@ export interface IAdminCreditSummary {
   spend_by_source: Record<string, number>;
   grant_by_source: Record<string, number>;
 }
+
+export interface IAdminCreditSettings {
+  id?: string;
+  free_credits_enabled: boolean;
+  free_credits_amount: number;
+  ios_store_url?: string | null;
+  android_store_url?: string | null;
+  updated_at?: string;
+}
+
+export interface IUpdateCreditSettingsPayload {
+  free_credits_enabled?: boolean;
+  free_credits_amount?: number;
+  ios_store_url?: string | null;
+  android_store_url?: string | null;
+}

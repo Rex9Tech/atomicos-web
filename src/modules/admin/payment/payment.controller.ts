@@ -4,6 +4,7 @@ import PaymentService from "./payment.service";
 import type {
   IAdminCouponFilters,
   IAdminCreditFilters,
+  IAdminCreditSettings,
   IAdminCreditTransaction,
   IAdminPurchase,
   IAdminPurchaseFilters,
@@ -12,6 +13,7 @@ import type {
   IAdminUserCouponFilters,
   IBatchCreateCouponPayload,
   ICreateCouponPayload,
+  IUpdateCreditSettingsPayload,
 } from "./types";
 import type { ICoupon, IUserCoupon } from "../../payment/types";
 
@@ -268,6 +270,31 @@ class PaymentController {
       : {
           success: false as const,
           error: getApiError(response, "Failed to load credit summary"),
+        };
+  }
+
+  async getCreditSettings() {
+    const response = await PaymentService.getCreditSettings();
+    const body = response.data?.data;
+    return response.data?.status?.success && body
+      ? { success: true as const, settings: body as IAdminCreditSettings }
+      : {
+          success: false as const,
+          error: getApiError(response, "Failed to load credit promotion settings"),
+        };
+  }
+
+  async updateCreditSettings(payload: IUpdateCreditSettingsPayload) {
+    const response = await PaymentService.updateCreditSettings(payload);
+    const body = response.data?.data;
+    return response.data?.status?.success && body
+      ? { success: true as const, settings: body as IAdminCreditSettings }
+      : {
+          success: false as const,
+          error: getApiError(
+            response,
+            "Failed to update credit promotion settings",
+          ),
         };
   }
 }

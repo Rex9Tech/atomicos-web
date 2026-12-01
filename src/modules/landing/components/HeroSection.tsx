@@ -3,7 +3,8 @@
 import React, { useState } from "react";
 import { iconsLib } from "../../../assets";
 import { Button, ButtonVariants, ComponentSizes } from "../../../design";
-import { useOpenApp } from "../helpers";
+import { useOpenApp, usePublicSettings } from "../helpers";
+import { StoreBadges } from "./StoreBadges";
 
 const TURNS = [
   {
@@ -55,13 +56,6 @@ const DEMO_PROMPTS: IDemoPrompt[] = [
     question: "Draft a 1-line team update",
     answer: "Hi team — we're launching the $8/mo annual plan Friday; changelog & support brief coming shortly.",
   },
-];
-
-const HERO_TRUST_SIGNALS = [
-  "Free credits on signup",
-  "No credit card required",
-  "English & Burmese",
-  "Google Calendar sync",
 ];
 
 /**
@@ -219,6 +213,21 @@ const ProductShowcase: React.FC = () => {
 
 export const HeroSection: React.FC = () => {
   const openApp = useOpenApp();
+  const { hasFreeCreditsPromo, freeCreditsAmount } = usePublicSettings();
+
+  const trustSignals = hasFreeCreditsPromo
+    ? [
+        `${freeCreditsAmount.toLocaleString()} free credits on signup`,
+        "No credit card required",
+        "English & Burmese",
+        "Google Calendar sync",
+      ]
+    : [
+        "Instant workspace setup",
+        "No credit card required",
+        "English & Burmese",
+        "Google Calendar sync",
+      ];
 
   return (
     <section
@@ -228,11 +237,21 @@ export const HeroSection: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
         {/* Copy */}
         <div className="lg:col-span-6 text-center lg:text-left space-y-6">
-          <div className="al-enter al-chip">
-            <iconsLib.sparkles className="w-4 h-4 text-primary" />
-            <span className="text-xs font-bold tracking-[0.14em] uppercase">
-              AI Meeting &amp; Knowledge Workspace
-            </span>
+          <div className="al-enter flex flex-wrap items-center justify-center lg:justify-start gap-2">
+            <div className="al-chip">
+              <iconsLib.sparkles className="w-4 h-4 text-primary" />
+              <span className="text-xs font-bold tracking-[0.14em] uppercase">
+                AI Meeting &amp; Knowledge Workspace
+              </span>
+            </div>
+            {hasFreeCreditsPromo && (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/15 border border-primary/35 px-3 py-1 text-xs font-bold text-primary">
+                <span>🎁</span>
+                <span>
+                  {freeCreditsAmount.toLocaleString()} free credits for new users
+                </span>
+              </span>
+            )}
           </div>
 
           <h1 className="al-enter al-enter-delay-1 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.06]">
@@ -255,9 +274,11 @@ export const HeroSection: React.FC = () => {
               variant={ButtonVariants.PRIMARY}
               size={ComponentSizes.LG}
               onClick={openApp}
-              className="w-full sm:w-auto bg-primary! border-primary! text-primary-content! font-bold px-7! shadow-[0_6px_30px_rgba(var(--color-primary-rgb),0.3)] hover:bg-primary-dark! hover:border-primary-dark! hover:text-white!"
+              className="w-full sm:w-auto rounded-full! bg-primary! border-primary! text-primary-content! font-bold px-7! shadow-[0_6px_30px_rgba(var(--color-primary-rgb),0.3)] hover:bg-primary-dark! hover:border-primary-dark! hover:text-white!"
             >
-              Start free now
+              {hasFreeCreditsPromo
+                ? `Claim ${freeCreditsAmount.toLocaleString()} free credits`
+                : "Start free now"}
               <iconsLib.arrowRight className="w-4 h-4 ml-2" />
             </Button>
 
@@ -271,15 +292,21 @@ export const HeroSection: React.FC = () => {
                   .getElementById("HowItWorks")
                   ?.scrollIntoView({ behavior: "smooth" });
               }}
-              className="w-full sm:w-auto bg-glass-card! border! border-glass-border! font-semibold px-7! hover:bg-glass-card-hover! hover:border-glass-border-hover!"
+              className="w-full sm:w-auto rounded-full! bg-glass-card! border! border-glass-border! font-semibold px-7! hover:bg-glass-card-hover! hover:border-glass-border-hover!"
             >
               See how it works
             </Button>
           </div>
 
+          {/* App Store & Google Play frosted-glass pill badges */}
+          <StoreBadges
+            size="md"
+            className="al-enter al-enter-delay-3 justify-center lg:justify-start pt-1"
+          />
+
           {/* Friction-reducing trust strip */}
           <div className="al-enter al-enter-delay-3 flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 pt-1 text-xs text-base-content/70">
-            {HERO_TRUST_SIGNALS.map((signal) => (
+            {trustSignals.map((signal) => (
               <span key={signal} className="inline-flex items-center gap-1.5">
                 <iconsLib.check className="w-3.5 h-3.5 text-primary shrink-0" />
                 {signal}

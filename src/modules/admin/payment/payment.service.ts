@@ -9,6 +9,7 @@ import type { ICoupon, IUserCoupon } from "../../payment/types";
 import type {
   IAdminCouponFilters,
   IAdminCreditFilters,
+  IAdminCreditSettings,
   IAdminCreditSummary,
   IAdminCreditTransaction,
   IAdminPurchase,
@@ -18,6 +19,7 @@ import type {
   IAdminUserCouponFilters,
   IBatchCreateCouponPayload,
   ICreateCouponPayload,
+  IUpdateCreditSettingsPayload,
 } from "./types";
 
 class PaymentService {
@@ -214,6 +216,21 @@ class PaymentService {
 
   getCreditSummary(): Promise<IApiResponse<IApiEnvelope<IAdminCreditSummary>>> {
     return api.get(AppRoutes.server.protected.admin.PAYMENT_CREDITS_SUMMARY);
+  }
+
+  getCreditSettings(): Promise<
+    IApiResponse<IApiEnvelope<IAdminCreditSettings>>
+  > {
+    return api.get(AppRoutes.server.protected.admin.PAYMENT_CREDITS_SETTINGS);
+  }
+
+  updateCreditSettings(
+    payload: IUpdateCreditSettingsPayload,
+  ): Promise<IApiResponse<IApiEnvelope<IAdminCreditSettings>>> {
+    return api.put(
+      AppRoutes.server.protected.admin.PAYMENT_CREDITS_SETTINGS,
+      payload,
+    );
   }
 }
 

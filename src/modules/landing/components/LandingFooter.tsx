@@ -5,6 +5,7 @@ import { brand, iconsLib } from "../../../assets";
 import { Asset, TextLink } from "../../../design";
 import AppRoutes from "../../../AppRoutes";
 import { LANDING_DATA } from "../constants";
+import { StoreBadges } from "./StoreBadges";
 
 export type LandingFooterPage = "home" | "vs" | "privacy" | "terms";
 
@@ -41,7 +42,7 @@ export const LandingFooter: React.FC<ILandingFooterProps> = ({
           </div>
           <p className="text-xs text-base-content/50 text-center max-w-md leading-relaxed">
             The AI workspace for your notes, meetings, and files. Capture atoms,
-            organize with neurons, ask anything.
+            organize with molecules, ask anything.
           </p>
         </div>
 
@@ -77,18 +78,22 @@ export const LandingFooter: React.FC<ILandingFooterProps> = ({
           </TextLink>
         </div>
 
-        {/* Contact + Copyright */}
-        <div className="text-center space-y-2">
-          <a
-            href={`mailto:${LANDING_DATA.supportEmail}`}
-            className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline font-semibold"
-          >
-            <iconsLib.mail className="w-3.5 h-3.5" />
-            {LANDING_DATA.supportEmail}
-          </a>
-          <p className="text-xs text-base-content/55">
-            © {new Date().getFullYear()} AtomicOS. All rights reserved.
-          </p>
+        {/* Bottom bar: Contact + Copyright + Store Badges */}
+        <div className="pt-4 border-t border-glass-border flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="text-center sm:text-left space-y-1">
+            <a
+              href={`mailto:${LANDING_DATA.supportEmail}`}
+              className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline font-semibold"
+            >
+              <iconsLib.mail className="w-3.5 h-3.5" />
+              {LANDING_DATA.supportEmail}
+            </a>
+            <p className="text-xs text-base-content/55">
+              © {new Date().getFullYear()} AtomicOS. All rights reserved.
+            </p>
+          </div>
+
+          <StoreBadges size="sm" className="justify-center sm:justify-end" />
         </div>
       </footer>
     </div>

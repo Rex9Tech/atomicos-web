@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { brand, iconsLib } from "../../../assets";
 import { Asset, Button, ButtonVariants, ComponentSizes, TextLink } from "../../../design";
-import { isRex9LandingDomain, useOpenApp } from "../helpers";
+import { isRex9LandingDomain, useOpenApp, usePublicSettings } from "../helpers";
 
 export interface ILandingNavProps {
   activeSection?: string;
@@ -26,6 +26,7 @@ export const LandingNav: React.FC<ILandingNavProps> = ({
   hideEnter,
 }) => {
   const openApp = useOpenApp();
+  const { hasFreeCreditsPromo, freeCreditsAmount } = usePublicSettings();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const shouldHideEnter = hideEnter ?? isRex9LandingDomain();
 
@@ -73,11 +74,15 @@ export const LandingNav: React.FC<ILandingNavProps> = ({
       variant={ButtonVariants.PRIMARY}
       size={ComponentSizes.SM}
       onClick={handleOpenApp}
-      className={`bg-primary! border-primary! text-primary-content! font-bold hover:bg-primary-dark! hover:border-primary-dark! hover:text-white! shadow-[0_0_16px_rgba(var(--color-primary-rgb),0.3)] ${
-        full ? "px-5! py-2!" : "py-1.5! px-4! text-xs!"
+      className={`rounded-full! bg-primary! border-primary! text-primary-content! font-bold hover:bg-primary-dark! hover:border-primary-dark! hover:text-white! shadow-[0_0_18px_rgba(var(--color-primary-rgb),0.35)] ${
+        full ? "px-5! py-2!" : "py-1.5! px-3.5! text-xs!"
       }`}
     >
-      Start free
+      {hasFreeCreditsPromo
+        ? full
+          ? `Get ${freeCreditsAmount.toLocaleString()} Free Credits`
+          : `${freeCreditsAmount.toLocaleString()} Free`
+        : "Start free"}
     </Button>
   );
 

@@ -139,6 +139,9 @@ class AppRoutes {
       // Feedback
       FEEDBACK: AppRoutes.api("/feedbacks"), // POST
       FEEDBACKS_FEATURED: AppRoutes.api("/feedbacks/featured"), // GET (Public curated testimonials)
+
+      // Public app settings (free credits promotion, store links)
+      PUBLIC_SETTINGS: AppRoutes.api("/settings/public"), // GET
     },
 
     protected: {
@@ -291,6 +294,7 @@ class AppRoutes {
         PAYMENT_USER_COUPONS: AppRoutes.adminApi("/payment/user_coupons"), // GET
         PAYMENT_CREDITS: AppRoutes.adminApi("/payment/credits"), // GET
         PAYMENT_CREDITS_SUMMARY: AppRoutes.adminApi("/payment/credits/summary"), // GET
+        PAYMENT_CREDITS_SETTINGS: AppRoutes.adminApi("/payment/credits/settings"), // GET, PUT
         ASSETS: AppRoutes.adminApi("/assets"), // GET
         ASSET_DETAIL: AppRoutes.adminApi("/assets/:id"), // GET, PUT, DELETE
         ASSET_UPLOAD: AppRoutes.adminApi("/assets/upload"), // POST

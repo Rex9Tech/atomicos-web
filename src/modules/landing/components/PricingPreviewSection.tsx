@@ -3,10 +3,9 @@
 import React from "react";
 import { iconsLib } from "../../../assets";
 import { Button, ButtonVariants, ComponentSizes } from "../../../design";
-import { useOpenApp } from "../helpers";
+import { useOpenApp, usePublicSettings } from "../helpers";
 
-const FREE_PERKS = [
-  "Free starter credits included on signup",
+const BASE_FREE_PERKS = [
   "Unlimited notes, files, and molecules",
   "Live meeting recording & AI summaries",
   "Google Calendar sync & meeting reminders",
@@ -27,6 +26,14 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
   id = "Pricing",
 }) => {
   const openApp = useOpenApp();
+  const { hasFreeCreditsPromo, freeCreditsAmount } = usePublicSettings();
+
+  const freePerks = hasFreeCreditsPromo
+    ? [
+        `${freeCreditsAmount.toLocaleString()} free starter credits included on signup`,
+        ...BASE_FREE_PERKS,
+      ]
+    : ["Free workspace to get started immediately", ...BASE_FREE_PERKS];
 
   return (
     <section id={id} className="py-12 sm:py-16 scroll-mt-24">
@@ -41,8 +48,21 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
           Start free. Pay only when you need more.
         </h2>
         <p className="text-sm sm:text-base text-base-content/70 leading-relaxed">
-          Every new workspace starts with free credits — no credit card required.
-          Top up in seconds with the wallets you already use.
+          {hasFreeCreditsPromo ? (
+            <>
+              Every new workspace starts with{" "}
+              <span className="text-primary font-bold">
+                {freeCreditsAmount.toLocaleString()} free credits
+              </span>{" "}
+              — no credit card required. Top up in seconds with the wallets you
+              already use.
+            </>
+          ) : (
+            <>
+              Create your workspace in seconds — no credit card required. Top up
+              credits anytime with the wallets you already use.
+            </>
+          )}
         </p>
       </div>
 
@@ -56,11 +76,15 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
                 Everything you need to try AtomicOS on real meetings
               </p>
             </div>
-            <span className="al-chip text-primary!">$0 to start</span>
+            <span className="al-chip text-primary!">
+              {hasFreeCreditsPromo
+                ? `${freeCreditsAmount.toLocaleString()} free credits`
+                : "$0 to start"}
+            </span>
           </div>
 
           <ul className="space-y-2.5 text-sm text-base-content/85">
-            {FREE_PERKS.map((perk) => (
+            {freePerks.map((perk) => (
               <li key={perk} className="flex items-start gap-2.5">
                 <iconsLib.check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                 <span>{perk}</span>
@@ -73,9 +97,11 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
               variant={ButtonVariants.PRIMARY}
               size={ComponentSizes.LG}
               onClick={openApp}
-              className="w-full sm:w-auto bg-primary! border-primary! text-primary-content! font-bold px-7! shadow-[0_6px_30px_rgba(var(--color-primary-rgb),0.28)] hover:bg-primary-dark! hover:border-primary-dark! hover:text-white!"
+              className="w-full sm:w-auto rounded-full! bg-primary! border-primary! text-primary-content! font-bold px-7! shadow-[0_6px_30px_rgba(var(--color-primary-rgb),0.28)] hover:bg-primary-dark! hover:border-primary-dark! hover:text-white!"
             >
-              Create free workspace
+              {hasFreeCreditsPromo
+                ? `Claim ${freeCreditsAmount.toLocaleString()} free credits`
+                : "Create free workspace"}
               <iconsLib.arrowRight className="w-4 h-4 ml-2" />
             </Button>
           </div>

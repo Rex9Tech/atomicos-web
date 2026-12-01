@@ -4,6 +4,7 @@ import React from "react";
 import { brand, iconsLib } from "../../../assets";
 import { Asset, Button, ButtonVariants, ComponentSizes } from "../../../design";
 import { useOpenApp } from "../helpers";
+import { StoreBadgeButton } from "./StoreBadges";
 
 export const PlatformsSection: React.FC<{ id?: string }> = ({
   id = "Platforms",
@@ -70,9 +71,9 @@ export const PlatformsSection: React.FC<{ id?: string }> = ({
                 Built for touch, with your atoms close at hand.
               </p>
             </div>
-            <span className="text-[11px] font-semibold text-base-content/60 mt-auto">
-              In final testing
-            </span>
+            <div className="mt-auto pt-1">
+              <StoreBadgeButton platform="ios" size="sm" />
+            </div>
           </div>
 
           <div className="al-surface al-surface-hover rounded-2xl p-6 flex flex-col gap-4 transition-all duration-300 hover:-translate-y-1 al-reveal">
@@ -92,9 +93,9 @@ export const PlatformsSection: React.FC<{ id?: string }> = ({
                 The same workspace, tuned for Android from the ground up.
               </p>
             </div>
-            <span className="text-[11px] font-semibold text-base-content/60 mt-auto">
-              In final testing
-            </span>
+            <div className="mt-auto pt-1">
+              <StoreBadgeButton platform="android" size="sm" />
+            </div>
           </div>
         </div>
       </div>
