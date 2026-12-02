@@ -13,6 +13,8 @@ export interface IAdminProduct {
   description?: string | null;
   price: string;
   unit_amount: number;
+  mmk_amount?: number | null;
+  mmk_price?: string | null;
   currency: string;
   interval: AdminProductInterval | null;
   period_label: string;
@@ -25,6 +27,7 @@ export interface IAdminProduct {
   app_store_product_id?: string | null;
   available_on_myanmyanpay?: boolean;
   credits?: number;
+  customer_credits?: number;
   in_app?: boolean;
   supported_providers?: string[];
   thumbnail_url?: string | null;
@@ -40,6 +43,7 @@ export interface IAdminProductFormValues {
   name: string;
   description: string;
   unit_amount: number;
+  mmk_amount?: number | null;
   currency: string;
   interval?: AdminProductInterval;
   active: boolean;

@@ -228,6 +228,7 @@ class PaymentController {
   async createCheckout(
     productId: string,
     couponCode?: string,
+    provider?: string,
   ): Promise<{
     success: boolean;
     checkoutUrl?: string;
@@ -249,6 +250,7 @@ class PaymentController {
       undefined,
       undefined,
       couponCode,
+      provider,
     );
     const { status, data } = response.data || {};
 

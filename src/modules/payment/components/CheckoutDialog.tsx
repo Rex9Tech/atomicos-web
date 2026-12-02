@@ -55,6 +55,9 @@ export const CheckoutDialog: React.FC<ICheckoutDialogProps> = ({
   const [couponError, setCouponError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [remainingAttempts, setRemainingAttempts] = useState<number>(3);
+  const [selectedProvider, setSelectedProvider] = useState<
+    "stripe" | "myanmyanpay"
+  >("stripe");
 
   // Cooldown countdown hook
   const cooldown = useCountdown(0);
@@ -89,8 +92,19 @@ export const CheckoutDialog: React.FC<ICheckoutDialogProps> = ({
       setQrImage("");
       setQrStatus("pending");
       setQrSecondsLeft(0);
+      const supportsStripe = Boolean(
+        product?.stripe_price_id ||
+          product?.supported_providers?.includes("stripe"),
+      );
+      const supportsMmpay = Boolean(
+        product?.available_on_myanmyanpay ||
+          product?.supported_providers?.includes("myanmyanpay"),
+      );
+      setSelectedProvider(
+        supportsStripe ? "stripe" : supportsMmpay ? "myanmyanpay" : "stripe",
+      );
     }
-  }, [isOpen, product?.id]);
+  }, [isOpen, product?.id, product?.stripe_price_id, product?.available_on_myanmyanpay, product?.supported_providers]);
 
   // Render the MMQR payload to a PNG data URL (as-is — never modify the payload)
   useEffect(() => {
@@ -269,6 +283,7 @@ export const CheckoutDialog: React.FC<ICheckoutDialogProps> = ({
     const result = await PaymentController.createCheckout(
       product.id,
       appliedCode,
+      selectedProvider,
     );
     setIsSubmitting(false);
 
@@ -307,10 +322,33 @@ export const CheckoutDialog: React.FC<ICheckoutDialogProps> = ({
     product.free ||
     (validationResult?.valid && validationResult.final_amount === 0);
 
-  const originalPriceDisplay = product.price;
+  const canPayStripe = Boolean(
+    product.stripe_price_id || product.supported_providers?.includes("stripe"),
+  );
+  const hasMmkPrice = Boolean(
+    product.mmk_price ||
+      (product.mmk_amount && product.mmk_amount > 0) ||
+      product.currency?.toLowerCase() === "mmk",
+  );
+  const canPayMmpay =
+    Boolean(
+      product.available_on_myanmyanpay ||
+        product.supported_providers?.includes("myanmyanpay"),
+    ) && hasMmkPrice;
+  const isMmpaySelected = selectedProvider === "myanmyanpay" && canPayMmpay;
+
+  const originalPriceDisplay = isMmpaySelected
+    ? product.mmk_price ||
+      formatMoney(product.mmk_amount || product.unit_amount, "mmk")
+    : product.price;
   const finalPriceDisplay =
-    validationResult && validationResult.final_amount !== undefined
-      ? formatMoney(validationResult.final_amount, validationResult.currency || product.currency)
+    !isMmpaySelected &&
+    validationResult &&
+    validationResult.final_amount !== undefined
+      ? formatMoney(
+          validationResult.final_amount,
+          validationResult.currency || product.currency,
+        )
       : originalPriceDisplay;
 
   const displayedError = cooldown.isActive
@@ -538,6 +576,61 @@ export const CheckoutDialog: React.FC<ICheckoutDialogProps> = ({
             </p>
           )}
         </div>
+
+        {/* Payment Method Selector (Stripe USD vs MMQR MMK) */}
+        {!isFreeGrant && canPayStripe && canPayMmpay && (
+          <div className="space-y-2">
+            <label className="text-body-s font-semibold text-base-content block">
+              Payment Method
+            </label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => setSelectedProvider("stripe")}
+                className={`rounded-xl border p-3 text-left transition-all cursor-pointer ${
+                  selectedProvider === "stripe"
+                    ? "border-primary bg-primary/10 ring-1 ring-primary"
+                    : "border-base-300 bg-base-100 hover:border-base-content/30"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-sm font-bold text-base-content">
+                    Card (Stripe)
+                  </span>
+                  <span className="text-xs font-bold text-primary">
+                    {product.price}
+                  </span>
+                </div>
+                <div className="text-[11px] text-base-content/60 mt-0.5">
+                  International cards · Charged in USD
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setSelectedProvider("myanmyanpay")}
+                className={`rounded-xl border p-3 text-left transition-all cursor-pointer ${
+                  selectedProvider === "myanmyanpay"
+                    ? "border-primary bg-primary/10 ring-1 ring-primary"
+                    : "border-base-300 bg-base-100 hover:border-base-content/30"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-sm font-bold text-base-content">
+                    MMQR
+                  </span>
+                  <span className="text-xs font-bold text-primary">
+                    {product.mmk_price ||
+                      formatMoney(product.mmk_amount || 0, "mmk")}
+                  </span>
+                </div>
+                <div className="text-[11px] text-base-content/60 mt-0.5">
+                  KBZPay, WavePay, AyaPay · Charged in MMK
+                </div>
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Price Breakdown */}
         <div className="border-t border-base-300 pt-4 space-y-2">

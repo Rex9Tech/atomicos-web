@@ -13,12 +13,17 @@ export interface IProduct {
   description: string;
   price: string;
   unit_amount: number;
+  mmk_amount?: number | null;
+  mmk_price?: string | null;
   currency: string;
   interval: TBillingInterval | null;
   period_label: string;
   recurring: boolean;
   active: boolean;
   free?: boolean;
+  available_on_myanmyanpay?: boolean;
+  credits?: number;
+  customer_credits?: number;
   stripe_product_id?: string | null;
   stripe_price_id?: string | null;
   google_play_product_id?: string | null;

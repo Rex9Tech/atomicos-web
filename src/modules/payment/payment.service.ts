@@ -110,6 +110,7 @@ class PaymentService {
     successUrl?: string,
     cancelUrl?: string,
     couponCode?: string,
+    provider?: string,
   ): Promise<IApiResponse<IApiEnvelope<ICheckoutResponse>>> {
     const defaultSuccessUrl =
       window.location.origin +
@@ -125,6 +126,9 @@ class PaymentService {
     };
     if (couponCode) {
       payload.coupon_code = couponCode.trim().toUpperCase();
+    }
+    if (provider) {
+      payload.provider = provider;
     }
 
     const response = await api.post<ICheckoutResponse>(

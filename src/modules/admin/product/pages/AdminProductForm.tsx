@@ -46,6 +46,7 @@ const initialValues: IAdminProductFormValues = {
   name: "",
   description: "",
   unit_amount: 1000,
+  mmk_amount: null,
   currency: PRODUCT_CURRENCY.USD,
   interval: PRODUCT_INTERVAL.MONTH,
   active: true,
@@ -63,6 +64,7 @@ const buildInitialValues = (
     name: product.name || "",
     description: product.description || "",
     unit_amount: product.unit_amount,
+    mmk_amount: product.mmk_amount ?? null,
     currency: product.currency || PRODUCT_CURRENCY.USD,
     interval: product.interval || PRODUCT_INTERVAL.ONE_TIME,
     active: product.active,
@@ -181,11 +183,14 @@ export const AdminProductForm: React.FC<IAdminProductFormProps> = ({
       name: values.name.trim(),
       description,
       unit_amount: smallestAmount,
+      mmk_amount: isFree ? null : values.mmk_amount ?? null,
       currency: values.currency,
       interval: isFree
         ? PRODUCT_INTERVAL.ONE_TIME
         : values.interval || PRODUCT_INTERVAL.ONE_TIME,
       active: values.active,
+      available_on_myanmyanpay: Boolean(values.available_on_myanmyanpay),
+      credits: values.credits ?? 0,
       thumbnail_asset_id: thumbnailAssetId,
     });
   };
@@ -428,12 +433,30 @@ export const AdminProductForm: React.FC<IAdminProductFormProps> = ({
 
         <div className="flex flex-col">
           <NumberInput
-            label="Credits granted on purchase"
+            label="MMK Price for MMQR (optional)"
             min={0}
-            step={1}
+            step={1000}
+            disabled={isFree}
+            value={values.mmk_amount ?? ""}
+            allowDecimals={false}
+            helperText="Amount in MMK charged when customers pay with MMQR. Stripe checkouts use the USD price above."
+            onChange={(val) =>
+              setValues((current) => ({
+                ...current,
+                mmk_amount: val && val > 0 ? Math.floor(val) : null,
+              }))
+            }
+          />
+        </div>
+
+        <div className="flex flex-col">
+          <NumberInput
+            label="Actual Credits granted on purchase"
+            min={0}
+            step={100}
             value={values.credits ?? 0}
             allowDecimals={false}
-            helperText="Credit-pack size — how many credits this product adds to the buyer's balance after a successful payment. 0 = access-only product."
+            helperText={`1 Customer Credit = 100 Actual Credits (currently ${((values.credits ?? 0) / 100).toLocaleString()} Customer Credits).`}
             onChange={(val) => updateValue("credits", val ?? 0)}
           />
         </div>
