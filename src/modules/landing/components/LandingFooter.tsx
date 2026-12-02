@@ -42,7 +42,7 @@ export const LandingFooter: React.FC<ILandingFooterProps> = ({
           </div>
           <p className="text-xs text-base-content/50 text-center max-w-md leading-relaxed">
             The AI workspace for your notes, meetings, and files. Capture atoms,
-            organize with molecules, ask anything.
+            organize with neurons, ask anything.
           </p>
         </div>
 

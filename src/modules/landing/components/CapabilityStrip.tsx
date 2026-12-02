@@ -22,13 +22,13 @@ const CAPABILITIES: ICapability[] = [
   },
   {
     icon: "cube",
-    label: "Organize in Molecules",
+    label: "Organize in Neurons",
     text: "Group related atoms by project, client, or team.",
   },
   {
     icon: "document",
     label: "Ask Across Everything",
-    text: "Get grounded answers from one meeting or a whole molecule.",
+    text: "Get grounded answers from one meeting or a whole neuron.",
   },
 ];
 

@@ -204,7 +204,7 @@ const ProductShowcase: React.FC = () => {
           aria-hidden="true"
         >
           <iconsLib.cube className="h-3.5 w-3.5 text-primary" />
-          Saved to Product Molecule
+          Saved to Product Neuron
         </div>
       </div>
     </div>
@@ -264,7 +264,7 @@ export const HeroSection: React.FC = () => {
             <strong className="text-base-content font-semibold">atoms</strong>,
             group them into{" "}
             <strong className="text-base-content font-semibold">
-              molecules
+              neurons
             </strong>
             , and ask AI anything — in English or Burmese.
           </p>

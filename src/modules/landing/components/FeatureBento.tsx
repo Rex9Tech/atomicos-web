@@ -24,10 +24,10 @@ const FEATURE_CELLS: IFeatureCell[] = [
     variant: "gradient",
   },
   {
-    id: "molecules",
+    id: "neurons",
     icon: "cube",
-    title: "Molecules keep every project together",
-    text: "Group related atoms into molecules for projects, clients, or teams — so context never gets scattered across apps.",
+    title: "Neurons keep every project together",
+    text: "Group related atoms into neurons for projects, clients, or teams — so context never gets scattered across apps.",
     className: "",
     tags: ["Projects", "Clients", "Teams"],
   },
@@ -35,7 +35,7 @@ const FEATURE_CELLS: IFeatureCell[] = [
     id: "ask",
     icon: "sparkles",
     title: "Ask AI across your whole workspace",
-    text: "Query a single recording, an entire molecule, or everything at once. Answers stay grounded in your real notes.",
+    text: "Query a single recording, an entire neuron, or everything at once. Answers stay grounded in your real notes.",
     className: "",
   },
   {

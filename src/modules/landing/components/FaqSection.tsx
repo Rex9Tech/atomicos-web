@@ -20,17 +20,17 @@ export const GENERAL_FAQS: IFaqItem[] = [
   {
     question: "What is AtomicOS?",
     answer:
-      "AtomicOS is an AI workspace for your notes, meetings, and files. You capture everything as atoms, organize them into molecules, and use AI to write, summarize, and answer questions across it all.",
+      "AtomicOS is an AI workspace for your notes, meetings, and files. You capture everything as atoms, organize them into neurons, and use AI to write, summarize, and answer questions across it all.",
   },
   {
     question: "What is an atom?",
     answer:
-      "An atom is the core unit of AtomicOS. A note, an uploaded file, a recording, or a meeting all become atoms, each with a title, summary, molecule, and optional meeting date.",
+      "An atom is the core unit of AtomicOS. A note, an uploaded file, a recording, or a meeting all become atoms, each with a title, summary, neuron, and optional meeting date.",
   },
   {
-    question: "What are molecules?",
+    question: "What are neurons?",
     answer:
-      "Molecules are how you organize atoms. Group them into molecules like Projects, Clients, or Teams, and keep every piece of context in the right place. Removing an atom from a molecule never deletes its content.",
+      "Neurons are how you organize atoms. Group them into neurons like Projects, Clients, or Teams, and keep every piece of context in the right place. Removing an atom from a neuron never deletes its content.",
   },
   {
     question: "Which AI models power AtomicOS?",
@@ -146,7 +146,7 @@ export const FaqSection: React.FC<IFaqSectionProps> = ({
 
   const descriptionText = isComparison
     ? "Unvarnished, factual comparisons between RexOne and commercial SaaS boilerplates ($169-$799)."
-    : "The essentials on atoms, molecules, AI, credits, and privacy.";
+    : "The essentials on atoms, neurons, AI, credits, and privacy.";
 
   return (
     <section

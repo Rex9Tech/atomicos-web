@@ -48,7 +48,7 @@ describe("Comparison Routes & SEO Setup", () => {
     expect(GENERAL_FAQS.length).toBeGreaterThanOrEqual(8);
     const questions = GENERAL_FAQS.map((faq) => faq.question.toLowerCase());
     expect(questions.some((q) => q.includes("atom"))).toBe(true);
-    expect(questions.some((q) => q.includes("molecule"))).toBe(true);
+    expect(questions.some((q) => q.includes("neuron"))).toBe(true);
     expect(questions.some((q) => q.includes("credits"))).toBe(true);
   });
 });
