@@ -316,7 +316,7 @@ export const AdminCreditsPage: React.FC = () => {
               disabled={!freeCreditsEnabled}
               helperText={
                 freeCreditsEnabled
-                  ? "Granted automatically on signup and displayed on the web landing page."
+                  ? "Granted automatically on signup and displayed on the web landing page. Customer credits — 1 = 100 actual credits."
                   : "Disabled — new users will start with 0 credits and promo banners are hidden."
               }
               fullWidth
