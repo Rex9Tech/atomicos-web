@@ -9,6 +9,7 @@ interface IPlanTier {
   id: string;
   name: string;
   priceUsd: string;
+  periodSuffix: string;
   credits: string;
   minutes: string;
   tagline: string;
@@ -16,51 +17,83 @@ interface IPlanTier {
   perks: string[];
 }
 
-const MONTHLY_PLANS: IPlanTier[] = [
+const SUBSCRIPTION_PLANS: IPlanTier[] = [
   {
-    id: "basic",
-    name: "Basic",
-    priceUsd: "$15",
-    credits: "150 Credits",
-    minutes: "1,500 Minutes (~25 Hours)",
-    tagline: "For individuals capturing weekly meetings and notes",
+    id: "month",
+    name: "Month",
+    priceUsd: "$25",
+    periodSuffix: "/month",
+    credits: "480 Credits every month",
+    minutes: "4,800 mins (80 hrs) of meetings",
+    tagline: "For regular meetings and daily notes",
+    popular: true,
     perks: [
-      "150 Customer Credits every month",
-      "~25 hours of meetings (1 Credit = 10 min)",
+      "480 Customer Credits every month",
+      "4,800 mins (80 hrs) of meetings (1 Credit = 10 min)",
       "Live transcription, AI summaries & AI chat",
       "Google Calendar sync & reminders",
       "English & Burmese speech and interface",
     ],
   },
   {
-    id: "pro",
-    name: "Pro",
-    priceUsd: "$30",
-    credits: "400 Credits",
-    minutes: "4,000 Minutes (~66.7 Hours)",
-    tagline: "Best value for daily meetings, founders & consultants",
-    popular: true,
+    id: "year",
+    name: "Year",
+    priceUsd: "$20",
+    periodSuffix: "/year",
+    credits: "480 Credits every year",
+    minutes: "4,800 mins (80 hrs) of meetings",
+    tagline: "Same perks, billed once a year",
     perks: [
-      "400 Customer Credits every month",
-      "~66.7 hours of meetings (1 Credit = 10 min)",
-      "Pay only for the AI services you actually use",
-      "Cross-meeting Neurons & instant AI answers",
-      "Priority processing & full data export",
+      "480 Customer Credits every year",
+      "4,800 mins (80 hrs) of meetings (1 Credit = 10 min)",
+      "Live transcription, AI summaries & AI chat",
+      "Google Calendar sync & reminders",
+      "English & Burmese speech and interface",
+    ],
+  },
+];
+
+const TOPUP_PACKS: IPlanTier[] = [
+  {
+    id: "pack-60",
+    name: "60 mins",
+    priceUsd: "$0.20",
+    periodSuffix: "one-time",
+    credits: "6 Credits",
+    minutes: "60 mins (1 hr)",
+    tagline: "A quick top-up for a single meeting",
+    perks: [
+      "6 Customer Credits",
+      "1 hour of transcription",
+      "One-time payment — no subscription",
     ],
   },
   {
-    id: "business",
-    name: "Business",
-    priceUsd: "$60",
-    credits: "1,000 Credits",
-    minutes: "10,000 Minutes (~166.7 Hours)",
-    tagline: "Built for heavy meeting schedules & power teams",
+    id: "pack-300",
+    name: "300 mins",
+    priceUsd: "$1",
+    periodSuffix: "one-time",
+    credits: "30 Credits",
+    minutes: "300 mins (5 hrs)",
+    tagline: "For a few meetings a week",
     perks: [
-      "1,000 Customer Credits every month",
-      "~166.7 hours of meetings (~5 hrs/day)",
-      "Flexible usage across transcription, summaries & chat",
-      "Unlimited notes, files, and Neurons",
-      "Pay in USD via Stripe or MMK via MMQR",
+      "30 Customer Credits",
+      "5 hours of transcription",
+      "One-time payment — no subscription",
+    ],
+  },
+  {
+    id: "pack-6000",
+    name: "6000 mins",
+    priceUsd: "$20",
+    periodSuffix: "one-time",
+    credits: "600 Credits",
+    minutes: "6,000 mins (100 hrs)",
+    tagline: "Bulk pack for heavy schedules",
+    perks: [
+      "600 Customer Credits",
+      "100 hours of transcription",
+      "One-time payment — no subscription",
     ],
   },
 ];
@@ -91,6 +124,70 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
   const openApp = useOpenApp();
   const { hasFreeCreditsPromo, freeCreditsAmount } = usePublicSettings();
 
+  const renderPlanCard = (plan: IPlanTier) => (
+    <div
+      key={plan.id}
+      className={`rounded-2xl p-6 sm:p-7 flex flex-col gap-5 al-reveal transition-transform duration-200 hover:-translate-y-0.5 ${
+        plan.popular
+          ? "al-bento-a border-2 border-primary/50 shadow-[0_10px_40px_rgba(var(--color-primary-rgb),0.16)]"
+          : "al-surface al-surface-hover"
+      }`}
+    >
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <h3 className="text-xl font-bold tracking-tight">{plan.name}</h3>
+          <p className="text-xs text-base-content/65 mt-1">{plan.tagline}</p>
+        </div>
+        {plan.popular && (
+          <span className="al-chip text-primary! shrink-0">Most popular</span>
+        )}
+      </div>
+
+      <div className="space-y-1.5 border-y border-glass-border py-4">
+        <div className="flex items-baseline gap-1.5">
+          <span className="text-4xl font-extrabold tracking-tight text-base-content">
+            {plan.priceUsd}
+          </span>
+          <span className="text-sm text-base-content/60">
+            {plan.periodSuffix}
+          </span>
+        </div>
+        <div className="text-sm font-bold text-primary">{plan.credits}</div>
+        <div className="text-xs text-base-content/65">{plan.minutes}</div>
+      </div>
+
+      <ul className="space-y-2.5 text-sm text-base-content/85">
+        {plan.perks.map((perk) => (
+          <li key={perk} className="flex items-start gap-2.5">
+            <iconsLib.check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+            <span>{perk}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-auto pt-2">
+        <Button
+          variant={
+            plan.popular ? ButtonVariants.PRIMARY : ButtonVariants.TERTIARY
+          }
+          size={ComponentSizes.MD}
+          fullWidth
+          onClick={openApp}
+          className={
+            plan.popular
+              ? "rounded-full! bg-primary! border-primary! text-primary-content! font-bold shadow-[0_6px_26px_rgba(var(--color-primary-rgb),0.28)] hover:bg-primary-dark! hover:border-primary-dark! hover:text-white!"
+              : "rounded-full! bg-glass-card! border! border-glass-border! font-semibold hover:bg-glass-card-hover! hover:border-glass-border-hover!"
+          }
+        >
+          {hasFreeCreditsPromo
+            ? `Start free, upgrade to ${plan.name}`
+            : `Get ${plan.name}`}
+          <iconsLib.arrowRight className="w-4 h-4 ml-2" />
+        </Button>
+      </div>
+    </div>
+  );
+
   return (
     <section id={id} className="py-12 sm:py-16 scroll-mt-24">
       <div className="max-w-3xl mb-9 space-y-3 al-reveal">
@@ -101,7 +198,7 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
           </span>
         </div>
         <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-          Flexible monthly plans. Pay only for what you use.
+          Flexible plans. Pay only for what you use.
         </h2>
         <p className="text-sm sm:text-base text-base-content/70 leading-relaxed">
           {hasFreeCreditsPromo ? (
@@ -123,77 +220,20 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
         </p>
       </div>
 
-      {/* 3 Monthly Plans */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        {MONTHLY_PLANS.map((plan) => (
-          <div
-            key={plan.id}
-            className={`rounded-2xl p-6 sm:p-7 flex flex-col gap-5 al-reveal transition-transform duration-200 hover:-translate-y-0.5 ${
-              plan.popular
-                ? "al-bento-a border-2 border-primary/50 shadow-[0_10px_40px_rgba(var(--color-primary-rgb),0.16)]"
-                : "al-surface al-surface-hover"
-            }`}
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <h3 className="text-xl font-bold tracking-tight">
-                  {plan.name}
-                </h3>
-                <p className="text-xs text-base-content/65 mt-1">
-                  {plan.tagline}
-                </p>
-              </div>
-              {plan.popular && (
-                <span className="al-chip text-primary! shrink-0">
-                  Most popular
-                </span>
-              )}
-            </div>
+      {/* Subscriptions */}
+      <h3 className="text-sm font-bold uppercase tracking-wider text-base-content/70 mb-3 al-reveal">
+        Monthly & Yearly
+      </h3>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        {SUBSCRIPTION_PLANS.map(renderPlanCard)}
+      </div>
 
-            <div className="space-y-1.5 border-y border-glass-border py-4">
-              <div className="flex items-baseline gap-1.5">
-                <span className="text-4xl font-extrabold tracking-tight text-base-content">
-                  {plan.priceUsd}
-                </span>
-                <span className="text-sm text-base-content/60">/month</span>
-              </div>
-              <div className="text-sm font-bold text-primary">
-                {plan.credits}
-              </div>
-              <div className="text-xs text-base-content/65">{plan.minutes}</div>
-            </div>
-
-            <ul className="space-y-2.5 text-sm text-base-content/85">
-              {plan.perks.map((perk) => (
-                <li key={perk} className="flex items-start gap-2.5">
-                  <iconsLib.check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                  <span>{perk}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-auto pt-2">
-              <Button
-                variant={
-                  plan.popular ? ButtonVariants.PRIMARY : ButtonVariants.TERTIARY
-                }
-                size={ComponentSizes.MD}
-                fullWidth
-                onClick={openApp}
-                className={
-                  plan.popular
-                    ? "rounded-full! bg-primary! border-primary! text-primary-content! font-bold shadow-[0_6px_26px_rgba(var(--color-primary-rgb),0.28)] hover:bg-primary-dark! hover:border-primary-dark! hover:text-white!"
-                    : "rounded-full! bg-glass-card! border! border-glass-border! font-semibold hover:bg-glass-card-hover! hover:border-glass-border-hover!"
-                }
-              >
-                {hasFreeCreditsPromo
-                  ? `Start free, upgrade to ${plan.name}`
-                  : `Get ${plan.name}`}
-                <iconsLib.arrowRight className="w-4 h-4 ml-2" />
-              </Button>
-            </div>
-          </div>
-        ))}
+      {/* Pay-as-you-go packs */}
+      <h3 className="text-sm font-bold uppercase tracking-wider text-base-content/70 mb-3 mt-10 al-reveal">
+        Top-up packs
+      </h3>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        {TOPUP_PACKS.map(renderPlanCard)}
       </div>
 
       {/* Transparent Credit Breakdown + Payment Methods */}
