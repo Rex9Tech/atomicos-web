@@ -1,8 +1,6 @@
 // src/modules/landing/components/FeedbackSection.tsx
 
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import AppRoutes from "../../../AppRoutes";
 import { iconsLib } from "../../../assets";
 import { useAuth } from "../../../contexts";
 import {
@@ -10,7 +8,6 @@ import {
   ButtonVariants,
   ComponentSizes,
 } from "../../../design";
-import { DialogAuthSteps } from "../../auth";
 import {
   FeedbackController,
   FeedbackDialog,
@@ -44,7 +41,6 @@ function formatCategoryLabel(category?: string): string {
 
 export const FeedbackSection: React.FC = () => {
   const { isAuthenticated } = useAuth();
-  const navigate = useNavigate();
 
   const [feedbacks, setFeedbacks] = useState<IFeedback[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -78,11 +74,13 @@ export const FeedbackSection: React.FC = () => {
   }, [isAuthenticated, openAfterAuth]);
 
   const handleGiveFeedbackClick = () => {
+    const el = document.getElementById("Support");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
     if (isAuthenticated) {
       setIsDialogOpen(true);
-    } else {
-      setOpenAfterAuth(true);
-      navigate(AppRoutes.buildDialogUrl(DialogAuthSteps.INITIAL));
     }
   };
 
@@ -107,19 +105,17 @@ export const FeedbackSection: React.FC = () => {
           </p>
         </div>
 
-        {isAuthenticated && (
-          <div className="shrink-0">
-            <Button
-              variant={ButtonVariants.PRIMARY}
-              size={ComponentSizes.MD}
-              onClick={handleGiveFeedbackClick}
-              className="bg-primary! border-primary! text-primary-content! font-bold hover:bg-primary-dark! hover:border-primary-dark! hover:text-white! shadow-[0_0_20px_rgba(var(--color-primary-rgb),0.28)]"
-            >
-              <iconsLib.feedback className="w-4 h-4" />
-              <span>Give feedback</span>
-            </Button>
-          </div>
-        )}
+        <div className="shrink-0">
+          <Button
+            variant={ButtonVariants.PRIMARY}
+            size={ComponentSizes.MD}
+            onClick={handleGiveFeedbackClick}
+            className="rounded-full! bg-primary! border-primary! text-primary-content! font-bold hover:bg-primary-dark! hover:border-primary-dark! hover:text-white! shadow-[0_0_20px_rgba(var(--color-primary-rgb),0.28)]"
+          >
+            <iconsLib.feedback className="w-4 h-4" />
+            <span>Write feedback</span>
+          </Button>
+        </div>
       </div>
 
       {isLoading ? (

@@ -60,7 +60,7 @@ export const GENERAL_FAQS: IFaqItem[] = [
   {
     question: "Where can I use AtomicOS?",
     answer:
-      "In any modern browser today. Native iOS and Android apps are in final testing and arrive next.",
+      "AtomicOS is built for iOS and Android mobile devices. Download the app from the App Store or Google Play to get started.",
   },
 ];
 

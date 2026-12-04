@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useToast } from "../../../contexts";
-import { useOpenApp, usePublicSettings } from "../helpers";
+import { usePublicSettings } from "../helpers";
 
 export type StorePlatform = "ios" | "android";
 
@@ -40,7 +40,6 @@ export const StoreBadgeButton: React.FC<IStoreBadgeButtonProps> = ({
   className = "",
 }) => {
   const { iosStoreUrl, androidStoreUrl } = usePublicSettings();
-  const openApp = useOpenApp();
   const toast = useToast();
 
   const isIos = platform === "ios";
@@ -110,13 +109,10 @@ export const StoreBadgeButton: React.FC<IStoreBadgeButtonProps> = ({
     <button
       type="button"
       onClick={() => {
-        toast.info(
-          `${storeName} listing is in final review — start right away on the Web App!`,
-        );
-        openApp();
+        toast.info(`${storeName} listing is coming soon!`);
       }}
       className={`${baseClass} cursor-pointer`}
-      aria-label={`${storeName} coming soon — open AtomicOS web app`}
+      aria-label={`${storeName} coming soon`}
     >
       {content}
     </button>
