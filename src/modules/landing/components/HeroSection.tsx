@@ -213,11 +213,16 @@ const ProductShowcase: React.FC = () => {
 
 export const HeroSection: React.FC = () => {
   const openApp = useOpenApp();
-  const { hasFreeCreditsPromo, freeCreditsAmount } = usePublicSettings();
+  const {
+    hasFreeCreditsPromo,
+    freeCreditsAmount,
+    freeMinutesAmount,
+    freeMinutesSummary,
+  } = usePublicSettings();
 
   const trustSignals = hasFreeCreditsPromo
     ? [
-        `${freeCreditsAmount.toLocaleString()} free credits on signup`,
+        `${freeCreditsAmount.toLocaleString()} free credits (${freeMinutesAmount.toLocaleString()} mins) on signup`,
         "No credit card required",
         "English & Burmese",
         "Google Calendar sync",
@@ -248,7 +253,8 @@ export const HeroSection: React.FC = () => {
               <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/15 border border-primary/35 px-3 py-1 text-xs font-bold text-primary">
                 <span>🎁</span>
                 <span>
-                  {freeCreditsAmount.toLocaleString()} free credits for new users
+                  {freeCreditsAmount.toLocaleString()} free credits ·{" "}
+                  {freeMinutesSummary} free
                 </span>
               </span>
             )}
@@ -276,9 +282,18 @@ export const HeroSection: React.FC = () => {
               onClick={openApp}
               className="w-full sm:w-auto rounded-full! bg-primary! border-primary! text-primary-content! font-bold px-7! shadow-[0_6px_30px_rgba(var(--color-primary-rgb),0.3)] hover:bg-primary-dark! hover:border-primary-dark! hover:text-white!"
             >
-              {hasFreeCreditsPromo
-                ? `Claim ${freeCreditsAmount.toLocaleString()} free credits`
-                : "Start free now"}
+              {hasFreeCreditsPromo ? (
+                <span className="inline-flex items-center gap-2">
+                  <span>
+                    Claim {freeCreditsAmount.toLocaleString()} free credits
+                  </span>
+                  <span className="rounded-full bg-black/20 px-2.5 py-0.5 text-xs font-extrabold">
+                    {freeMinutesAmount.toLocaleString()} mins
+                  </span>
+                </span>
+              ) : (
+                "Start free now"
+              )}
               <iconsLib.arrowRight className="w-4 h-4 ml-2" />
             </Button>
 

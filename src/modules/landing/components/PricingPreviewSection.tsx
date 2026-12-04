@@ -77,7 +77,12 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
   id = "Pricing",
 }) => {
   const openApp = useOpenApp();
-  const { hasFreeCreditsPromo, freeCreditsAmount } = usePublicSettings();
+  const {
+    hasFreeCreditsPromo,
+    freeCreditsAmount,
+    freeMinutesAmount,
+    freeMinutesSummary,
+  } = usePublicSettings();
 
   const renderPlanCard = (plan: IPlanTier) => (
     <div
@@ -160,7 +165,8 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
             <>
               New users start with{" "}
               <span className="text-primary font-bold">
-                {freeCreditsAmount.toLocaleString()} free credits
+                {freeCreditsAmount.toLocaleString()} free credits (
+                {freeMinutesSummary})
               </span>{" "}
               on signup — no credit card required. Upgrade anytime with USD
               (Stripe) or MMK (MMQR).
@@ -174,6 +180,41 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
           )}
         </p>
       </div>
+
+      {/* Free Signup Bonus Banner */}
+      {hasFreeCreditsPromo && (
+        <div className="mb-6 rounded-2xl border border-primary/35 bg-primary/10 px-5 py-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 al-reveal shadow-[0_8px_32px_rgba(var(--color-primary-rgb),0.12)]">
+          <div className="flex items-start sm:items-center gap-3.5">
+            <div className="h-11 w-11 rounded-2xl bg-primary/20 border border-primary/35 flex items-center justify-center shrink-0">
+              <iconsLib.sparkles className="w-5 h-5 text-primary" />
+            </div>
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-base sm:text-lg font-extrabold text-base-content tracking-tight">
+                  Get {freeCreditsAmount.toLocaleString()} Free Credits on Signup
+                </span>
+                <span className="inline-flex items-center rounded-full bg-primary/20 border border-primary/40 px-2.5 py-0.5 text-xs font-extrabold text-primary">
+                  {freeMinutesSummary} of meetings
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm text-base-content/70">
+                Calculated at 1 Credit = 10 mins — try live transcription, AI
+                summaries, and AI chat with no credit card required.
+              </p>
+            </div>
+          </div>
+
+          <Button
+            variant={ButtonVariants.PRIMARY}
+            size={ComponentSizes.SM}
+            onClick={openApp}
+            className="shrink-0 rounded-full! bg-primary! border-primary! text-primary-content! font-bold px-5! py-2.5! shadow-[0_6px_24px_rgba(var(--color-primary-rgb),0.28)] hover:bg-primary-dark! hover:border-primary-dark! hover:text-white!"
+          >
+            Claim {freeMinutesAmount.toLocaleString()} free mins
+            <iconsLib.arrowRight className="w-4 h-4 ml-1.5" />
+          </Button>
+        </div>
+      )}
 
       {/* Month & Year plans */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">

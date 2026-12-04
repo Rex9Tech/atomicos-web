@@ -64,6 +64,9 @@ export const AdminCreditsPage: React.FC = () => {
   const [error, setError] = useState("");
   const [freeCreditsEnabled, setFreeCreditsEnabled] = useState(true);
   const [freeCreditsAmount, setFreeCreditsAmount] = useState<number>(100);
+  const [feedbackRewardEnabled, setFeedbackRewardEnabled] = useState(true);
+  const [feedbackRewardCredits, setFeedbackRewardCredits] =
+    useState<number>(50);
   const [iosStoreUrl, setIosStoreUrl] = useState("");
   const [androidStoreUrl, setAndroidStoreUrl] = useState("");
   const [settingsLoaded, setSettingsLoaded] = useState(false);
@@ -108,6 +111,7 @@ export const AdminCreditsPage: React.FC = () => {
         chat: t(AppLocales.Admin.Credits.Sources.Chat),
         meeting_summary: t(AppLocales.Admin.Credits.Sources.MeetingSummary),
         signup: t(AppLocales.Admin.Credits.Sources.Signup),
+        feedback_reward: "Feedback reward",
         backfill: t(AppLocales.Admin.Credits.Sources.Backfill),
         purchase: t(AppLocales.Admin.Credits.Sources.Purchase),
         other: t(AppLocales.Admin.Credits.Sources.Other),
@@ -156,6 +160,12 @@ export const AdminCreditsPage: React.FC = () => {
       if (settingsResult.success && settingsResult.settings) {
         setFreeCreditsEnabled(settingsResult.settings.free_credits_enabled);
         setFreeCreditsAmount(settingsResult.settings.free_credits_amount);
+        setFeedbackRewardEnabled(
+          settingsResult.settings.feedback_reward_enabled ?? true,
+        );
+        setFeedbackRewardCredits(
+          settingsResult.settings.feedback_reward_credits ?? 50,
+        );
         setIosStoreUrl(settingsResult.settings.ios_store_url ?? "");
         setAndroidStoreUrl(settingsResult.settings.android_store_url ?? "");
         setSettingsLoaded(true);
@@ -173,6 +183,11 @@ export const AdminCreditsPage: React.FC = () => {
     const result = await PaymentController.updateCreditSettings({
       free_credits_enabled: freeCreditsEnabled,
       free_credits_amount: Math.max(0, Math.floor(freeCreditsAmount || 0)),
+      feedback_reward_enabled: feedbackRewardEnabled,
+      feedback_reward_credits: Math.max(
+        0,
+        Math.floor(feedbackRewardCredits || 0),
+      ),
       ios_store_url: iosStoreUrl.trim() || null,
       android_store_url: androidStoreUrl.trim() || null,
     });
@@ -321,6 +336,33 @@ export const AdminCreditsPage: React.FC = () => {
               }
               fullWidth
             />
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold text-base-content/80">
+                  Feedback reward credits
+                </span>
+                <Toggle
+                  checked={feedbackRewardEnabled}
+                  onCheckedChange={setFeedbackRewardEnabled}
+                  label={feedbackRewardEnabled ? "ON" : "OFF"}
+                />
+              </div>
+              <NumberInput
+                label="Credits per feedback"
+                value={feedbackRewardCredits}
+                onChange={(val) => setFeedbackRewardCredits(val ?? 0)}
+                min={0}
+                allowDecimals={false}
+                allowNegative={false}
+                disabled={!feedbackRewardEnabled}
+                helperText={
+                  feedbackRewardEnabled
+                    ? "One-time customer credits granted when a user submits feedback (1 = 100 actual credits)."
+                    : "Disabled — users can still submit feedback without credit reward."
+                }
+                fullWidth
+              />
+            </div>
             <TextInput
               label="Apple App Store URL (optional)"
               placeholder="https://apps.apple.com/..."

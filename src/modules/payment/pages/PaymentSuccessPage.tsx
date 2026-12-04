@@ -44,7 +44,7 @@ export const PaymentSuccessPage: React.FC = () => {
           : t(AppLocales.Payment.SuccessDesc)}
       </p>
       <div className="pt-2">
-        <Link to={AppRoutes.client.protected.HOME} className="block w-full">
+        <Link to={AppRoutes.client.public.ROOT} className="block w-full">
           <Button variant={ButtonVariants.PRIMARY} fullWidth disabled={verifying}>
             {t(AppLocales.Common.Home)}
           </Button>

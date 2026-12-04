@@ -41,7 +41,7 @@ export const HeadNavbarBrand: React.FC<IHeadNavbarBrandProps> = ({
     to ??
     (isAdmin
       ? AppRoutes.client.protected.admin.HOME
-      : AppRoutes.client.protected.HOME);
+      : AppRoutes.client.public.ROOT);
 
   return (
     <Link

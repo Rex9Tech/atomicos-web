@@ -26,7 +26,8 @@ export const LandingNav: React.FC<ILandingNavProps> = ({
   hideEnter,
 }) => {
   const openApp = useOpenApp();
-  const { hasFreeCreditsPromo, freeCreditsAmount } = usePublicSettings();
+  const { hasFreeCreditsPromo, freeCreditsAmount, freeMinutesAmount } =
+    usePublicSettings();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const shouldHideEnter = hideEnter ?? isRex9LandingDomain();
 
@@ -74,15 +75,30 @@ export const LandingNav: React.FC<ILandingNavProps> = ({
       variant={ButtonVariants.PRIMARY}
       size={ComponentSizes.SM}
       onClick={handleOpenApp}
-      className={`rounded-full! bg-primary! border-primary! text-primary-content! font-bold hover:bg-primary-dark! hover:border-primary-dark! hover:text-white! shadow-[0_0_18px_rgba(var(--color-primary-rgb),0.35)] ${
-        full ? "px-5! py-2!" : "py-1.5! px-3.5! text-xs!"
+      className={`group rounded-full! bg-primary! border-primary! text-primary-content! font-bold hover:bg-primary-dark! hover:border-primary-dark! hover:text-white! shadow-[0_0_22px_rgba(var(--color-primary-rgb),0.38)] transition-all duration-200 ${
+        full ? "pl-4! pr-2.5! py-1.5!" : "py-1.5! px-3! text-xs!"
       }`}
     >
-      {hasFreeCreditsPromo
-        ? full
-          ? `Get ${freeCreditsAmount.toLocaleString()} Free Credits`
-          : `${freeCreditsAmount.toLocaleString()} Free`
-        : "Start free"}
+      {hasFreeCreditsPromo ? (
+        full ? (
+          <span className="inline-flex items-center gap-2">
+            <iconsLib.sparkles className="w-3.5 h-3.5 shrink-0" />
+            <span>Get {freeCreditsAmount.toLocaleString()} Free Credits</span>
+            <span className="rounded-full bg-black/20 group-hover:bg-white/20 px-2.5 py-0.5 text-[11px] font-extrabold tracking-tight transition-colors">
+              {freeMinutesAmount.toLocaleString()} mins
+            </span>
+          </span>
+        ) : (
+          <span className="inline-flex items-center gap-1.5">
+            <span>{freeCreditsAmount.toLocaleString()} Free</span>
+            <span className="rounded-full bg-black/20 px-1.5 py-0.5 text-[10px] font-extrabold">
+              {freeMinutesAmount.toLocaleString()}m
+            </span>
+          </span>
+        )
+      ) : (
+        "Start free"
+      )}
     </Button>
   );
 

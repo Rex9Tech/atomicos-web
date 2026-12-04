@@ -5,10 +5,18 @@ import AppRoutes from "../AppRoutes";
 import { PageLayout } from "../design/pages";
 
 export const PublicRoute: React.FC = () => {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, currentUser } = useAuth();
+  const isAdmin = currentUser?.iam?.is_admin ?? false;
 
   return isAuthenticated ? (
-    <Navigate to={AppRoutes.client.protected.HOME} replace />
+    <Navigate
+      to={
+        isAdmin
+          ? AppRoutes.client.protected.admin.HOME
+          : AppRoutes.client.public.ROOT
+      }
+      replace
+    />
   ) : (
     <PageLayout>
       <Outlet />

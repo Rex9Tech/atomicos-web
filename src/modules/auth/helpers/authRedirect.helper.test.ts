@@ -78,13 +78,13 @@ describe("authRedirect.helper", () => {
       expect(AtomService.get<string>(StorageKeys.CONTINUE_URL)).toBeUndefined();
     });
 
-    it("defaults to AppRoutes.client.protected.HOME when no continue URL is stored", () => {
+    it("defaults to the admin dashboard when no continue URL is stored", () => {
       const mockNavigate = vi.fn();
 
       navigateContinueURL(mockNavigate);
 
       expect(mockNavigate).toHaveBeenCalledWith(
-        AppRoutes.client.protected.HOME,
+        AppRoutes.client.protected.admin.HOME,
         { replace: true },
       );
     });

@@ -5,7 +5,8 @@ import { useAuth } from "../../contexts";
 import { AppLocales } from "../../locales";
 
 export const NotFoundPage: React.FC = () => {
-  const { token } = useAuth();
+  const { isAuthenticated, currentUser } = useAuth();
+  const isAdmin = isAuthenticated && (currentUser?.iam?.is_admin ?? false);
 
   return (
     <div className="flex flex-col items-center gap-4 text-center">
@@ -14,9 +15,9 @@ export const NotFoundPage: React.FC = () => {
       </h1>
       <TextLink
         to={
-          token
-            ? AppRoutes.client.protected.HOME
-            : AppRoutes.client.public.SIGN_IN
+          isAdmin
+            ? AppRoutes.client.protected.admin.HOME
+            : AppRoutes.client.public.ROOT
         }
         label={AppLocales.Common.GoBack}
       />

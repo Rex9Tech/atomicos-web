@@ -102,24 +102,24 @@ export const FeedbackSection: React.FC = () => {
             <span className="text-primary">OS</span>
           </h2>
           <p className="mt-3 text-base text-base-content/70 leading-relaxed">
-            Real feedback from verified users. Sign in to share your experience
-            — standout notes are featured right here.
+            Real feedback from verified AtomicOS users — standout notes are
+            featured right here.
           </p>
         </div>
 
-        <div className="shrink-0">
-          <Button
-            variant={ButtonVariants.PRIMARY}
-            size={ComponentSizes.MD}
-            onClick={handleGiveFeedbackClick}
-            className="bg-primary! border-primary! text-primary-content! font-bold hover:bg-primary-dark! hover:border-primary-dark! hover:text-white! shadow-[0_0_20px_rgba(var(--color-primary-rgb),0.28)]"
-          >
-            <iconsLib.feedback className="w-4 h-4" />
-            <span>
-              {isAuthenticated ? "Give feedback" : "Sign in to give feedback"}
-            </span>
-          </Button>
-        </div>
+        {isAuthenticated && (
+          <div className="shrink-0">
+            <Button
+              variant={ButtonVariants.PRIMARY}
+              size={ComponentSizes.MD}
+              onClick={handleGiveFeedbackClick}
+              className="bg-primary! border-primary! text-primary-content! font-bold hover:bg-primary-dark! hover:border-primary-dark! hover:text-white! shadow-[0_0_20px_rgba(var(--color-primary-rgb),0.28)]"
+            >
+              <iconsLib.feedback className="w-4 h-4" />
+              <span>Give feedback</span>
+            </Button>
+          </div>
+        )}
       </div>
 
       {isLoading ? (

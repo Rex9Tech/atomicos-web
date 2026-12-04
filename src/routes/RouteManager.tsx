@@ -14,30 +14,23 @@ import { AdminRootRoute } from "./AdminRootRoute";
 import { ProtectedRoute } from "./ProtectedRoute";
 import { PublicRoute } from "./PublicRoute";
 import {
-  HomePage,
   NotFoundPage,
   PageLayout,
   RootPage,
-  TestPage,
 } from "../design/pages";
-import { UserPage } from "../modules/user";
 import { AnapanaRoute } from "../modules/anapana/pages";
 import { PrivacyPolicyPage, TermsPage, VsPage } from "../modules/landing";
 import {
   AuthDialog,
-  ConfirmEmailPage,
   ForgotPasswordPage,
   ResetPasswordPage,
   SignInPage,
   SignOutPage,
-  SignUpPage,
 } from "../modules/auth";
 import {
   PaymentCancelPage,
-  PaymentPage,
   PaymentSuccessPage,
 } from "../modules/payment/pages";
-import { AiPage } from "../modules/ai/pages";
 import {
   ADMIN_ACTIONS,
   ADMIN_RESOURCES,
@@ -145,19 +138,11 @@ const router = createBrowserRouter(
           element={<Navigate to={AppRoutes.client.public.VS} replace />}
         />
 
-        {/* Public Routes */}
+        {/* Public Auth Routes (Admin Sign-In) */}
         <Route element={<PublicRoute />}>
           <Route
             path={AppRoutes.client.public.SIGN_IN}
             element={<SignInPage />}
-          />
-          <Route
-            path={AppRoutes.client.public.SIGN_UP}
-            element={<SignUpPage />}
-          />
-          <Route
-            path={AppRoutes.client.public.CONFIRM_EMAIL}
-            element={<ConfirmEmailPage />}
           />
           <Route
             path={AppRoutes.client.public.FORGOT_PASSWORD}
@@ -169,27 +154,17 @@ const router = createBrowserRouter(
           />
         </Route>
 
-        {/* Protected Routes */}
+        {/* Consumer web home removed — redirect to landing page */}
+        <Route
+          path={AppRoutes.client.protected.HOME}
+          element={<Navigate to={AppRoutes.client.public.ROOT} replace />}
+        />
+
+        {/* Protected Routes (Admin Dashboard + Checkout Return Pages) */}
         <Route element={<ProtectedRoute />}>
-          <Route
-            path={AppRoutes.client.protected.HOME}
-            element={<HomePage />}
-          />
-          <Route
-            path={AppRoutes.client.protected.TEST}
-            element={<TestPage />}
-          />
-          <Route
-            path={AppRoutes.client.protected.PROFILE}
-            element={<UserPage />}
-          />
           <Route
             path={AppRoutes.client.protected.SIGN_OUT}
             element={<SignOutPage />}
-          />
-          <Route
-            path={AppRoutes.client.protected.PAYMENT}
-            element={<PaymentPage />}
           />
           <Route
             path={AppRoutes.client.protected.PAYMENT_SUCCESS}
@@ -199,7 +174,6 @@ const router = createBrowserRouter(
             path={AppRoutes.client.protected.PAYMENT_CANCEL}
             element={<PaymentCancelPage />}
           />
-          <Route path={AppRoutes.client.protected.AI} element={<AiPage />} />
           <Route
             path={AppRoutes.client.protected.admin.HOME}
             element={<AdminHomeRoute />}

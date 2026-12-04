@@ -1,39 +1,42 @@
 // src/modules/landing/helpers/useOpenApp.ts
 
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../../../contexts";
 import AppRoutes from "../../../AppRoutes";
-import { DialogAuthSteps } from "../../../modules/auth";
 import { detectMobilePlatform, openNativeApp } from "./nativeApp.helper";
 
 /**
  * Returns a callback that opens AtomicOS for the current visitor:
  * - phones/tablets: hand off to the installed native app, falling back to the
- *   store listing (once its URL is configured) or the in-page auth flow;
- * - desktop: authenticated users navigate straight to the app home, guests
- *   get the in-page auth dialog.
+ *   store listing or the Platforms download section;
+ * - desktop: smoothly scrolls to the Platforms / Download App section.
  */
 export const useOpenApp = () => {
-  const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
 
+  const scrollToPlatforms = () => {
+    const el = document.getElementById("Platforms");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    navigate(`${AppRoutes.client.public.ROOT}#Platforms`);
+  };
+
   return () => {
-    const dialogPath = AppRoutes.buildDialogUrl(DialogAuthSteps.INITIAL);
     const platform = detectMobilePlatform();
 
     if (platform) {
       openNativeApp(platform, {
-        fallbackUrl: new URL(dialogPath, window.location.origin).toString(),
-        onFallback: () => navigate(dialogPath),
+        fallbackUrl: new URL(
+          `${AppRoutes.client.public.ROOT}#Platforms`,
+          window.location.origin,
+        ).toString(),
+        onFallback: scrollToPlatforms,
       });
       return;
     }
 
-    if (isAuthenticated) {
-      navigate(AppRoutes.client.protected.HOME);
-    } else {
-      navigate(dialogPath);
-    }
+    scrollToPlatforms();
   };
 };
 
