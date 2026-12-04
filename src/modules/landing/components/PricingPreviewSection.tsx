@@ -38,62 +38,17 @@ const SUBSCRIPTION_PLANS: IPlanTier[] = [
   {
     id: "year",
     name: "Year",
-    priceUsd: "$20",
+    priceUsd: "$240",
     periodSuffix: "/year",
-    credits: "480 Credits every year",
-    minutes: "4,800 mins (80 hrs) of meetings",
-    tagline: "Same perks, billed once a year",
+    credits: "5,760 Credits every year (480/mo)",
+    minutes: "57,600 mins (960 hrs) of meetings",
+    tagline: "Everything in Month — $20/mo, billed yearly",
     perks: [
-      "480 Customer Credits every year",
-      "4,800 mins (80 hrs) of meetings (1 Credit = 10 min)",
+      "5,760 Customer Credits every year (480/month)",
+      "57,600 mins (960 hrs) of meetings (1 Credit = 10 min)",
       "Live transcription, AI summaries & AI chat",
       "Google Calendar sync & reminders",
       "English & Burmese speech and interface",
-    ],
-  },
-];
-
-const TOPUP_PACKS: IPlanTier[] = [
-  {
-    id: "pack-60",
-    name: "60 mins",
-    priceUsd: "$0.20",
-    periodSuffix: "one-time",
-    credits: "6 Credits",
-    minutes: "60 mins (1 hr)",
-    tagline: "A quick top-up for a single meeting",
-    perks: [
-      "6 Customer Credits",
-      "1 hour of transcription",
-      "One-time payment — no subscription",
-    ],
-  },
-  {
-    id: "pack-300",
-    name: "300 mins",
-    priceUsd: "$1",
-    periodSuffix: "one-time",
-    credits: "30 Credits",
-    minutes: "300 mins (5 hrs)",
-    tagline: "For a few meetings a week",
-    perks: [
-      "30 Customer Credits",
-      "5 hours of transcription",
-      "One-time payment — no subscription",
-    ],
-  },
-  {
-    id: "pack-6000",
-    name: "6000 mins",
-    priceUsd: "$20",
-    periodSuffix: "one-time",
-    credits: "600 Credits",
-    minutes: "6,000 mins (100 hrs)",
-    tagline: "Bulk pack for heavy schedules",
-    perks: [
-      "600 Customer Credits",
-      "100 hours of transcription",
-      "One-time payment — no subscription",
     ],
   },
 ];
@@ -220,20 +175,9 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
         </p>
       </div>
 
-      {/* Subscriptions */}
-      <h3 className="text-sm font-bold uppercase tracking-wider text-base-content/70 mb-3 al-reveal">
-        Monthly & Yearly
-      </h3>
+      {/* Month & Year plans */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {SUBSCRIPTION_PLANS.map(renderPlanCard)}
-      </div>
-
-      {/* Pay-as-you-go packs */}
-      <h3 className="text-sm font-bold uppercase tracking-wider text-base-content/70 mb-3 mt-10 al-reveal">
-        Top-up packs
-      </h3>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-        {TOPUP_PACKS.map(renderPlanCard)}
       </div>
 
       {/* Transparent Credit Breakdown + Payment Methods */}
