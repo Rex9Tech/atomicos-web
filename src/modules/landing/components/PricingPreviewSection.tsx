@@ -9,6 +9,8 @@ interface IPlanTier {
   id: string;
   name: string;
   priceUsd: string;
+  originalPriceUsd?: string;
+  savingsBadge?: string;
   periodSuffix: string;
   credits: string;
   minutes: string;
@@ -39,6 +41,8 @@ const SUBSCRIPTION_PLANS: IPlanTier[] = [
     id: "year",
     name: "Year",
     priceUsd: "$240",
+    originalPriceUsd: "$300",
+    savingsBadge: "Save $60 · 20% off",
     periodSuffix: "/year",
     credits: "5,760 Credits every year (480/mo)",
     minutes: "57,600 mins (960 hrs) of meetings",
@@ -98,19 +102,28 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
           <h3 className="text-xl font-bold tracking-tight">{plan.name}</h3>
           <p className="text-xs text-base-content/65 mt-1">{plan.tagline}</p>
         </div>
-        {plan.popular && (
+        {plan.popular ? (
           <span className="al-chip text-primary! shrink-0">Most popular</span>
-        )}
+        ) : plan.savingsBadge ? (
+          <span className="inline-flex items-center rounded-full bg-primary/15 border border-primary/35 px-2.5 py-1 text-xs font-bold text-primary shrink-0">
+            {plan.savingsBadge}
+          </span>
+        ) : null}
       </div>
 
       <div className="space-y-1.5 border-y border-glass-border py-4">
-        <div className="flex items-baseline gap-1.5">
+        <div className="flex flex-wrap items-baseline gap-2">
           <span className="text-4xl font-extrabold tracking-tight text-base-content">
             {plan.priceUsd}
           </span>
           <span className="text-sm text-base-content/60">
             {plan.periodSuffix}
           </span>
+          {plan.originalPriceUsd && (
+            <span className="text-lg font-bold text-base-content/40 line-through decoration-2 ml-1">
+              {plan.originalPriceUsd}
+            </span>
+          )}
         </div>
         <div className="text-sm font-bold text-primary">{plan.credits}</div>
         <div className="text-xs text-base-content/65">{plan.minutes}</div>
