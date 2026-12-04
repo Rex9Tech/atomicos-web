@@ -1,5 +1,11 @@
 import { Admin } from "..";
-import { IApiPagination, IAsset } from "../../../models";
+import {
+  IApiEnvelope,
+  IApiPagination,
+  IApiResponse,
+  IAsset,
+  IJsonApiResource,
+} from "../../../models";
 import {
   getApiError,
   parsePagyList,
@@ -20,7 +26,9 @@ class AssetController {
 
     if (status?.success && data) {
       const { records, pagination } = parsePagyList<IAdminAsset>(
-        response as any,
+        response as unknown as IApiResponse<
+          IApiEnvelope<IJsonApiResource<IAdminAsset>[]>
+        >,
       );
       return { success: true, assets: records, pagination };
     }
@@ -68,7 +76,9 @@ class AssetController {
 
     if (status?.success && data) {
       const { records, pagination } = parsePagyList<IAdminAsset>(
-        response as any,
+        response as unknown as IApiResponse<
+          IApiEnvelope<IJsonApiResource<IAdminAsset>[]>
+        >,
       );
       return { success: true, assets: records, pagination };
     }

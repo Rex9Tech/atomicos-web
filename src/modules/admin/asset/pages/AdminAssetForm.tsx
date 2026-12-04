@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { iconsLib } from "../../../../assets";
 import { useTranslate, AppLocales } from "../../../../locales";
 import { useLoading } from "../../../../contexts/LoadingContext";
@@ -125,23 +125,26 @@ export const AdminAssetForm: React.FC<IAdminAssetFormProps> = ({
   );
   const [parentAssetError, setParentAssetError] = useState<string>("");
 
-  useEffect(() => {
-    if (asset) {
-      setEditName(asset.name ?? "");
-      setEditTitle(asset.title ?? "");
-      setEditDescription(asset.description ?? "");
-      setEditType(asset.type ?? ASSET_TYPES.GENERAL);
-      setEditParentAssetId(asset.parent_asset_id ?? "");
-      setParentAssetError("");
-    }
-  }, [
-    asset?.id,
-    asset?.name,
-    asset?.title,
-    asset?.description,
-    asset?.type,
-    asset?.parent_asset_id,
-  ]);
+  const assetSyncKey = asset
+    ? [
+        asset.id,
+        asset.name ?? "",
+        asset.title ?? "",
+        asset.description ?? "",
+        asset.type ?? "",
+        asset.parent_asset_id ?? "",
+      ].join("|")
+    : "";
+  const [prevAssetSyncKey, setPrevAssetSyncKey] = useState(assetSyncKey);
+  if (asset && assetSyncKey !== prevAssetSyncKey) {
+    setPrevAssetSyncKey(assetSyncKey);
+    setEditName(asset.name ?? "");
+    setEditTitle(asset.title ?? "");
+    setEditDescription(asset.description ?? "");
+    setEditType(asset.type ?? ASSET_TYPES.GENERAL);
+    setEditParentAssetId(asset.parent_asset_id ?? "");
+    setParentAssetError("");
+  }
 
   const [alertMessage, setAlertMessage] = useState("");
   const isChildAsset = Boolean(asset?.parent_asset_id);

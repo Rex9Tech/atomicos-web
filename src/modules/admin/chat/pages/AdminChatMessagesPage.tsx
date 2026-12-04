@@ -122,7 +122,15 @@ export const AdminChatMessagesPage: React.FC<IAdminChatMessagesPageProps> = ({
   }, [can, page, setLoading, sortBy, sortOrder, t, view]);
 
   useEffect(() => {
-    void loadMessages();
+    let active = true;
+    void Promise.resolve().then(() => {
+      if (active) {
+        void loadMessages();
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, [loadMessages]);
 
   const handleUndiscard = async (message: IAdminChatMessage) => {

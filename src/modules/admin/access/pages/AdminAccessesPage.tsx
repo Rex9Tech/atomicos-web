@@ -99,9 +99,11 @@ export const AdminAccessesPage: React.FC = () => {
   );
 
   // Keep local search input in sync if URL search param changes externally
-  useEffect(() => {
+  const [prevSearchQuery, setPrevSearchQuery] = useState(searchQuery);
+  if (searchQuery !== prevSearchQuery) {
+    setPrevSearchQuery(searchQuery);
     setSearchInput(searchQuery);
-  }, [searchQuery]);
+  }
 
   // Debounce search input by 300ms before updating URL and querying API
   useEffect(() => {
@@ -141,9 +143,16 @@ export const AdminAccessesPage: React.FC = () => {
   }, [can, page, statusFilter, searchQuery, setLoading, sortBy, sortOrder, t]);
 
   useEffect(() => {
-    if (!permissionsLoading) {
-      void loadAccesses();
-    }
+    if (permissionsLoading) return;
+    let active = true;
+    void Promise.resolve().then(() => {
+      if (active) {
+        void loadAccesses();
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, [loadAccesses, permissionsLoading]);
 
   const handleRevoke = async () => {

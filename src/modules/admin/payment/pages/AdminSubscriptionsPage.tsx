@@ -139,7 +139,15 @@ export const AdminSubscriptionsPage: React.FC = () => {
   ]);
 
   useEffect(() => {
-    void loadSubscriptions();
+    let active = true;
+    void Promise.resolve().then(() => {
+      if (active) {
+        void loadSubscriptions();
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, [loadSubscriptions]);
 
   const columns: IAdminTableColumn<IAdminSubscription>[] = useMemo(

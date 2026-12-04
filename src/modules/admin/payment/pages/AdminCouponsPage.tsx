@@ -170,7 +170,15 @@ export const AdminCouponsPage: React.FC = () => {
   ]);
 
   useEffect(() => {
-    void loadCoupons();
+    let active = true;
+    void Promise.resolve().then(() => {
+      if (active) {
+        void loadCoupons();
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, [loadCoupons]);
 
   const handleExecuteLifecycleAction = async () => {

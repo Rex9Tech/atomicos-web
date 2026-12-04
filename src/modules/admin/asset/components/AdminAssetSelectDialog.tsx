@@ -71,11 +71,17 @@ export const AdminAssetSelectDialog: React.FC<IAdminAssetSelectDialogProps> = ({
   );
 
   useEffect(() => {
-    if (isOpen) {
+    if (!isOpen) return;
+    let active = true;
+    void Promise.resolve().then(() => {
+      if (!active) return;
       setPage(1);
       setSelectedAsset(null);
       void fetchAssets(1, search);
-    }
+    });
+    return () => {
+      active = false;
+    };
   }, [isOpen, fetchAssets, search]);
 
   const handlePageChange = (nextPage: number) => {

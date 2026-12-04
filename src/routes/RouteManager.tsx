@@ -716,19 +716,6 @@ const router = createBrowserRouter(
           <Route
             element={
               <AdminRootRoute
-                action={ADMIN_ACTIONS.CREATE}
-                resource={ADMIN_RESOURCES.ACCESSES}
-              />
-            }
-          >
-            <Route
-              path={AppRoutes.client.protected.admin.ACCESS_CREATE}
-              element={<AdminAccessCreatePage />}
-            />
-          </Route>
-          <Route
-            element={
-              <AdminRootRoute
                 action={ADMIN_ACTIONS.UPDATE}
                 resource={ADMIN_RESOURCES.ACCESSES}
               />

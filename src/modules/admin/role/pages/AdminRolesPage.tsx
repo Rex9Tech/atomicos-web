@@ -83,7 +83,15 @@ export const AdminRolesPage: React.FC<IAdminRolesPageProps> = ({
   }, [setLoading, sortBy, sortOrder, t, view]);
 
   useEffect(() => {
-    void fetchRoles();
+    let active = true;
+    void Promise.resolve().then(() => {
+      if (active) {
+        void fetchRoles();
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, [fetchRoles]);
 
   const handleUndiscard = async (role: IAdminRole) => {

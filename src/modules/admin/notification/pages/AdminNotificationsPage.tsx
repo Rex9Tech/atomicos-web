@@ -118,13 +118,15 @@ export const AdminNotificationsPage: React.FC = () => {
       : NOTIFICATION_ADMIN_TABS.BROADCAST,
   );
 
-  useEffect(() => {
+  const [prevTabParam, setPrevTabParam] = useState(tabParam);
+  if (tabParam !== prevTabParam) {
+    setPrevTabParam(tabParam);
     if (tabParam && Object.values(NOTIFICATION_ADMIN_TABS).includes(tabParam)) {
       setActiveTab(tabParam);
     } else if (!tabParam) {
       setActiveTab(NOTIFICATION_ADMIN_TABS.BROADCAST);
     }
-  }, [tabParam]);
+  }
 
   const handleTabChange = useCallback(
     (tab: TNotificationAdminTab) => {
@@ -315,14 +317,15 @@ export const AdminNotificationsPage: React.FC = () => {
     [availableTemplates, values.event],
   );
 
-  useEffect(() => {
-    if (availableTemplates.length > 0) {
-      const exists = availableTemplates.some((t) => t.event === values.event);
-      if (!exists) {
-        setValues((v) => ({ ...v, event: availableTemplates[0].event }));
-      }
-    }
-  }, [availableTemplates, values.event]);
+  const [prevTemplateEvent, setPrevTemplateEvent] = useState<string | null>(
+    null,
+  );
+  if (
+    availableTemplates.length > 0 &&
+    !availableTemplates.some((item) => item.event === values.event)
+  ) {
+    setValues((v) => ({ ...v, event: availableTemplates[0].event }));
+  }
 
   const configuredChannels = useMemo(
     () => getTemplateConfiguredChannels(selectedTemplate),
@@ -336,41 +339,27 @@ export const AdminNotificationsPage: React.FC = () => {
   ].filter(Boolean).length;
 
   // Auto-sync channels when switching templates
-  const prevEventRef = React.useRef<string | null>(null);
-  useEffect(() => {
-    if (!selectedTemplate) return;
-
-    if (prevEventRef.current !== selectedTemplate.event) {
-      prevEventRef.current = selectedTemplate.event;
-      setValues((prev) => ({
-        ...prev,
-        send_socket: configuredChannels.send_socket,
-        send_push: configuredChannels.send_push,
-        send_email: configuredChannels.send_email,
-      }));
-    }
-  }, [selectedTemplate, configuredChannels]);
-
-  // Ensure unconfigured channels cannot remain true in form state
-  useEffect(() => {
-    setValues((prev) => {
-      let hasChange = false;
-      const next = { ...prev };
-      if (!configuredChannels.send_socket && prev.send_socket) {
-        next.send_socket = false;
-        hasChange = true;
-      }
-      if (!configuredChannels.send_push && prev.send_push) {
-        next.send_push = false;
-        hasChange = true;
-      }
-      if (!configuredChannels.send_email && prev.send_email) {
-        next.send_email = false;
-        hasChange = true;
-      }
-      return hasChange ? next : prev;
-    });
-  }, [configuredChannels]);
+  if (selectedTemplate && prevTemplateEvent !== selectedTemplate.event) {
+    setPrevTemplateEvent(selectedTemplate.event);
+    setValues((prev) => ({
+      ...prev,
+      send_socket: configuredChannels.send_socket,
+      send_push: configuredChannels.send_push,
+      send_email: configuredChannels.send_email,
+    }));
+  } else if (
+    (!configuredChannels.send_socket && values.send_socket) ||
+    (!configuredChannels.send_push && values.send_push) ||
+    (!configuredChannels.send_email && values.send_email)
+  ) {
+    // Ensure unconfigured channels cannot remain true in form state
+    setValues((prev) => ({
+      ...prev,
+      send_socket: configuredChannels.send_socket ? prev.send_socket : false,
+      send_push: configuredChannels.send_push ? prev.send_push : false,
+      send_email: configuredChannels.send_email ? prev.send_email : false,
+    }));
+  }
 
   const selectedRoleIds = values.role_ids;
   const selectedUserIds = values.user_ids;

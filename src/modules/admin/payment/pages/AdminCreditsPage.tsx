@@ -201,7 +201,15 @@ export const AdminCreditsPage: React.FC = () => {
   };
 
   useEffect(() => {
-    void loadCredits();
+    let active = true;
+    void Promise.resolve().then(() => {
+      if (active) {
+        void loadCredits();
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, [loadCredits]);
 
   const sourceOptions = useMemo(() => {

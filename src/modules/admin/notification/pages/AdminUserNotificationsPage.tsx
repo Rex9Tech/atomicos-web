@@ -77,11 +77,11 @@ export const AdminUserNotificationsPage: React.FC<
   const currentView = embedded ? localView : initialView;
   const isActive = currentView === ADMIN_VIEW_MODES.ACTIVE;
 
-  useEffect(() => {
-    if (embedded && viewParam) {
-      setLocalView(viewParam);
-    }
-  }, [embedded, viewParam]);
+  const [prevViewParam, setPrevViewParam] = useState(viewParam);
+  if (embedded && viewParam && viewParam !== prevViewParam) {
+    setPrevViewParam(viewParam);
+    setLocalView(viewParam);
+  }
 
   useDocumentTitle(
     embedded
@@ -181,7 +181,7 @@ export const AdminUserNotificationsPage: React.FC<
 
       if (res.success) {
         setNotifications(res.notifications);
-        setPagination(res.pagination);
+        setPagination(res.pagination ?? null);
       } else {
         toast.error(
           res.error || t(AppLocales.Admin.Notifications.Errors.LoadTemplates),

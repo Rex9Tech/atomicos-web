@@ -24,6 +24,7 @@ import {
   ButtonVariants,
 } from "../../../../design/constants";
 import { useTranslate, AppLocales } from "../../../../locales";
+import type { IApiPagination } from "../../../../models";
 import NotificationController from "../notification.controller";
 import type { IAdminNotificationTemplate } from "../types";
 import { useToast } from "../../../../contexts/ToastContext";
@@ -36,7 +37,7 @@ export const AdminNotificationTemplatesTab: React.FC = () => {
   const navigate = useNavigate();
   const { isLoading, setLoading } = useLoading();
   const [templates, setTemplates] = useState<IAdminNotificationTemplate[]>([]);
-  const [pagination, setPagination] = useState<any>(null);
+  const [pagination, setPagination] = useState<IApiPagination | null>(null);
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
@@ -58,13 +59,15 @@ export const AdminNotificationTemplatesTab: React.FC = () => {
 
         if (res.success) {
           setTemplates(res.templates);
-          setPagination(res.pagination);
+          setPagination(res.pagination ?? null);
           setCurrentPage(page);
         } else {
           toast.error(res.error || "Failed to load templates");
         }
-      } catch (err: any) {
-        toast.error(err.message || "Failed to load templates");
+      } catch (err: unknown) {
+        const message =
+          err instanceof Error ? err.message : "Failed to load templates";
+        toast.error(message);
       } finally {
         setLoading(false, { overlay: true });
       }
@@ -73,7 +76,15 @@ export const AdminNotificationTemplatesTab: React.FC = () => {
   );
 
   useEffect(() => {
-    fetchTemplates(1, search, categoryFilter);
+    let active = true;
+    void Promise.resolve().then(() => {
+      if (active) {
+        void fetchTemplates(1, search, categoryFilter);
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, [fetchTemplates, search, categoryFilter]);
 
   const handleConfirmDiscard = async () => {
@@ -92,8 +103,10 @@ export const AdminNotificationTemplatesTab: React.FC = () => {
       } else {
         toast.error(res.error || "Failed to delete template");
       }
-    } catch (err: any) {
-      toast.error(err.message || "Failed to delete template");
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error ? err.message : "Failed to delete template";
+      toast.error(message);
     } finally {
       setLoading(false, { overlay: false });
     }
@@ -336,7 +349,10 @@ export const AdminNotificationTemplatesTab: React.FC = () => {
                     variant={ButtonVariants.SECONDARY}
                     size={ButtonSizes.SM}
                     disabled={!pagination.prev_page}
-                    onClick={() => fetchTemplates(pagination.prev_page)}
+                    onClick={() =>
+                      pagination.prev_page &&
+                      void fetchTemplates(pagination.prev_page)
+                    }
                   >
                     Previous
                   </Button>
@@ -345,7 +361,10 @@ export const AdminNotificationTemplatesTab: React.FC = () => {
                     variant={ButtonVariants.SECONDARY}
                     size={ButtonSizes.SM}
                     disabled={!pagination.next_page}
-                    onClick={() => fetchTemplates(pagination.next_page)}
+                    onClick={() =>
+                      pagination.next_page &&
+                      void fetchTemplates(pagination.next_page)
+                    }
                   >
                     Next
                   </Button>

@@ -170,9 +170,16 @@ export const AdminLogsPage: React.FC<IAdminLogsPageProps> = ({
   ]);
 
   useEffect(() => {
-    if (!permissionsLoading) {
-      void loadLogs();
-    }
+    if (permissionsLoading) return;
+    let active = true;
+    void Promise.resolve().then(() => {
+      if (active) {
+        void loadLogs();
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, [loadLogs, permissionsLoading]);
 
   const handleUndiscard = async (log: IAdminLog) => {

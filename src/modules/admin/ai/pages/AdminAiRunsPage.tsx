@@ -93,9 +93,11 @@ export const AdminAiRunsPage: React.FC = () => {
     [setSearchParams],
   );
 
-  useEffect(() => {
+  const [prevSearchQuery, setPrevSearchQuery] = useState(searchQuery);
+  if (searchQuery !== prevSearchQuery) {
+    setPrevSearchQuery(searchQuery);
     setSearchInput(searchQuery);
-  }, [searchQuery]);
+  }
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -118,7 +120,7 @@ export const AdminAiRunsPage: React.FC = () => {
   );
 
   const modelFilterOptions = useMemo(() => {
-    let models: { value: string; label: string }[] = [];
+    let models: { value: string; label: string }[];
     if (providerFilter && AI_PROVIDER_MODELS[providerFilter]) {
       models = AI_PROVIDER_MODELS[providerFilter];
     } else {
@@ -206,7 +208,15 @@ export const AdminAiRunsPage: React.FC = () => {
   ]);
 
   useEffect(() => {
-    void loadRuns();
+    let active = true;
+    void Promise.resolve().then(() => {
+      if (active) {
+        void loadRuns();
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, [loadRuns]);
 
   const columns: IAdminTableColumn<IAdminAiRun>[] = useMemo(

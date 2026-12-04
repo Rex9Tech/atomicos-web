@@ -136,7 +136,15 @@ export const AdminPurchasesPage: React.FC = () => {
   ]);
 
   useEffect(() => {
-    void loadPurchases();
+    let active = true;
+    void Promise.resolve().then(() => {
+      if (active) {
+        void loadPurchases();
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, [loadPurchases]);
 
   const columns: IAdminTableColumn<IAdminPurchase>[] = useMemo(

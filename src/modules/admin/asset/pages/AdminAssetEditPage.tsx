@@ -131,13 +131,14 @@ export const AdminAssetEditPage: React.FC = () => {
 
   useEffect(() => {
     if (!id) return;
-
-    setAsset(null);
-    setError("");
+    let active = true;
 
     const loadAsset = async () => {
+      setAsset(null);
+      setError("");
       setLoading(true);
       const result = await Admin.AssetController.getAsset(id);
+      if (!active) return;
       setLoading(false);
 
       if (result.success && result.asset) {
@@ -149,7 +150,15 @@ export const AdminAssetEditPage: React.FC = () => {
       }
     };
 
-    void loadAsset();
+    void Promise.resolve().then(() => {
+      if (active) {
+        void loadAsset();
+      }
+    });
+
+    return () => {
+      active = false;
+    };
   }, [id, setLoading, t]);
 
   const handleSubmitEdit = async (values: IAdminAssetEditFormValues) => {

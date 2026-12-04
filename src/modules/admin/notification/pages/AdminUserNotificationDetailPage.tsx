@@ -1,6 +1,6 @@
 // src/modules/admin/notification/pages/AdminUserNotificationDetailPage.tsx
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import AppRoutes from "../../../../AppRoutes";
 import { iconsLib } from "../../../../assets";
@@ -51,13 +51,14 @@ export const AdminUserNotificationDetailPage: React.FC = () => {
     loadUserNotification,
   );
   const [notification, setNotification] =
-    useState<IAdminUserNotification | null>(null);
-
-  useEffect(() => {
-    if (record) {
-      setNotification(record);
-    }
-  }, [record]);
+    useState<IAdminUserNotification | null>(record ?? null);
+  const [prevRecord, setPrevRecord] = useState<IAdminUserNotification | null>(
+    record ?? null,
+  );
+  if (record && record !== prevRecord) {
+    setPrevRecord(record);
+    setNotification(record);
+  }
 
   const [isDiscardOpen, setIsDiscardOpen] = useState(false);
   const [isUndiscardOpen, setIsUndiscardOpen] = useState(false);

@@ -111,7 +111,15 @@ export const AdminChatRoomsPage: React.FC<IAdminChatRoomsPageProps> = ({
   }, [can, page, setLoading, sortBy, sortOrder, t, view]);
 
   useEffect(() => {
-    void loadRooms();
+    let active = true;
+    void Promise.resolve().then(() => {
+      if (active) {
+        void loadRooms();
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, [loadRooms]);
 
   const handleUndiscard = async (room: IAdminChatRoom) => {
