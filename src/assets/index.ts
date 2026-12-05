@@ -101,7 +101,7 @@ import noteSound from "./sounds/note.mp3";
 // ============================================================
 
 export const images = {
-  banner: { src: banner, alt: "Banner image", title: "AtomicOS Banner" },
+  banner: { src: banner, alt: "AtomicOS Banner", title: "AtomicOS Banner" },
   darkBrickWall: {
     src: darkBrickWall,
     alt: "Dark Brick Wall",
@@ -138,7 +138,7 @@ export const brand = {
 // ============================================================
 
 export const icons = {
-  logo: { src: atomicosAppIcon, alt: "AtomicOS logo", title: "AtomicOS" },
+  logo: { src: atomicosAppIcon, alt: "AtomicOS Logo", title: "AtomicOS" },
   instagram: { src: instagramIcon, alt: "Instagram icon", title: "Instagram" },
   google: { src: googleIcon, alt: "Google icon", title: "Google" },
   github: { src: githubSvg, alt: "GitHub", title: "GitHub" },

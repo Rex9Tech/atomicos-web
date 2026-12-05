@@ -1,6 +1,6 @@
 import AppRoutes from "../../../AppRoutes";
 
-const NOTIFICATION_ROUTE_ORIGIN = "https://notification.atomicos.local";
+const NOTIFICATION_ROUTE_ORIGIN = "https://notification.atomicos.io";
 const EXTERNAL_LINK_PROTOCOL = "https:";
 
 export const NOTIFICATION_ROUTES = {

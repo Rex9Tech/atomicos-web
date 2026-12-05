@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { iconsLib } from "../../../assets";
 import { useAuth } from "../../../contexts";
+import { formatLocalDate } from "../../../helpers/date.helper";
 import {
   Button,
   ButtonVariants,
@@ -19,17 +20,6 @@ function getAuthorInitials(name?: string | null): string {
   const parts = name.trim().split(/\s+/);
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
-}
-
-function formatFeedbackDate(value?: string): string {
-  if (!value) return "";
-  const parsed = new Date(value);
-  if (Number.isNaN(parsed.getTime())) return "";
-  return parsed.toLocaleDateString(undefined, {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
 }
 
 function formatCategoryLabel(category?: string): string {
@@ -142,7 +132,7 @@ export const FeedbackSection: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {feedbacks.map((item) => {
             const authorName = item.user_name?.trim() || "AtomicOS User";
-            const dateLabel = formatFeedbackDate(item.created_at);
+            const dateLabel = formatLocalDate(item.created_at);
 
             return (
               <article
