@@ -26,14 +26,14 @@ const SUBSCRIPTION_PLANS: IPlanTier[] = [
     priceUsd: "$25",
     periodSuffix: "/month",
     credits: "480 Credits every month",
-    minutes: "4,800 mins (80 hrs) of meetings",
+    minutes: "Up to 4,800 mins (80 hrs) of meetings",
     tagline: "For regular meetings and daily notes",
     popular: true,
     perks: [
-      "480 Customer Credits every month",
-      "4,800 mins (80 hrs) of meetings (1 Credit = 10 min)",
+      "480 Credits every month",
+      "Up to 4,800 mins (80 hrs) of meetings",
       "Live transcription, AI summaries & AI chat",
-      "Google Calendar sync & reminders",
+      "Native iOS & Android calendar + smart reminders",
       "English & Burmese speech and interface",
     ],
   },
@@ -45,13 +45,13 @@ const SUBSCRIPTION_PLANS: IPlanTier[] = [
     savingsBadge: "Save $60 · 20% off",
     periodSuffix: "/year",
     credits: "5,760 Credits every year (480/mo)",
-    minutes: "57,600 mins (960 hrs) of meetings",
+    minutes: "Up to 57,600 mins (960 hrs) of meetings",
     tagline: "Everything in Month — $20/mo, billed yearly",
     perks: [
-      "5,760 Customer Credits every year (480/month)",
-      "57,600 mins (960 hrs) of meetings (1 Credit = 10 min)",
+      "5,760 Credits every year (480/month)",
+      "Up to 57,600 mins (960 hrs) of meetings",
       "Live transcription, AI summaries & AI chat",
-      "Google Calendar sync & reminders",
+      "Native iOS & Android calendar + smart reminders",
       "English & Burmese speech and interface",
     ],
   },
@@ -60,17 +60,17 @@ const SUBSCRIPTION_PLANS: IPlanTier[] = [
 const USAGE_BREAKDOWN = [
   {
     label: "Transcription",
-    estimate: "~2.5 Credits",
-    detail: "Based on recording duration",
+    estimate: "Live & Batch Audio",
+    detail: "Metered by exact provider audio cost",
   },
   {
     label: "AI Summary",
-    estimate: "~1 Credit",
+    estimate: "Token-metered",
     detail: "Based on input & output tokens",
   },
   {
-    label: "AI Chat (10 Qs)",
-    estimate: "~2.5 Credits",
+    label: "AI Chat",
+    estimate: "Token-metered",
     detail: "Only charged when you chat",
   },
 ];
@@ -81,12 +81,8 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
   id = "Pricing",
 }) => {
   const openApp = useOpenApp();
-  const {
-    hasFreeCreditsPromo,
-    freeCreditsAmount,
-    freeMinutesAmount,
-    freeMinutesSummary,
-  } = usePublicSettings();
+  const { hasFreeCreditsPromo, freeCreditsAmount, freeMinutesSummary } =
+    usePublicSettings();
 
   const renderPlanCard = (plan: IPlanTier) => (
     <div
@@ -178,8 +174,8 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
             <>
               New users start with{" "}
               <span className="text-primary font-bold">
-                {freeCreditsAmount.toLocaleString()} free credits (
-                {freeMinutesSummary})
+                {freeCreditsAmount.toLocaleString()} free credits (~
+                {freeMinutesSummary} est.)
               </span>{" "}
               on signup — no credit card required. Upgrade anytime with USD
               (Stripe) or MMK (MMQR).
@@ -207,12 +203,12 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
                   Get {freeCreditsAmount.toLocaleString()} Free Credits on Signup
                 </span>
                 <span className="inline-flex items-center rounded-full bg-primary/20 border border-primary/40 px-2.5 py-0.5 text-xs font-extrabold text-primary">
-                  {freeMinutesSummary} of meetings
+                  ~{freeMinutesSummary} est.
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-base-content/70">
-                Calculated at 1 Credit = 10 mins — try live transcription, AI
-                summaries, and AI chat with no credit card required.
+                Try live transcription, AI summaries, and AI chat with no credit
+                card required.
               </p>
             </div>
           </div>
@@ -223,7 +219,7 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
             onClick={openApp}
             className="shrink-0 rounded-full! bg-primary! border-primary! text-primary-content! font-bold px-5! py-2.5! shadow-[0_6px_24px_rgba(var(--color-primary-rgb),0.28)] hover:bg-primary-dark! hover:border-primary-dark! hover:text-white!"
           >
-            Claim {freeMinutesAmount.toLocaleString()} free mins
+            Start with {freeCreditsAmount.toLocaleString()} credits
             <iconsLib.arrowRight className="w-4 h-4 ml-1.5" />
           </Button>
         </div>
@@ -238,7 +234,7 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
       <div className="mt-6 al-surface rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6 al-reveal">
         <div className="space-y-2">
           <div className="text-xs font-bold uppercase tracking-wider text-primary">
-            Standard 60-Minute Meeting ≈ 6 Credits (1 Credit = 10 Minutes)
+            Usage-based billing — pay only for actual audio &amp; AI tokens
           </div>
           <div className="flex flex-wrap gap-3 pt-1">
             {USAGE_BREAKDOWN.map((item) => (

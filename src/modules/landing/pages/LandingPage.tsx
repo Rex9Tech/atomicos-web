@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import {
   LandingNav,
+  NeuralBackdrop,
   HeroSection,
   CapabilityStrip,
   FeatureBento,
@@ -98,6 +99,7 @@ export const LandingPage: React.FC<ILandingPageProps> = ({ hideEnter }) => {
       className="al-root min-h-screen w-full font-primary selection:bg-primary selection:text-primary-content"
     >
       <div className="al-bg" aria-hidden="true" />
+      <NeuralBackdrop />
 
       <div className="al-content">
         <LandingNav
@@ -114,7 +116,7 @@ export const LandingPage: React.FC<ILandingPageProps> = ({ hideEnter }) => {
           <PricingPreviewSection />
           <PlatformsSection />
           <FeedbackSection />
-          <FaqSection variant="general" className="my-8" />
+          <FaqSection className="my-8" />
           <SupportCta />
           <LandingFooter activePage="home" />
         </main>

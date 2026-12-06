@@ -27,7 +27,6 @@ export interface IAdminProduct {
   app_store_product_id?: string | null;
   available_on_myanmyanpay?: boolean;
   credits?: number;
-  customer_credits?: number;
   in_app?: boolean;
   supported_providers?: string[];
   thumbnail_url?: string | null;

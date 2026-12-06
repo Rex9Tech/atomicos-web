@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { brand, iconsLib } from "../../../assets";
 import { Asset, Button, ButtonVariants, ComponentSizes, TextLink } from "../../../design";
-import { isRex9LandingDomain, useOpenApp, usePublicSettings } from "../helpers";
+import { useOpenApp } from "../helpers";
 
 export interface ILandingNavProps {
   activeSection?: string;
@@ -23,13 +23,11 @@ const NAV_ITEMS = [
 export const LandingNav: React.FC<ILandingNavProps> = ({
   activeSection = "#Home",
   onSectionClick,
-  hideEnter,
+  hideEnter = false,
 }) => {
   const openApp = useOpenApp();
-  const { hasFreeCreditsPromo, freeCreditsAmount, freeMinutesAmount } =
-    usePublicSettings();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const shouldHideEnter = hideEnter ?? isRex9LandingDomain();
+  const shouldHideEnter = hideEnter;
 
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>,
@@ -56,14 +54,16 @@ export const LandingNav: React.FC<ILandingNavProps> = ({
     <TextLink
       href="#Home"
       onClick={(e) => handleNavClick(e, "#Home")}
-      className="flex items-center gap-2.5 no-underline select-none group text-base-content! hover:no-underline"
+      className="flex items-center gap-3 no-underline select-none group text-base-content! hover:no-underline"
       aria-label="AtomicOS home"
     >
-      <Asset
-        asset={brand.appIcon}
-        showLoadingPlaceholder={false}
-        className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 select-none rounded-[10px] transition-transform duration-300 group-hover:scale-105 shadow-[0_0_18px_rgba(var(--color-primary-rgb),0.28)]"
-      />
+      <span className="al-neu-medallion-sm group-hover:scale-105">
+        <Asset
+          asset={brand.appIcon}
+          showLoadingPlaceholder={false}
+          className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 select-none rounded-[10px]"
+        />
+      </span>
       <span className="font-primary text-xl sm:text-2xl font-bold tracking-tight">
         Atomic<span className="text-primary font-extrabold">OS</span>
       </span>
@@ -75,30 +75,11 @@ export const LandingNav: React.FC<ILandingNavProps> = ({
       variant={ButtonVariants.PRIMARY}
       size={ComponentSizes.SM}
       onClick={handleOpenApp}
-      className={`group rounded-full! bg-primary! border-primary! text-primary-content! font-bold hover:bg-primary-dark! hover:border-primary-dark! hover:text-white! shadow-[0_0_22px_rgba(var(--color-primary-rgb),0.38)] transition-all duration-200 ${
-        full ? "pl-4! pr-2.5! py-1.5!" : "py-1.5! px-3! text-xs!"
+      className={`rounded-full! bg-primary! border-primary! text-primary-content! font-bold hover:bg-primary-dark! hover:border-primary-dark! hover:text-white! shadow-[0_0_22px_rgba(var(--color-primary-rgb),0.38)] transition-all duration-200 ${
+        full ? "px-5! py-1.5!" : "py-1.5! px-3.5! text-xs!"
       }`}
     >
-      {hasFreeCreditsPromo ? (
-        full ? (
-          <span className="inline-flex items-center gap-2">
-            <iconsLib.sparkles className="w-3.5 h-3.5 shrink-0" />
-            <span>Get {freeCreditsAmount.toLocaleString()} Free Credits</span>
-            <span className="rounded-full bg-black/20 group-hover:bg-white/20 px-2.5 py-0.5 text-[11px] font-extrabold tracking-tight transition-colors">
-              {freeMinutesAmount.toLocaleString()} mins
-            </span>
-          </span>
-        ) : (
-          <span className="inline-flex items-center gap-1.5">
-            <span>{freeCreditsAmount.toLocaleString()} Free</span>
-            <span className="rounded-full bg-black/20 px-1.5 py-0.5 text-[10px] font-extrabold">
-              {freeMinutesAmount.toLocaleString()}m
-            </span>
-          </span>
-        )
-      ) : (
-        "Start free"
-      )}
+      {full ? "Get AtomicOS" : "Get App"}
     </Button>
   );
 

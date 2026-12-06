@@ -451,12 +451,12 @@ export const AdminProductForm: React.FC<IAdminProductFormProps> = ({
 
         <div className="flex flex-col">
           <NumberInput
-            label="Actual Credits granted on purchase"
+            label="Credits granted on purchase"
             min={0}
-            step={100}
+            step={1}
             value={values.credits ?? 0}
-            allowDecimals={false}
-            helperText={`1 Customer Credit = 100 Actual Credits (currently ${((values.credits ?? 0) / 100).toLocaleString()} Customer Credits).`}
+            allowDecimals={true}
+            helperText="Unified decimal credits granted to the user on purchase or subscription renewal."
             onChange={(val) => updateValue("credits", val ?? 0)}
           />
         </div>

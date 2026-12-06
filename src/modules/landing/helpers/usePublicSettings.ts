@@ -18,20 +18,29 @@ export interface IPublicAppSettings {
 
 const DEFAULT_SETTINGS: IPublicAppSettings = {
   free_credits_enabled: true,
-  free_credits_amount: 100,
-  configured_free_credits_amount: 100,
-  feedback_reward_enabled: true,
-  feedback_reward_credits: 50,
-  configured_feedback_reward_credits: 50,
+  free_credits_amount: 10,
+  configured_free_credits_amount: 10,
+  feedback_reward_enabled: false,
+  feedback_reward_credits: 0,
+  configured_feedback_reward_credits: 0,
   ios_store_url: null,
   android_store_url: PLAY_STORE_URL || null,
 };
 
+const CACHE_TTL_MS = 60_000;
 let cachedSettings: IPublicAppSettings | null = null;
+let cachedAt = 0;
 let inflightPromise: Promise<IPublicAppSettings> | null = null;
 
+export function invalidatePublicSettingsCache(): void {
+  cachedSettings = null;
+  cachedAt = 0;
+}
+
 async function fetchPublicSettings(): Promise<IPublicAppSettings> {
-  if (cachedSettings) return cachedSettings;
+  if (cachedSettings && Date.now() - cachedAt < CACHE_TTL_MS) {
+    return cachedSettings;
+  }
   if (inflightPromise) return inflightPromise;
 
   inflightPromise = api
@@ -58,6 +67,7 @@ async function fetchPublicSettings(): Promise<IPublicAppSettings> {
           ios_store_url: data.ios_store_url || null,
           android_store_url: data.android_store_url || PLAY_STORE_URL || null,
         };
+        cachedAt = Date.now();
         return cachedSettings;
       }
       return DEFAULT_SETTINGS;

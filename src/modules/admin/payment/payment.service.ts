@@ -221,14 +221,14 @@ class PaymentService {
   getCreditSettings(): Promise<
     IApiResponse<IApiEnvelope<IAdminCreditSettings>>
   > {
-    return api.get(AppRoutes.server.protected.admin.PAYMENT_CREDITS_SETTINGS);
+    return api.get(AppRoutes.server.protected.admin.SETTINGS);
   }
 
   updateCreditSettings(
     payload: IUpdateCreditSettingsPayload,
   ): Promise<IApiResponse<IApiEnvelope<IAdminCreditSettings>>> {
     return api.put(
-      AppRoutes.server.protected.admin.PAYMENT_CREDITS_SETTINGS,
+      AppRoutes.server.protected.admin.SETTINGS,
       payload,
     );
   }

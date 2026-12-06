@@ -7,7 +7,7 @@ import AppRoutes from "../../../AppRoutes";
 import { LANDING_DATA } from "../constants";
 import { StoreBadges } from "./StoreBadges";
 
-export type LandingFooterPage = "home" | "vs" | "privacy" | "terms";
+export type LandingFooterPage = "home" | "privacy" | "terms";
 
 export interface ILandingFooterProps {
   activePage?: LandingFooterPage;
@@ -50,6 +50,9 @@ export const LandingFooter: React.FC<ILandingFooterProps> = ({
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-xs font-medium">
           <a href={homeAnchor("#Features")} className={anchorClass}>
             Features
+          </a>
+          <a href={homeAnchor("#Pricing")} className={anchorClass}>
+            Pricing
           </a>
           <a href={homeAnchor("#Platforms")} className={anchorClass}>
             Platforms

@@ -109,6 +109,10 @@ export interface IAdminCreditSummary {
     spent: number;
     outstanding: number;
     users_with_credits: number;
+    actual_cost_usd?: number;
+    total_prompt_tokens?: number;
+    total_completion_tokens?: number;
+    total_audio_seconds?: number;
   };
   spend_by_source: Record<string, number>;
   grant_by_source: Record<string, number>;
@@ -120,6 +124,8 @@ export interface IAdminCreditSettings {
   free_credits_amount: number;
   feedback_reward_enabled?: boolean;
   feedback_reward_credits?: number;
+  credits_per_usd?: number;
+  subscription_credits_rollover?: boolean;
   ios_store_url?: string | null;
   android_store_url?: string | null;
   updated_at?: string;
@@ -130,6 +136,8 @@ export interface IUpdateCreditSettingsPayload {
   free_credits_amount?: number;
   feedback_reward_enabled?: boolean;
   feedback_reward_credits?: number;
+  credits_per_usd?: number;
+  subscription_credits_rollover?: boolean;
   ios_store_url?: string | null;
   android_store_url?: string | null;
 }

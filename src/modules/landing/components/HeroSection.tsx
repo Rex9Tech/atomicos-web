@@ -1,31 +1,35 @@
 // src/modules/landing/components/HeroSection.tsx
 
 import React, { useState } from "react";
-import { iconsLib } from "../../../assets";
-import { Button, ButtonVariants, ComponentSizes } from "../../../design";
+import { brand, iconsLib } from "../../../assets";
+import {
+  Asset,
+  Button,
+  ButtonVariants,
+  ComponentSizes,
+} from "../../../design";
 import { useOpenApp, usePublicSettings } from "../helpers";
-import { StoreBadges } from "./StoreBadges";
 
 const TURNS = [
   {
-    speaker: "Speaker 1",
+    speaker: "Sarah",
     tone: "1",
     text: "Okay team — the pricing experiment closed with a 12% lift.",
   },
   {
-    speaker: "Speaker 2",
+    speaker: "Alex",
     tone: "2",
-    text: "Great. Let's ship the annual plan at eight dollars a month.",
+    text: "Great. Let's ship the annual plan at twenty dollars a month.",
   },
   {
-    speaker: "Speaker 3",
+    speaker: "Maya",
     tone: "3",
     text: "I'll draft the changelog entry and brief support by Friday.",
   },
 ];
 
 const SUMMARY_POINTS = [
-  "Annual plan at $8/mo approved",
+  "Annual plan at $20/mo approved",
   "Changelog + support handoff assigned",
   "Follow-up review on Friday",
 ];
@@ -42,19 +46,20 @@ const DEMO_PROMPTS: IDemoPrompt[] = [
     id: "decisions",
     label: "What was decided?",
     question: "What was decided in this sync?",
-    answer: "Annual plan at $8/mo approved after a 12% lift — shipping Friday.",
+    answer: "Annual plan at $20/mo approved after a 12% lift — shipping Friday.",
   },
   {
     id: "actions",
     label: "Action items",
     question: "Who owns the next steps?",
-    answer: "Speaker 3 owns the changelog draft and support briefing by Friday.",
+    answer: "Maya owns the changelog draft and support briefing by Friday.",
   },
   {
     id: "followup",
     label: "Follow-up email",
     question: "Draft a 1-line team update",
-    answer: "Hi team — we're launching the $8/mo annual plan Friday; changelog & support brief coming shortly.",
+    answer:
+      "Hi team — we're launching the $20/mo annual plan Friday; changelog & support brief coming shortly.",
   },
 ];
 
@@ -67,7 +72,8 @@ const ProductShowcase: React.FC = () => {
     DEMO_PROMPTS[0].id,
   );
   const activePrompt =
-    DEMO_PROMPTS.find((item) => item.id === selectedPromptId) ?? DEMO_PROMPTS[0];
+    DEMO_PROMPTS.find((item) => item.id === selectedPromptId) ??
+    DEMO_PROMPTS[0];
 
   return (
     <div className="relative flex items-center justify-center py-7 sm:py-4">
@@ -137,7 +143,7 @@ const ProductShowcase: React.FC = () => {
                     key={point}
                     className="flex items-start gap-2 text-[12.5px] text-base-content/90"
                   >
-                    <iconsLib.check className="mt-[1px] w-3 h-3 shrink-0 text-primary" />
+                    <iconsLib.check className="mt-px w-3 h-3 shrink-0 text-primary" />
                     {point}
                   </li>
                 ))}
@@ -146,56 +152,61 @@ const ProductShowcase: React.FC = () => {
 
             {/* Interactive Ask-anything demo */}
             <div className="al-ask-row">
-              <div className="flex flex-wrap gap-1.5 mb-2">
-                {DEMO_PROMPTS.map((item) => {
-                  const active = item.id === activePrompt.id;
-                  return (
-                    <Button
-                      key={item.id}
-                      variant={
-                        active
-                          ? ButtonVariants.PRIMARY
-                          : ButtonVariants.TERTIARY
-                      }
-                      size={ComponentSizes.XS}
-                      onClick={() => setSelectedPromptId(item.id)}
-                      className={
-                        active
-                          ? "rounded-full! px-2.5! py-1! text-[11px]! font-bold bg-primary! border-primary! text-primary-content!"
-                          : "rounded-full! px-2.5! py-1! text-[11px]! font-medium bg-glass-card! border! border-glass-border! text-base-content/75! hover:border-glass-border-hover!"
-                      }
-                    >
-                      {item.label}
-                    </Button>
-                  );
-                })}
-              </div>
+              <div className="al-neu-inset rounded-2xl p-2.5">
+                <div className="flex flex-wrap gap-1.5 mb-2.5">
+                  {DEMO_PROMPTS.map((item) => {
+                    const active = item.id === activePrompt.id;
+                    return (
+                      <Button
+                        key={item.id}
+                        variant={
+                          active
+                            ? ButtonVariants.PRIMARY
+                            : ButtonVariants.TERTIARY
+                        }
+                        size={ComponentSizes.XS}
+                        onClick={() => setSelectedPromptId(item.id)}
+                        className={
+                          active
+                            ? "rounded-full! px-2.5! py-1! text-[11px]! font-bold bg-primary! border-primary! text-primary-content!"
+                            : "rounded-full! px-2.5! py-1! text-[11px]! font-medium bg-glass-card! border! border-glass-border! text-base-content/75! hover:border-glass-border-hover!"
+                        }
+                      >
+                        {item.label}
+                      </Button>
+                    );
+                  })}
+                </div>
 
-              <div className="al-ask-input">
-                <iconsLib.sparkles className="w-3.5 h-3.5 text-primary shrink-0" />
-                <span className="text-[12px] text-base-content/85 truncate">
-                  {activePrompt.question}
-                </span>
-                <span className="al-send shrink-0">
-                  <iconsLib.arrowRight className="w-3 h-3" />
-                </span>
-              </div>
-              <div className="al-ask-answer">
-                <span className="text-[9.5px] font-bold uppercase tracking-[0.14em] text-primary">
-                  Instant Answer
-                </span>
-                <p className="mt-0.5 text-[12.5px] leading-snug text-base-content/95">
-                  {activePrompt.answer}
-                </p>
+                <div className="al-ask-input">
+                  <iconsLib.sparkles className="w-3.5 h-3.5 text-primary shrink-0" />
+                  <span className="text-[12px] text-base-content/85 truncate">
+                    {activePrompt.question}
+                  </span>
+                  <span className="al-send shrink-0">
+                    <iconsLib.arrowRight className="w-3 h-3" />
+                  </span>
+                </div>
+                <div className="al-ask-answer">
+                  <span className="text-[9.5px] font-bold uppercase tracking-[0.14em] text-primary">
+                    Instant Answer
+                  </span>
+                  <p className="mt-0.5 text-[12.5px] leading-snug text-base-content/95">
+                    {activePrompt.answer}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
         {/* Floating status chips — kept off the screenshot content */}
-        <div className="al-hero-chip al-hero-chip-a al-float" aria-hidden="true">
-          <iconsLib.userGroup className="h-3.5 w-3.5 text-primary" />
-          3 speakers detected
+        <div
+          className="al-hero-chip al-hero-chip-a al-float"
+          aria-hidden="true"
+        >
+          <iconsLib.userGroup className="h-3.5 w-3.5 text-primary" />3 speakers
+          detected
         </div>
 
         <div
@@ -213,26 +224,14 @@ const ProductShowcase: React.FC = () => {
 
 export const HeroSection: React.FC = () => {
   const openApp = useOpenApp();
-  const {
-    hasFreeCreditsPromo,
-    freeCreditsAmount,
-    freeMinutesAmount,
-    freeMinutesSummary,
-  } = usePublicSettings();
+  const { hasFreeCreditsPromo, freeCreditsAmount, freeMinutesSummary } =
+    usePublicSettings();
 
-  const trustSignals = hasFreeCreditsPromo
-    ? [
-        `${freeCreditsAmount.toLocaleString()} free credits (${freeMinutesAmount.toLocaleString()} mins) on signup`,
-        "No credit card required",
-        "English & Burmese",
-        "Google Calendar sync",
-      ]
-    : [
-        "Instant workspace setup",
-        "No credit card required",
-        "English & Burmese",
-        "Google Calendar sync",
-      ];
+  const trustSignals = [
+    "No credit card required",
+    "English & Burmese",
+    "Native iOS & Android calendar",
+  ];
 
   return (
     <section
@@ -242,7 +241,14 @@ export const HeroSection: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
         {/* Copy */}
         <div className="lg:col-span-6 text-center lg:text-left space-y-6">
-          <div className="al-enter flex flex-wrap items-center justify-center lg:justify-start gap-2">
+          <div className="al-enter flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+            <span className="al-neu-medallion shrink-0">
+              <Asset
+                asset={brand.mark}
+                showLoadingPlaceholder={false}
+                className="h-10 w-10 rounded-[14px] select-none"
+              />
+            </span>
             <div className="al-chip">
               <iconsLib.sparkles className="w-4 h-4 text-primary" />
               <span className="text-xs font-bold tracking-[0.14em] uppercase">
@@ -251,10 +257,9 @@ export const HeroSection: React.FC = () => {
             </div>
             {hasFreeCreditsPromo && (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/15 border border-primary/35 px-3 py-1 text-xs font-bold text-primary">
-                <span>🎁</span>
                 <span>
-                  {freeCreditsAmount.toLocaleString()} free credits ·{" "}
-                  {freeMinutesSummary} free
+                  Includes {freeCreditsAmount.toLocaleString()} free credits (~
+                  {freeMinutesSummary} est.)
                 </span>
               </span>
             )}
@@ -269,9 +274,7 @@ export const HeroSection: React.FC = () => {
             Record live meetings, notes, and files as searchable{" "}
             <strong className="text-base-content font-semibold">atoms</strong>,
             group them into{" "}
-            <strong className="text-base-content font-semibold">
-              neurons
-            </strong>
+            <strong className="text-base-content font-semibold">neurons</strong>
             , and ask AI anything — in English or Burmese.
           </p>
 
@@ -282,18 +285,7 @@ export const HeroSection: React.FC = () => {
               onClick={openApp}
               className="w-full sm:w-auto rounded-full! bg-primary! border-primary! text-primary-content! font-bold px-7! shadow-[0_6px_30px_rgba(var(--color-primary-rgb),0.3)] hover:bg-primary-dark! hover:border-primary-dark! hover:text-white!"
             >
-              {hasFreeCreditsPromo ? (
-                <span className="inline-flex items-center gap-2">
-                  <span>
-                    Claim {freeCreditsAmount.toLocaleString()} free credits
-                  </span>
-                  <span className="rounded-full bg-black/20 px-2.5 py-0.5 text-xs font-extrabold">
-                    {freeMinutesAmount.toLocaleString()} mins
-                  </span>
-                </span>
-              ) : (
-                "Start free now"
-              )}
+              Start free
               <iconsLib.arrowRight className="w-4 h-4 ml-2" />
             </Button>
 
@@ -312,12 +304,6 @@ export const HeroSection: React.FC = () => {
               See how it works
             </Button>
           </div>
-
-          {/* App Store & Google Play frosted-glass pill badges */}
-          <StoreBadges
-            size="md"
-            className="al-enter al-enter-delay-3 justify-center lg:justify-start pt-1"
-          />
 
           {/* Friction-reducing trust strip */}
           <div className="al-enter al-enter-delay-3 flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 pt-1 text-xs text-base-content/70">

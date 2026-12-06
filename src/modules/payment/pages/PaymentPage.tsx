@@ -130,9 +130,24 @@ export const PaymentPage: React.FC = () => {
     );
   };
 
+  const isLiveSubscription = (subscription: ISubscription) => {
+    if (!subscription.active || subscription.ended_at) return false;
+    if (
+      subscription.provider === "myanmyanpay" &&
+      subscription.current_period_end &&
+      new Date(subscription.current_period_end).getTime() <= Date.now()
+    ) {
+      return false;
+    }
+    return true;
+  };
+
   const getActiveSubscription = (productId: string) => {
     return subscriptions.find(
-      (s) => s.product_id === productId && s.active && !s.canceled_at,
+      (s) =>
+        s.product_id === productId &&
+        isLiveSubscription(s) &&
+        !s.canceled_at,
     );
   };
 
@@ -140,9 +155,8 @@ export const PaymentPage: React.FC = () => {
     return subscriptions.find(
       (s) =>
         s.product_id === productId &&
-        s.active &&
-        s.canceled_at && // scheduled for cancellation
-        !s.ended_at,
+        isLiveSubscription(s) &&
+        s.canceled_at,
     );
   };
 
@@ -151,6 +165,10 @@ export const PaymentPage: React.FC = () => {
       (s) => s.product_id === productId && s.status === "canceled",
     );
   };
+
+  const anyActiveSubscription = subscriptions.find((s) =>
+    isLiveSubscription(s),
+  );
 
   const renderProductActions = (product: IProduct) => {
     const isFree = product.free || product.unit_amount === 0;
@@ -164,24 +182,10 @@ export const PaymentPage: React.FC = () => {
     if (isFree) {
       if (hasAccess) {
         return (
-          <div className="space-y-3">
-            <div className="flex items-center gap-2">
-              <Badge variant={BadgeVariants.SUCCESS} size={ComponentSizes.MD}>
-                ✅ Free Access Claimed
-              </Badge>
-            </div>
-            <Button
-              variant={ButtonVariants.PRIMARY}
-              fullWidth
-              size={ComponentSizes.MD}
-              onClick={() =>
-                success(
-                  `useAccess verified: Active entitlement confirmed for ${product.name}`,
-                )
-              }
-            >
-              Access Unlocked 🎉
-            </Button>
+          <div className="space-y-2">
+            <Badge variant={BadgeVariants.SUCCESS} size={ComponentSizes.MD}>
+              ✅ Claimed
+            </Badge>
           </div>
         );
       }
@@ -209,6 +213,7 @@ export const PaymentPage: React.FC = () => {
           fallback="end of period"
         />
       );
+      const isStripe = !activeSub.provider || activeSub.provider === "stripe";
 
       return (
         <div className="space-y-3">
@@ -217,29 +222,23 @@ export const PaymentPage: React.FC = () => {
               ✅ Active Subscription
             </Badge>
           </div>
-          <Button
-            variant={ButtonVariants.PRIMARY}
-            fullWidth
-            size={ComponentSizes.MD}
-            onClick={() =>
-              success(
-                `useAccess verified: Active subscription entitlement confirmed for ${product.name}`,
-              )
-            }
-          >
-            Access Unlocked 🎉
-          </Button>
           <p className="text-xs text-base-content/60">
-            Next billing: {activeUntil}
+            {isStripe ? "Next billing:" : "Active until:"} {activeUntil}
           </p>
-          <Button
-            variant={ButtonVariants.SECONDARY}
-            fullWidth
-            size={ComponentSizes.SM}
-            onClick={() => setCancelTargetId(activeSub.id)}
-          >
-            {t(AppLocales.Payment.CancelSubscription)}
-          </Button>
+          {isStripe ? (
+            <Button
+              variant={ButtonVariants.SECONDARY}
+              fullWidth
+              size={ComponentSizes.SM}
+              onClick={() => setCancelTargetId(activeSub.id)}
+            >
+              {t(AppLocales.Payment.CancelSubscription)}
+            </Button>
+          ) : activeSub.provider !== "myanmyanpay" ? (
+            <p className="text-xs text-base-content/60">
+              Manage renewal in {activeSub.provider === "app_store" ? "App Store" : "Google Play"} settings.
+            </p>
+          ) : null}
         </div>
       );
     }
@@ -253,6 +252,7 @@ export const PaymentPage: React.FC = () => {
           fallback="end of period"
         />
       );
+      const isStripe = !canceledSub.provider || canceledSub.provider === "stripe";
 
       return (
         <div className="space-y-3">
@@ -261,26 +261,27 @@ export const PaymentPage: React.FC = () => {
               ⏳ Canceled (active until {activeUntil})
             </Badge>
           </div>
-          <Button
-            variant={ButtonVariants.PRIMARY}
-            fullWidth
-            size={ComponentSizes.MD}
-            onClick={() =>
-              success(
-                `useAccess verified: Active entitlement confirmed for ${product.name}`,
-              )
-            }
-          >
-            Access Unlocked 🎉
-          </Button>
-          <Button
-            variant={ButtonVariants.SECONDARY}
-            fullWidth
-            size={ComponentSizes.SM}
-            onClick={() => handleResume(canceledSub.id)}
-          >
-            {t(AppLocales.Payment.ResumeSubscription)}
-          </Button>
+          {isStripe && (
+            <Button
+              variant={ButtonVariants.SECONDARY}
+              fullWidth
+              size={ComponentSizes.SM}
+              onClick={() => handleResume(canceledSub.id)}
+            >
+              {t(AppLocales.Payment.ResumeSubscription)}
+            </Button>
+          )}
+        </div>
+      );
+    }
+
+    // Already subscribed on another recurring plan (prevent accidental double-buy)
+    if (product.recurring && !activeSub && !canceledSub && anyActiveSubscription) {
+      return (
+        <div className="space-y-2">
+          <div className="flex items-center justify-center rounded-xl border border-base-300 bg-base-200/60 px-3 py-2.5 text-xs font-semibold text-base-content/75">
+            You already have an active plan
+          </div>
         </div>
       );
     }
@@ -306,45 +307,7 @@ export const PaymentPage: React.FC = () => {
       );
     }
 
-    // One-time paid product with active access
-    if (!product.recurring && hasAccess) {
-      return (
-        <div className="space-y-3">
-          <div className="flex items-center gap-2">
-            <Badge variant={BadgeVariants.SUCCESS} size={ComponentSizes.MD}>
-              ✅ Lifetime Access Active
-            </Badge>
-          </div>
-          <Button
-            variant={ButtonVariants.PRIMARY}
-            fullWidth
-            size={ComponentSizes.MD}
-            onClick={() =>
-              success(
-                `useAccess verified: Lifetime entitlement confirmed for ${product.name}`,
-              )
-            }
-          >
-            Access Unlocked 🎉
-          </Button>
-          <Button
-            variant={ButtonVariants.SECONDARY}
-            fullWidth
-            size={ComponentSizes.SM}
-            onClick={() => setCheckoutProduct(product)}
-          >
-            Buy Again
-          </Button>
-          {purchaseCount > 0 && (
-            <p className="text-xs text-base-content/60 text-center">
-              Purchased {purchaseCount} time{purchaseCount > 1 ? "s" : ""}
-            </p>
-          )}
-        </div>
-      );
-    }
-
-    // One-time paid product previously purchased
+    // One-time credit pack previously purchased (allow top-up purchase anytime)
     if (!product.recurring && purchaseCount > 0) {
       return (
         <div className="space-y-3">
@@ -403,31 +366,13 @@ export const PaymentPage: React.FC = () => {
                 {product.description}
               </p>
 
-              {/* Active Entitlement Banner (useAccess verification) */}
+              {/* Active Plan Status Banner */}
               {hasActiveAccess(product.id) && (
-                <div className="mt-4 p-3 rounded-xl bg-success/10 border border-success/30 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className="text-success text-base">✓</span>
-                    <div>
-                      <div className="text-xs font-bold text-success">
-                        Access Unlocked
-                      </div>
-                      <div className="text-[11px] text-base-content/60">
-                        Entitlement active via useAccess
-                      </div>
-                    </div>
+                <div className="mt-4 p-3 rounded-xl bg-success/10 border border-success/30 flex items-center gap-2">
+                  <span className="text-success text-base">✓</span>
+                  <div className="text-xs font-bold text-success">
+                    Active Plan
                   </div>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      success(
-                        `useAccess verified: Entitlement active for ${product.name}`,
-                      )
-                    }
-                    className="text-xs font-bold text-success hover:underline px-2.5 py-1 rounded bg-success/15 hover:bg-success/25 transition-colors cursor-pointer"
-                  >
-                    Verify
-                  </button>
                 </div>
               )}
 

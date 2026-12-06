@@ -56,6 +56,7 @@ export const ADMIN_CREDIT_TABLE_KEYS = {
   MOVEMENT: "movement",
   SOURCE: "source",
   AMOUNT: "amount",
+  USAGE: "usage",
   BALANCE: "balance",
   DATE: "date",
 } as const;

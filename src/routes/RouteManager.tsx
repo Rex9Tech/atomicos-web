@@ -19,7 +19,7 @@ import {
   RootPage,
 } from "../design/pages";
 import { AnapanaRoute } from "../modules/anapana/pages";
-import { PrivacyPolicyPage, TermsPage, VsPage } from "../modules/landing";
+import { PrivacyPolicyPage, TermsPage } from "../modules/landing";
 import {
   AuthDialog,
   ForgotPasswordPage,
@@ -124,18 +124,6 @@ const router = createBrowserRouter(
         <Route
           path={AppRoutes.client.public.TERMS_AND_CONDITIONS}
           element={<TermsPage />}
-        />
-        <Route
-          path={AppRoutes.client.public.VS}
-          element={<VsPage />}
-        />
-        <Route
-          path="/vs-shipfast"
-          element={<Navigate to={AppRoutes.client.public.VS} replace />}
-        />
-        <Route
-          path="/alternatives/shipfast"
-          element={<Navigate to={AppRoutes.client.public.VS} replace />}
         />
 
         {/* Public Auth Routes (Admin Sign-In) */}

@@ -31,6 +31,7 @@ import {
   PageHeader,
   type IAdminTableColumn,
 } from "../../components";
+import { invalidatePublicSettingsCache } from "../../../landing/helpers/usePublicSettings";
 import PaymentController from "../payment.controller";
 import { ADMIN_CREDIT_TABLE_KEYS } from "../constants";
 import type { IAdminCreditTransaction, IAdminCreditSummary } from "../types";
@@ -38,9 +39,12 @@ import type { IAdminCreditTransaction, IAdminCreditSummary } from "../types";
 const KNOWN_SOURCES = [
   "chat",
   "meeting_summary",
+  "transcription",
   "signup",
+  "feedback_reward",
   "backfill",
   "purchase",
+  "admin_adjustment",
 ] as const;
 
 const KIND_OPTIONS = [
@@ -63,10 +67,13 @@ export const AdminCreditsPage: React.FC = () => {
   const [pagination, setPagination] = useState<IApiPagination | null>(null);
   const [error, setError] = useState("");
   const [freeCreditsEnabled, setFreeCreditsEnabled] = useState(true);
-  const [freeCreditsAmount, setFreeCreditsAmount] = useState<number>(100);
-  const [feedbackRewardEnabled, setFeedbackRewardEnabled] = useState(true);
+  const [freeCreditsAmount, setFreeCreditsAmount] = useState<number>(10);
+  const [feedbackRewardEnabled, setFeedbackRewardEnabled] = useState(false);
   const [feedbackRewardCredits, setFeedbackRewardCredits] =
-    useState<number>(50);
+    useState<number>(0);
+  const [creditsPerUsd, setCreditsPerUsd] = useState<number>(30);
+  const [subscriptionCreditsRollover, setSubscriptionCreditsRollover] =
+    useState(false);
   const [iosStoreUrl, setIosStoreUrl] = useState("");
   const [androidStoreUrl, setAndroidStoreUrl] = useState("");
   const [settingsLoaded, setSettingsLoaded] = useState(false);
@@ -110,10 +117,12 @@ export const AdminCreditsPage: React.FC = () => {
       const map: Record<string, string> = {
         chat: t(AppLocales.Admin.Credits.Sources.Chat),
         meeting_summary: t(AppLocales.Admin.Credits.Sources.MeetingSummary),
+        transcription: "Transcription",
         signup: t(AppLocales.Admin.Credits.Sources.Signup),
         feedback_reward: "Feedback reward",
         backfill: t(AppLocales.Admin.Credits.Sources.Backfill),
         purchase: t(AppLocales.Admin.Credits.Sources.Purchase),
+        admin_adjustment: "Admin adjustment",
         other: t(AppLocales.Admin.Credits.Sources.Other),
       };
       return map[key] || key.replace(/_/g, " ");
@@ -131,6 +140,7 @@ export const AdminCreditsPage: React.FC = () => {
     setError("");
     setLoading(true);
 
+    const canReadSettings = can(ADMIN_ACTIONS.READ, ADMIN_RESOURCES.SETTINGS);
     try {
       const [listResult, summaryResult, settingsResult] = await Promise.all([
         PaymentController.getCredits({
@@ -141,7 +151,9 @@ export const AdminCreditsPage: React.FC = () => {
           search: search || undefined,
         }),
         PaymentController.getCreditSummary(),
-        PaymentController.getCreditSettings(),
+        canReadSettings
+          ? PaymentController.getCreditSettings()
+          : Promise.resolve(null),
       ]);
 
       if (listResult.success) {
@@ -157,7 +169,7 @@ export const AdminCreditsPage: React.FC = () => {
         setSummary(summaryResult.summary);
       }
 
-      if (settingsResult.success && settingsResult.settings) {
+      if (settingsResult?.success && settingsResult.settings) {
         setFreeCreditsEnabled(settingsResult.settings.free_credits_enabled);
         setFreeCreditsAmount(settingsResult.settings.free_credits_amount);
         setFeedbackRewardEnabled(
@@ -165,6 +177,10 @@ export const AdminCreditsPage: React.FC = () => {
         );
         setFeedbackRewardCredits(
           settingsResult.settings.feedback_reward_credits ?? 50,
+        );
+        setCreditsPerUsd(settingsResult.settings.credits_per_usd ?? 30);
+        setSubscriptionCreditsRollover(
+          settingsResult.settings.subscription_credits_rollover ?? false,
         );
         setIosStoreUrl(settingsResult.settings.ios_store_url ?? "");
         setAndroidStoreUrl(settingsResult.settings.android_store_url ?? "");
@@ -182,18 +198,18 @@ export const AdminCreditsPage: React.FC = () => {
     setSavingSettings(true);
     const result = await PaymentController.updateCreditSettings({
       free_credits_enabled: freeCreditsEnabled,
-      free_credits_amount: Math.max(0, Math.floor(freeCreditsAmount || 0)),
+      free_credits_amount: Math.max(0, Number(freeCreditsAmount || 0)),
       feedback_reward_enabled: feedbackRewardEnabled,
-      feedback_reward_credits: Math.max(
-        0,
-        Math.floor(feedbackRewardCredits || 0),
-      ),
+      feedback_reward_credits: Math.max(0, Number(feedbackRewardCredits || 0)),
+      credits_per_usd: Math.max(0.0001, Number(creditsPerUsd || 30)),
+      subscription_credits_rollover: subscriptionCreditsRollover,
       ios_store_url: iosStoreUrl.trim() || null,
       android_store_url: androidStoreUrl.trim() || null,
     });
     setSavingSettings(false);
 
     if (result.success) {
+      invalidatePublicSettingsCache();
       toast.success("Free credits promotion & store settings saved.");
     } else {
       toast.error(result.error || "Failed to save promotion settings.");
@@ -276,6 +292,39 @@ export const AdminCreditsPage: React.FC = () => {
         ),
       },
       {
+        key: ADMIN_CREDIT_TABLE_KEYS.USAGE,
+        header: "Usage / Cost",
+        render: (record) => {
+          const meta = record.metadata ?? {};
+          const parts: string[] = [];
+          const costUsd = Number(meta.cost_usd);
+          if (Number.isFinite(costUsd) && costUsd > 0) {
+            parts.push(`$${costUsd.toFixed(4)}`);
+          }
+          const promptTokens = Number(meta.prompt_tokens);
+          const completionTokens = Number(meta.completion_tokens);
+          if (
+            (Number.isFinite(promptTokens) && promptTokens > 0) ||
+            (Number.isFinite(completionTokens) && completionTokens > 0)
+          ) {
+            parts.push(
+              `${(promptTokens || 0).toLocaleString()} in / ${(completionTokens || 0).toLocaleString()} out tok`,
+            );
+          }
+          const audioSeconds = Number(meta.audio_seconds);
+          if (Number.isFinite(audioSeconds) && audioSeconds > 0) {
+            parts.push(`${(audioSeconds / 60).toFixed(1)} min audio`);
+          }
+          return parts.length > 0 ? (
+            <span className="text-xs text-base-content/75">
+              {parts.join(" · ")}
+            </span>
+          ) : (
+            <span className="text-xs opacity-40">—</span>
+          );
+        },
+      },
+      {
         key: ADMIN_CREDIT_TABLE_KEYS.BALANCE,
         header: t(AppLocales.Admin.Credits.Table.Balance),
         render: (record) => record.balance_after.toLocaleString(),
@@ -334,12 +383,13 @@ export const AdminCreditsPage: React.FC = () => {
               value={freeCreditsAmount}
               onChange={(val) => setFreeCreditsAmount(val ?? 0)}
               min={0}
-              allowDecimals={false}
+              step={1}
+              allowDecimals={true}
               allowNegative={false}
               disabled={!freeCreditsEnabled}
               helperText={
                 freeCreditsEnabled
-                  ? "Granted automatically on signup and displayed on the web landing page. Customer credits — 1 = 100 actual credits."
+                  ? "Granted automatically on signup and displayed on the web landing page (unified decimal credits)."
                   : "Disabled — new users will start with 0 credits and promo banners are hidden."
               }
               fullWidth
@@ -360,37 +410,80 @@ export const AdminCreditsPage: React.FC = () => {
                 value={feedbackRewardCredits}
                 onChange={(val) => setFeedbackRewardCredits(val ?? 0)}
                 min={0}
-                allowDecimals={false}
+                step={1}
+                allowDecimals={true}
                 allowNegative={false}
                 disabled={!feedbackRewardEnabled}
                 helperText={
                   feedbackRewardEnabled
-                    ? "One-time customer credits granted when a user submits feedback (1 = 100 actual credits)."
+                    ? "One-time unified credits granted when a user submits feedback."
                     : "Disabled — users can still submit feedback without credit reward."
                 }
                 fullWidth
               />
             </div>
-            <TextInput
-              label="Apple App Store URL (optional)"
-              placeholder="https://apps.apple.com/..."
-              value={iosStoreUrl}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                setIosStoreUrl(e.target.value)
-              }
-              helperText="Leave empty to show 'Coming soon' on the App Store badge."
+            <NumberInput
+              label="Credits per $1 USD"
+              value={creditsPerUsd}
+              onChange={(val) => setCreditsPerUsd(val ?? 30)}
+              min={0.01}
+              step={0.01}
+              allowDecimals={true}
+              allowNegative={false}
+              helperText="Dynamic conversion rate from provider API cost ($1 USD) to user credits (default: 30)."
               fullWidth
             />
-            <TextInput
-              label="Google Play Store URL (optional)"
-              placeholder="https://play.google.com/store/apps/details?id=..."
-              value={androidStoreUrl}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                setAndroidStoreUrl(e.target.value)
-              }
-              helperText="Leave empty to show 'Coming soon' on the Google Play badge."
-              fullWidth
+          </div>
+
+          <div className="border-t border-base-200 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h4 className="text-sm font-semibold text-base-content">
+                Subscription Credit Renewal Policy
+              </h4>
+              <p className="text-xs text-base-content/65 mt-0.5">
+                {subscriptionCreditsRollover
+                  ? "Rollover ON — unused credits carry over and stack onto the new period allowance."
+                  : "Reset ON (Default) — unused credits reset at each renewal before granting the new period allowance."}
+              </p>
+            </div>
+            <Toggle
+              checked={subscriptionCreditsRollover}
+              onCheckedChange={setSubscriptionCreditsRollover}
+              label={subscriptionCreditsRollover ? "Rollover ON" : "Reset ON"}
             />
+          </div>
+
+          <div className="border-t border-base-200 pt-4 space-y-3">
+            <div>
+              <h4 className="text-sm font-semibold text-base-content">
+                App Store &amp; Platform Links
+              </h4>
+              <p className="text-xs text-base-content/65 mt-0.5">
+                Configure store download URLs displayed on the public landing page.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <TextInput
+                label="Apple App Store URL (optional)"
+                placeholder="https://apps.apple.com/..."
+                value={iosStoreUrl}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                  setIosStoreUrl(e.target.value)
+                }
+                helperText="Leave empty to show 'Coming soon' on the App Store badge."
+                fullWidth
+              />
+              <TextInput
+                label="Google Play Store URL (optional)"
+                placeholder="https://play.google.com/store/apps/details?id=..."
+                value={androidStoreUrl}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                  setAndroidStoreUrl(e.target.value)
+                }
+                helperText="Leave empty to show 'Coming soon' on the Google Play badge."
+                fullWidth
+              />
+            </div>
           </div>
 
           <div className="flex justify-end">
@@ -398,7 +491,10 @@ export const AdminCreditsPage: React.FC = () => {
               type="submit"
               variant={ButtonVariants.PRIMARY}
               size={ComponentSizes.SM}
-              disabled={savingSettings}
+              disabled={
+                savingSettings ||
+                !can(ADMIN_ACTIONS.UPDATE, ADMIN_RESOURCES.SETTINGS)
+              }
             >
               {savingSettings ? "Saving..." : "Save promotion settings"}
             </Button>
@@ -426,6 +522,29 @@ export const AdminCreditsPage: React.FC = () => {
           title={t(AppLocales.Admin.Credits.Stats.Users)}
           value={(totals?.users_with_credits ?? 0).toLocaleString()}
           icon={iconsLib.userGroup}
+        />
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <AdminKpiCard
+          title="Actual AI Cost (USD)"
+          value={`$${(totals?.actual_cost_usd ?? 0).toFixed(4)}`}
+          icon={iconsLib.banknotes}
+        />
+        <AdminKpiCard
+          title="Prompt Tokens"
+          value={(totals?.total_prompt_tokens ?? 0).toLocaleString()}
+          icon={iconsLib.sparkles}
+        />
+        <AdminKpiCard
+          title="Completion Tokens"
+          value={(totals?.total_completion_tokens ?? 0).toLocaleString()}
+          icon={iconsLib.sparkles}
+        />
+        <AdminKpiCard
+          title="Audio Minutes"
+          value={`${((totals?.total_audio_seconds ?? 0) / 60).toFixed(1)} min`}
+          icon={iconsLib.clock || iconsLib.microphone}
         />
       </div>
 

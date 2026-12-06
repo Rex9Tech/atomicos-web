@@ -23,7 +23,6 @@ export interface IProduct {
   free?: boolean;
   available_on_myanmyanpay?: boolean;
   credits?: number;
-  customer_credits?: number;
   stripe_product_id?: string | null;
   stripe_price_id?: string | null;
   google_play_product_id?: string | null;

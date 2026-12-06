@@ -49,7 +49,7 @@ const FEATURE_CELLS: IFeatureCell[] = [
   {
     id: "meetings",
     icon: "clock",
-    title: "Google Calendar sync & auto-summaries",
+    title: "Native calendar & auto-summaries",
     text: "See your next meeting with one-tap recording. When you stop, an AI summary and action list are waiting.",
     className: "",
   },

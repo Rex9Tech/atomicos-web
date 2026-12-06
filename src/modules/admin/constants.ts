@@ -49,6 +49,7 @@ export const ADMIN_RESOURCES = {
   FEEDBACKS: "feedbacks",
   ANALYTICS: "analytics",
   SPEECH: "speech",
+  SETTINGS: "settings",
 
   // Module-namespaced resources
   CHAT_ROOMS: "chat_rooms",

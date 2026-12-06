@@ -3,10 +3,15 @@
 import React, { useState } from "react";
 import AppRoutes from "../../../AppRoutes";
 import { iconsLib } from "../../../assets";
-import { Button, ButtonVariants, ComponentSizes } from "../../../design";
+import {
+  Button,
+  ButtonVariants,
+  ComponentSizes,
+  RatingSlider,
+} from "../../../design";
 import { api } from "../../../services/api.service";
+import { FEEDBACK_RATINGS } from "../../feedback/constants";
 import { LANDING_DATA } from "../constants";
-import { usePublicSettings } from "../helpers";
 
 interface IFeedbackSubmitResponse {
   status?: {
@@ -14,37 +19,23 @@ interface IFeedbackSubmitResponse {
     message?: string;
     error?: string;
   };
-  meta?: {
-    reward_granted?: boolean;
-    reward_credits?: number;
-    reward_already_claimed?: boolean;
-  };
 }
 
 export const SupportCta: React.FC<{ id?: string }> = ({ id = "Support" }) => {
-  const {
-    hasFeedbackReward,
-    feedbackRewardCredits,
-    feedbackRewardSummary,
-  } = usePublicSettings();
-
-  const [starRating, setStarRating] = useState<number>(5);
-  const [hoveredStar, setHoveredStar] = useState<number | null>(null);
+  const [rating, setRating] = useState<number>(FEEDBACK_RATINGS.DEFAULT);
   const [email, setEmail] = useState("");
   const [content, setContent] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
 
-  const activeStars = hoveredStar ?? starRating;
-
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const trimmedEmail = email.trim();
     const trimmedContent = content.trim();
 
-    if (starRating < 1 || starRating > 5) {
-      setErrorMessage("Please select a star rating.");
+    if (rating < FEEDBACK_RATINGS.MIN || rating > FEEDBACK_RATINGS.MAX) {
+      setErrorMessage("Please select a rating.");
       return;
     }
     if (!trimmedEmail) {
@@ -67,14 +58,13 @@ export const SupportCta: React.FC<{ id?: string }> = ({ id = "Support" }) => {
           feedback: {
             email: trimmedEmail,
             content: trimmedContent,
-            rating: starRating * 2, // Map 1–5 stars to Core's 1–10 scale
+            rating,
             page:
               typeof window !== "undefined" ? window.location.pathname : "/",
             browser:
               typeof navigator !== "undefined" ? navigator.userAgent : "",
             metadata: {
               source: "landing_feedback_cta",
-              star_rating: starRating,
             },
           },
         },
@@ -82,28 +72,14 @@ export const SupportCta: React.FC<{ id?: string }> = ({ id = "Support" }) => {
 
       const body = response.data as unknown as IFeedbackSubmitResponse;
       if (body?.status?.success) {
-        const rewardGranted = body?.meta?.reward_granted === true;
-        const rewardCredits = Number(body?.meta?.reward_credits ?? 0);
-        const alreadyClaimed = body?.meta?.reward_already_claimed === true;
-
-        if (rewardGranted && rewardCredits > 0) {
-          setSuccessMessage(
-            `Thank you! ${rewardCredits.toLocaleString()} free credits have been added to your AtomicOS account.`,
-          );
-        } else if (alreadyClaimed) {
-          setSuccessMessage(
-            "Thank you for your feedback! (You have already claimed your feedback bonus credits.)",
-          );
-        } else {
-          setSuccessMessage(
-            body.status.message ||
-              "Thank you for sharing your feedback with AtomicOS!",
-          );
-        }
+        setSuccessMessage(
+          body.status.message ||
+            "Thank you for sharing your feedback with AtomicOS!",
+        );
 
         setEmail("");
         setContent("");
-        setStarRating(5);
+        setRating(FEEDBACK_RATINGS.DEFAULT);
       } else {
         setErrorMessage(
           body?.status?.error ||
@@ -127,21 +103,14 @@ export const SupportCta: React.FC<{ id?: string }> = ({ id = "Support" }) => {
             <span className="text-primary">OS</span> Experience
           </h2>
           <p className="text-sm sm:text-base text-base-content/75 leading-relaxed">
-            {hasFeedbackReward ? (
-              <>
-                Get{" "}
-                <span className="inline-block text-2xl sm:text-3xl font-extrabold text-primary align-baseline mx-1">
-                  {feedbackRewardCredits.toLocaleString()}
-                </span>{" "}
-                free credits{" "}
-                <span className="inline-flex items-center rounded-full bg-primary/15 border border-primary/35 px-2.5 py-0.5 text-xs sm:text-sm font-bold text-primary align-middle mx-1">
-                  {feedbackRewardSummary}
-                </span>{" "}
-                when you share your honest feedback about AtomicOS.
-              </>
-            ) : (
-              "Tell us what you love or what we can improve — your feedback shapes AtomicOS."
-            )}
+            Need help? Email{" "}
+            <a
+              href={`mailto:${LANDING_DATA.supportEmail}`}
+              className="text-primary hover:underline font-semibold"
+            >
+              {LANDING_DATA.supportEmail}
+            </a>{" "}
+            anytime — or share your feedback below.
           </p>
         </div>
 
@@ -169,40 +138,15 @@ export const SupportCta: React.FC<{ id?: string }> = ({ id = "Support" }) => {
             onSubmit={handleSubmit}
             className="max-w-xl mx-auto space-y-5 pt-1 text-left"
           >
-            {/* Star Rating (1–5, novalearn.now style) */}
-            <div className="text-center space-y-2.5">
-              <label className="block text-sm font-semibold text-base-content/85">
-                Rate your experience:
-              </label>
-              <div
-                className="inline-flex items-center justify-center gap-2"
-                onMouseLeave={() => setHoveredStar(null)}
-              >
-                {[1, 2, 3, 4, 5].map((value) => {
-                  const isFilled = value <= activeStars;
-                  return (
-                    <button
-                      key={value}
-                      type="button"
-                      onClick={() => setStarRating(value)}
-                      onMouseEnter={() => setHoveredStar(value)}
-                      aria-label={`Rate ${value} out of 5 stars`}
-                      className="p-1 transition-transform duration-150 hover:scale-115 focus:outline-none cursor-pointer"
-                    >
-                      <svg
-                        viewBox="0 0 24 24"
-                        className={`w-8 h-8 sm:w-9 sm:h-9 transition-colors duration-150 ${
-                          isFilled
-                            ? "text-primary fill-primary drop-shadow-[0_0_10px_rgba(var(--color-primary-rgb),0.45)]"
-                            : "text-base-content/25 fill-base-content/15"
-                        }`}
-                      >
-                        <path d="M12 2.25l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.15l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.25z" />
-                      </svg>
-                    </button>
-                  );
-                })}
-              </div>
+            {/* Experience Rating (1–10) */}
+            <div className="rounded-2xl border border-glass-border bg-base-100/40 px-4 py-4">
+              <RatingSlider
+                value={rating}
+                onChange={setRating}
+                min={FEEDBACK_RATINGS.MIN}
+                max={FEEDBACK_RATINGS.MAX}
+                label="Rate your experience (1 - 10):"
+              />
             </div>
 
             {/* Email Input */}
@@ -244,11 +188,7 @@ export const SupportCta: React.FC<{ id?: string }> = ({ id = "Support" }) => {
                 disabled={submitting}
                 className="w-full sm:w-auto rounded-full! bg-primary! border-primary! text-primary-content! font-bold px-8! shadow-[0_6px_30px_rgba(var(--color-primary-rgb),0.32)] hover:bg-primary-dark! hover:border-primary-dark! hover:text-white!"
               >
-                {submitting
-                  ? "Submitting..."
-                  : hasFeedbackReward
-                    ? `Submit Feedback & Claim ${feedbackRewardCredits.toLocaleString()} Credits`
-                    : "Submit Feedback"}
+                {submitting ? "Submitting..." : "Submit Feedback"}
                 {!submitting && <iconsLib.arrowRight className="w-4 h-4 ml-2" />}
               </Button>
             </div>
@@ -256,9 +196,6 @@ export const SupportCta: React.FC<{ id?: string }> = ({ id = "Support" }) => {
         )}
 
         <p className="text-xs text-base-content/60 max-w-lg mx-auto">
-          {hasFeedbackReward
-            ? `Use the email registered on your AtomicOS account to receive ${feedbackRewardCredits.toLocaleString()} free credits (one-time reward per account). `
-            : ""}
           Need help?{" "}
           <a
             href={`mailto:${LANDING_DATA.supportEmail}`}

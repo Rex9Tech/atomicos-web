@@ -29,7 +29,6 @@ class AppRoutes {
       ANAPANA: "/anapana",
       PRIVACY_POLICY: "/privacy",
       TERMS_AND_CONDITIONS: "/terms",
-      VS: "/vs",
       ROOT: "/",
     },
 
@@ -294,7 +293,7 @@ class AppRoutes {
         PAYMENT_USER_COUPONS: AppRoutes.adminApi("/payment/user_coupons"), // GET
         PAYMENT_CREDITS: AppRoutes.adminApi("/payment/credits"), // GET
         PAYMENT_CREDITS_SUMMARY: AppRoutes.adminApi("/payment/credits/summary"), // GET
-        PAYMENT_CREDITS_SETTINGS: AppRoutes.adminApi("/payment/credits/settings"), // GET, PUT
+        SETTINGS: AppRoutes.adminApi("/settings"), // GET, PUT
         ASSETS: AppRoutes.adminApi("/assets"), // GET
         ASSET_DETAIL: AppRoutes.adminApi("/assets/:id"), // GET, PUT, DELETE
         ASSET_UPLOAD: AppRoutes.adminApi("/assets/upload"), // POST
