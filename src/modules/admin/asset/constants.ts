@@ -99,8 +99,19 @@ export const IMAGE_ASSET_TYPES: readonly string[] = [
   ASSET_TYPES.THUMBNAIL,
 ];
 
-export const isSrtSubtitleFile = (file: File): boolean =>
-  /\.srt$/i.test(file.name);
+export const SUBTITLE_EXTENSIONS: readonly string[] = ["srt", "vtt"];
+
+export const ASSET_PICKER_ACCEPT_BY_FORMAT: Record<string, string> = {
+  [ASSET_FORMATS.AUDIO]: "audio/*,.m4a,.mp3,.wav,.aac,.ogg",
+  [ASSET_FORMATS.IMAGE]: "image/*",
+  [ASSET_FORMATS.VIDEO]: "video/*",
+  [ASSET_FORMATS.SUBTITLE]: SUBTITLE_EXTENSIONS.map((ext) => `.${ext}`).join(","),
+};
+
+export const isSrtSubtitleFile = (file: File): boolean => {
+  const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
+  return SUBTITLE_EXTENSIONS.includes(ext);
+};
 
 export const FILE_SIZE_UNITS = ["B", "KB", "MB", "GB", "TB"] as const;
 

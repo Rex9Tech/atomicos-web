@@ -106,7 +106,7 @@ export const CheckoutDialog: React.FC<ICheckoutDialogProps> = ({
     }
   }, [isOpen, product?.id, product?.stripe_price_id, product?.available_on_myanmyanpay, product?.supported_providers]);
 
-  // Render the MMQR payload to a PNG data URL (as-is — never modify the payload)
+  // Render the MMQR payload to a PNG data URL (as-is - never modify the payload)
   useEffect(() => {
     let cancelled = false;
     if (!mmpayQr?.qr) {
@@ -153,7 +153,7 @@ export const CheckoutDialog: React.FC<ICheckoutDialogProps> = ({
     const orderId = mmpayQr.orderId;
     const poll = async () => {
       const res = await PaymentController.getMmpayStatus(orderId);
-      if (!res.success) return; // transient failure — try again next tick
+      if (!res.success) return; // transient failure - try again next tick
       if (res.status === "succeeded") {
         success(t(AppLocales.Payment.CheckoutDialog.MmpayPaid));
         onSuccess();

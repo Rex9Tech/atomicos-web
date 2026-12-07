@@ -27,7 +27,7 @@ const FEATURE_CELLS: IFeatureCell[] = [
     id: "neurons",
     icon: "cube",
     title: "Neurons keep every project together",
-    text: "Group related atoms into neurons for projects, clients, or teams — so context never gets scattered across apps.",
+    text: "Group related atoms into neurons for projects, clients, or teams - so context never gets scattered across apps.",
     className: "",
     tags: ["Projects", "Clients", "Teams"],
   },

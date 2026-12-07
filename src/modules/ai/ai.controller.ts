@@ -14,7 +14,7 @@ import {
   IApiResponseStatus,
   IJsonApiResource,
 } from "../../models";
-import { AppLocales, translate } from "../../locales";
+import { AppLocales, t } from "../../locales";
 import { AI_MESSAGE_STATUS, AI_SOCKET_EVENTS } from "./constants";
 import { SpeechController } from "../speech";
 
@@ -28,7 +28,6 @@ const AI_SOCKET_EVENT_TYPES: readonly string[] = [
 const AI_PROCESSING_MESSAGE_STATUSES: readonly string[] = [
   AI_MESSAGE_STATUS.QUEUED,
   AI_MESSAGE_STATUS.PROCESSING,
-  AI_MESSAGE_STATUS.RETRYING,
 ];
 
 class AiController {
@@ -112,7 +111,7 @@ class AiController {
       success: false,
       rooms: [],
       pagination: null,
-      error: getApiError(response, translate(AppLocales.Ai.Errors.LoadRooms)),
+      error: getApiError(response, t(AppLocales.Ai.Errors.LoadRooms)),
     };
   }
 
@@ -141,7 +140,7 @@ class AiController {
 
     return {
       success: false,
-      error: getApiError(response, translate(AppLocales.Ai.Errors.CreateRoom)),
+      error: getApiError(response, t(AppLocales.Ai.Errors.CreateRoom)),
     };
   }
 
@@ -184,7 +183,7 @@ class AiController {
       roomId: roomId || this.currentRoomId || "",
       processing: false,
       pagination: null,
-      error: getApiError(response, translate(AppLocales.Ai.Errors.LoadHistory)),
+      error: getApiError(response, t(AppLocales.Ai.Errors.LoadHistory)),
     };
   }
 
@@ -258,7 +257,7 @@ class AiController {
     return {
       success: false,
       messages: [],
-      error: getApiError(response, translate(AppLocales.Ai.Errors.GetResponse)),
+      error: getApiError(response, t(AppLocales.Ai.Errors.GetResponse)),
     };
   }
 
@@ -279,7 +278,7 @@ class AiController {
       success: false,
       error: getApiError(
         response,
-        translate(AppLocales.Ai.Errors.ClearHistory),
+        t(AppLocales.Ai.Errors.ClearHistory),
       ),
     };
   }
@@ -312,7 +311,7 @@ class AiController {
 
     return {
       success: false,
-      error: getApiError(response, translate(AppLocales.Ai.Errors.RenameRoom)),
+      error: getApiError(response, t(AppLocales.Ai.Errors.RenameRoom)),
     };
   }
 
@@ -332,7 +331,7 @@ class AiController {
 
     return {
       success: false,
-      error: getApiError(response, translate(AppLocales.Ai.Errors.DeleteRoom)),
+      error: getApiError(response, t(AppLocales.Ai.Errors.DeleteRoom)),
     };
   }
 }

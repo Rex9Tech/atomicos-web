@@ -135,7 +135,7 @@ export const atomicos = {
     glassHover: "rgba(34, 197, 94, 0.45)",
   },
 
-  // Night (Dark Slate-Clay Soft UI — exact parity with atomicos-mobile so dual neumo shadows read cleanly)
+  // Night (Dark Slate-Clay Soft UI - exact parity with atomicos-mobile so dual neumo shadows read cleanly)
   night: {
     background: "#2F3642",
     surface: "#2B323D",

@@ -23,7 +23,7 @@ import {
   ButtonVariants,
 } from "../../../../design/constants";
 import { usePermissions } from "../../../../hooks";
-import { AppLocales, useTranslate } from "../../../../locales";
+import { AppLocales, t } from "../../../../locales";
 import {
   AdminState,
   ConfirmDialog,
@@ -41,7 +41,6 @@ const loadUserNotification = async (id: string) => {
 
 export const AdminUserNotificationDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
-  const t = useTranslate();
   const navigate = useNavigate();
   const toast = useToast();
   const { can } = usePermissions();

@@ -43,10 +43,9 @@ import {
   AI_PROVIDER_OPTIONS,
   AI_PROVIDER_MODELS,
 } from "../constants";
-import { useTranslate, AppLocales } from "../../../../locales";
+import { t, AppLocales } from "../../../../locales";
 
 export const AdminAiProfilesPage: React.FC = () => {
-  const t = useTranslate();
   useDocumentTitle(`${t(AppLocales.Admin.Ai.ProfilesTitle)} | Admin`);
 
   const navigate = useNavigate();
@@ -118,7 +117,7 @@ export const AdminAiProfilesPage: React.FC = () => {
       },
       ...AI_PROVIDER_OPTIONS.map((o) => ({ value: o.value, label: o.label })),
     ],
-    [t],
+    [],
   );
 
   const modelFilterOptions = useMemo(() => {
@@ -143,7 +142,7 @@ export const AdminAiProfilesPage: React.FC = () => {
       },
       ...models,
     ];
-  }, [providerFilter, t]);
+  }, [providerFilter]);
 
   const statusFilterOptions = useMemo(
     () => [
@@ -154,7 +153,7 @@ export const AdminAiProfilesPage: React.FC = () => {
       { value: "active", label: ADMIN_COMMON_LABELS.ACTIVE },
       { value: "inactive", label: ADMIN_COMMON_LABELS.INACTIVE },
     ],
-    [t],
+    [],
   );
 
   const loadProfiles = useCallback(async () => {
@@ -182,18 +181,7 @@ export const AdminAiProfilesPage: React.FC = () => {
     } else {
       setError(result.error || t(AppLocales.Admin.Ai.Errors.LoadProfiles));
     }
-  }, [
-    can,
-    page,
-    sortBy,
-    sortOrder,
-    statusFilter,
-    providerFilter,
-    modelFilter,
-    searchQuery,
-    setLoading,
-    t,
-  ]);
+  }, [can, page, sortBy, sortOrder, statusFilter, providerFilter, modelFilter, searchQuery, setLoading]);
 
   useEffect(() => {
     let active = true;
@@ -319,7 +307,7 @@ export const AdminAiProfilesPage: React.FC = () => {
         ),
       },
     ],
-    [navigate, t],
+    [navigate],
   );
 
   return (

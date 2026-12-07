@@ -33,7 +33,7 @@ import {
   VERSION_PLATFORMS,
 } from "../constants";
 import { DateTime, DateTimeFormats } from "../../../../design";
-import { useTranslate, AppLocales } from "../../../../locales";
+import { t, AppLocales } from "../../../../locales";
 
 interface IAdminUserVersionsPageProps {
   embedded?: boolean;
@@ -42,7 +42,6 @@ interface IAdminUserVersionsPageProps {
 export const AdminUserVersionsPage: React.FC<IAdminUserVersionsPageProps> = ({
   embedded = false,
 }) => {
-  const t = useTranslate();
   const { id: versionId } = useParams<{ id: string }>();
   const isVersionScoped = Boolean(versionId);
   const navigate = useNavigate();
@@ -88,7 +87,7 @@ export const AdminUserVersionsPage: React.FC<IAdminUserVersionsPageProps> = ({
   );
 
   const loadUserVersions = useCallback(async () => {
-    if (!can(ADMIN_ACTIONS.READ, ADMIN_RESOURCES.USER_VERSIONS)) return;
+    if (!can(ADMIN_ACTIONS.READ, ADMIN_RESOURCES.CLIENT_USER_VERSIONS)) return;
     if (isVersionScoped && !versionId) return;
 
     setLoading(true);
@@ -128,18 +127,7 @@ export const AdminUserVersionsPage: React.FC<IAdminUserVersionsPageProps> = ({
     }
 
     setLoading(false);
-  }, [
-    can,
-    embedded,
-    isVersionScoped,
-    page,
-    platformFilter,
-    setLoading,
-    sortBy,
-    sortOrder,
-    t,
-    versionId,
-  ]);
+  }, [can, embedded, isVersionScoped, page, platformFilter, setLoading, sortBy, sortOrder, versionId]);
 
   useEffect(() => {
     if (permissionsLoading) return;
@@ -183,7 +171,7 @@ export const AdminUserVersionsPage: React.FC<IAdminUserVersionsPageProps> = ({
         header: t(AppLocales.Admin.UserVersions.Table.Build),
         render: (userVersion) => (
           <span className="text-base-content">
-            {userVersion.build_number ?? "—"}
+            {userVersion.build_number ?? "-"}
           </span>
         ),
       },
@@ -195,7 +183,7 @@ export const AdminUserVersionsPage: React.FC<IAdminUserVersionsPageProps> = ({
         render: (userVersion) => <DateTime value={userVersion.last_seen_at} format={DateTimeFormats.ADMIN} />,
       },
     ],
-    [t],
+    [],
   );
 
   return (

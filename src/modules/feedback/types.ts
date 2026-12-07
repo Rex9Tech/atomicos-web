@@ -5,6 +5,13 @@ import {
   TFeedbackStatus,
 } from "./constants";
 
+export interface IFeedbackMetadata {
+  app_version?: string;
+  locale?: string;
+  user_agent?: string;
+  viewport?: string;
+}
+
 export interface IFeedback {
   id: string;
   content: string;
@@ -19,7 +26,7 @@ export interface IFeedback {
   device?: string | null;
   browser?: string | null;
   page?: string | null;
-  metadata?: Record<string, unknown>;
+  metadata?: IFeedbackMetadata;
   admin_notes?: string | null;
   user_id?: string | null;
   user_name?: string | null;

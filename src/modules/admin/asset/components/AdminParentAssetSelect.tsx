@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { iconsLib } from "../../../../assets";
-import { useTranslate, AppLocales } from "../../../../locales";
+import { t, AppLocales } from "../../../../locales";
 import { Badge, Button, ConfirmDialog } from "../../../../design";
 import { ButtonVariants, ComponentSizes } from "../../../../design/constants";
 import type { IAdminAsset } from "../types";
@@ -26,7 +26,6 @@ export const AdminParentAssetSelect: React.FC<IAdminParentAssetSelectProps> = ({
   disabled = false,
   error,
 }) => {
-  const t = useTranslate();
   const [parentAssets, setParentAssets] = useState<IAdminAsset[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isOpen, setIsOpen] = useState(false);

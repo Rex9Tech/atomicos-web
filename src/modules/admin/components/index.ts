@@ -25,6 +25,8 @@ export {
   Dropdown,
   FormActionRow,
   FormContainer,
+  FormField,
+  NumberInput,
   PasswordInput,
   Radio,
   TextArea,
@@ -34,6 +36,7 @@ export {
 export type {
   CheckboxProps,
   FormActionRowProps,
+  INumberInputProps,
   RadioProps,
 } from "../../../design/components/form";
 export {
@@ -41,7 +44,7 @@ export {
   ConfirmDialog,
   Dialog,
 } from "../../../design/components/overlay";
-export { Breadcrumbs, PageHeader, Tabs } from "../../../design/components/common";
+export { Badge, Breadcrumbs, PageHeader, Tabs } from "../../../design/components/common";
 export type {
   IBreadcrumbItem,
   IBreadcrumbsProps,

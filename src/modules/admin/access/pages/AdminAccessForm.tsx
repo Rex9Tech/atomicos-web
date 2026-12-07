@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { iconsLib } from "../../../../assets";
-import { useTranslate, AppLocales } from "../../../../locales";
+import { t, AppLocales } from "../../../../locales";
 import type { IAdminAccess } from "../types";
 import {
   ADMIN_ACCESS_DURATION_OPTIONS,
@@ -40,7 +40,6 @@ export const AdminAccessForm: React.FC<IAdminAccessFormProps> = ({
   onSubmit,
   onCancel,
 }) => {
-  const t = useTranslate();
   const isCreate = mode === ADMIN_ACTIONS.CREATE;
 
   // Create mode state
@@ -84,7 +83,7 @@ export const AdminAccessForm: React.FC<IAdminAccessFormProps> = ({
         label: "Custom Duration (Days)",
       },
     ],
-    [t],
+    [],
   );
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {

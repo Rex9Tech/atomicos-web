@@ -29,7 +29,7 @@ import {
   ADMIN_ROLE_SORT_KEYS,
   ADMIN_ROLE_TABLE_KEYS,
 } from "../constants";
-import { useTranslate, AppLocales } from "../../../../locales";
+import { t, AppLocales } from "../../../../locales";
 
 const countPermissions = (role: IAdminRole): number =>
   Object.values(role.permissions ?? {}).reduce(
@@ -44,7 +44,6 @@ interface IAdminRolesPageProps {
 export const AdminRolesPage: React.FC<IAdminRolesPageProps> = ({
   view = ADMIN_VIEW_MODES.ACTIVE,
 }) => {
-  const t = useTranslate();
   useDocumentTitle(
     view === ADMIN_VIEW_MODES.ACTIVE
       ? `${t(AppLocales.Admin.Roles.Title)} | Admin`
@@ -80,7 +79,7 @@ export const AdminRolesPage: React.FC<IAdminRolesPageProps> = ({
       setError(result.error || t(AppLocales.Admin.Roles.Errors.LoadList));
     }
     setLoading(false);
-  }, [setLoading, sortBy, sortOrder, t, view]);
+  }, [setLoading, sortBy, sortOrder, view]);
 
   useEffect(() => {
     let active = true;
@@ -117,7 +116,7 @@ export const AdminRolesPage: React.FC<IAdminRolesPageProps> = ({
           <div>
             <div className="font-semibold text-base-content">{role.name}</div>
             <div className="text-caption text-base-content opacity-60 text-xs">
-              {role.description || "—"}
+              {role.description || "-"}
             </div>
           </div>
         ),
@@ -163,7 +162,7 @@ export const AdminRolesPage: React.FC<IAdminRolesPageProps> = ({
         className: "text-right",
         render: (role) => (
           <AdminTableActions
-            resource={ADMIN_RESOURCES.ROLES}
+            resource={ADMIN_RESOURCES.IAM_ROLES}
             actions={
               view === ADMIN_VIEW_MODES.ACTIVE
                 ? [
@@ -197,7 +196,7 @@ export const AdminRolesPage: React.FC<IAdminRolesPageProps> = ({
         ),
       },
     ],
-    [navigate, t, toast, view],
+    [navigate, toast, view],
   );
 
   const handleDiscard = async () => {
@@ -217,7 +216,7 @@ export const AdminRolesPage: React.FC<IAdminRolesPageProps> = ({
     }
   };
 
-  const canCreate = can(ADMIN_ACTIONS.CREATE, ADMIN_RESOURCES.ROLES);
+  const canCreate = can(ADMIN_ACTIONS.CREATE, ADMIN_RESOURCES.IAM_ROLES);
 
   return (
     <div className="space-y-6">
@@ -245,7 +244,7 @@ export const AdminRolesPage: React.FC<IAdminRolesPageProps> = ({
           ) : null
         }
       >
-        {can(ADMIN_ACTIONS.DELETE, ADMIN_RESOURCES.ROLES) && (
+        {can(ADMIN_ACTIONS.DELETE, ADMIN_RESOURCES.IAM_ROLES) && (
           <Tabs
             value={view}
             onChange={(tab) => {

@@ -18,10 +18,9 @@ import type { IAdminLog } from "../types";
 import AdminLogController from "../log.controller";
 import { AlertDialog, AdminState } from "../../components";
 import { ADMIN_ACTIONS, ADMIN_RESOURCES } from "../../constants";
-import { useTranslate, AppLocales } from "../../../../locales";
+import { t, AppLocales } from "../../../../locales";
 
 export const AdminLogDetailPage: React.FC = () => {
-  const t = useTranslate();
   useDocumentTitle(
     `${t(AppLocales.Admin.Logs.Drawer.Title)} | ${t(AppLocales.Admin.Common.Detail.Admin)}`,
   );
@@ -36,7 +35,7 @@ export const AdminLogDetailPage: React.FC = () => {
   const [error, setError] = useState("");
   const [alertMessage, setAlertMessage] = useState("");
 
-  const canUpdate = can(ADMIN_ACTIONS.UPDATE, ADMIN_RESOURCES.CLIENTS);
+  const canUpdate = can(ADMIN_ACTIONS.UPDATE, ADMIN_RESOURCES.CLIENT_LOGS);
 
   useEffect(() => {
     if (!id) return;
@@ -56,7 +55,7 @@ export const AdminLogDetailPage: React.FC = () => {
     };
 
     void loadLog();
-  }, [id, setLoading, t]);
+  }, [id, setLoading]);
 
   const handleToggleResolve = async () => {
     if (!id || !log) return;

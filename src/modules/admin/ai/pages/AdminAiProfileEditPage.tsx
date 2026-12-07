@@ -25,10 +25,9 @@ import {
   AI_PROVIDER_OPTIONS,
   AI_PROVIDER_MODELS,
 } from "../constants";
-import { useTranslate, AppLocales } from "../../../../locales";
+import { t, AppLocales } from "../../../../locales";
 
 export const AdminAiProfileEditPage: React.FC = () => {
-  const t = useTranslate();
   useDocumentTitle(`${t(AppLocales.Admin.Ai.ProfileEditTitle)} | Admin`);
 
   const { id } = useParams<{ id: string }>();
@@ -61,7 +60,7 @@ export const AdminAiProfileEditPage: React.FC = () => {
         label: t(AppLocales.Admin.Ai.CustomModel),
       },
     ];
-  }, [provider, t]);
+  }, [provider]);
 
   const handleProviderChange = (newProvider: string) => {
     setProvider(newProvider);
@@ -120,7 +119,7 @@ export const AdminAiProfileEditPage: React.FC = () => {
     };
 
     void loadProfile();
-  }, [id, setLoading, t]);
+  }, [id, setLoading]);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();

@@ -26,7 +26,7 @@ const DEMO_PROMPTS: IDemoPrompt[] = [
     label: "What was decided?",
     question: "What was decided in this sync?",
     answer:
-      "Annual plan at $20/mo approved after a 12% lift — shipping Friday.",
+      "Annual plan at $20/mo approved after a 12% lift - shipping Friday.",
   },
   {
     id: "actions",
@@ -113,14 +113,24 @@ const ProductShowcase: React.FC = () => {
               </span>
             </div>
 
-            <div className="rounded-xl bg-primary/10 px-3.5 py-2.5">
-              <div className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-primary-light">
-                <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                <span>Neuron Match · Instant Answer</span>
+            <div className="rounded-xl bg-primary/10 px-3.5 py-2.5 flex items-start gap-2.5">
+              <img
+                src={brand.atomAvatar.src}
+                alt={brand.atomAvatar.alt}
+                width={32}
+                height={32}
+                decoding="async"
+                className="w-8 h-8 rounded-full object-contain bg-primary/15 p-0.5 shrink-0 ring-1 ring-primary/40 mt-0.5"
+              />
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-primary-light">
+                  <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+                  <span>Atom · Neuron Match · Instant Answer</span>
+                </div>
+                <p className="mt-1 text-xs sm:text-[13px] leading-snug text-base-content/95">
+                  {activePrompt.answer}
+                </p>
               </div>
-              <p className="mt-1 text-xs sm:text-[13px] leading-snug text-base-content/95">
-                {activePrompt.answer}
-              </p>
             </div>
           </div>
         </div>
@@ -182,7 +192,7 @@ export const HeroSection: React.FC = () => {
             <strong className="text-base-content font-semibold">atoms</strong>,
             wire them into firing{" "}
             <strong className="text-base-content font-semibold">neurons</strong>
-            , and ask AI anything — in English or Burmese.
+            , and ask AI anything - in English or Burmese.
           </p>
 
           <div className="al-enter al-enter-delay-3 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-1">

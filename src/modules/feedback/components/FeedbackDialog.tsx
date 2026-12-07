@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { AppLocales, useTranslate } from "../../../locales";
+import { AppLocales, t } from "../../../locales";
 import {
   Dialog,
   FormContainer,
@@ -20,7 +20,6 @@ export const FeedbackDialog: React.FC<IFeedbackDialogProps> = ({
   isOpen,
   onClose,
 }) => {
-  const t = useTranslate();
   const { success, error, warning } = useToast();
   const { isLoading, setLoading } = useLoading();
   const [content, setContent] = useState("");

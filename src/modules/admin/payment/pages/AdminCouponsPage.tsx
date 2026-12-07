@@ -156,18 +156,7 @@ export const AdminCouponsPage: React.FC = () => {
       setError(result.error || t(AppLocales.Admin.Coupons.Errors.LoadList));
     }
     setLoading(false);
-  }, [
-    page,
-    couponType,
-    search,
-    isDiscardedView,
-    sortBy,
-    sortOrder,
-    permissionsLoading,
-    can,
-    setLoading,
-    t,
-  ]);
+  }, [page, couponType, search, isDiscardedView, sortBy, sortOrder, permissionsLoading, can, setLoading]);
 
   useEffect(() => {
     let active = true;
@@ -328,7 +317,7 @@ export const AdminCouponsPage: React.FC = () => {
         onClick: () => setIsBatchDestroyOpen(true),
       },
     ];
-  }, [isDiscardedView, t]);
+  }, [isDiscardedView]);
 
   const columns: IAdminTableColumn<ICoupon>[] = useMemo(
     () => [
@@ -452,7 +441,7 @@ export const AdminCouponsPage: React.FC = () => {
           <DateTime
             value={coupon.created_at}
             format={DateTimeFormats.DATE}
-            fallback="—"
+            fallback="-"
           />
         ),
       },
@@ -515,7 +504,7 @@ export const AdminCouponsPage: React.FC = () => {
         ),
       },
     ],
-    [canDelete, isDiscardedView, navigate, t],
+    [canDelete, isDiscardedView, navigate],
   );
 
   return (

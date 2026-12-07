@@ -8,10 +8,6 @@ import { PLAY_STORE_URL } from "../constants";
 export interface IPublicAppSettings {
   free_credits_enabled: boolean;
   free_credits_amount: number;
-  configured_free_credits_amount?: number;
-  feedback_reward_enabled: boolean;
-  feedback_reward_credits: number;
-  configured_feedback_reward_credits?: number;
   ios_store_url?: string | null;
   android_store_url?: string | null;
 }
@@ -19,10 +15,6 @@ export interface IPublicAppSettings {
 const DEFAULT_SETTINGS: IPublicAppSettings = {
   free_credits_enabled: true,
   free_credits_amount: 10,
-  configured_free_credits_amount: 10,
-  feedback_reward_enabled: false,
-  feedback_reward_credits: 0,
-  configured_feedback_reward_credits: 0,
   ios_store_url: null,
   android_store_url: PLAY_STORE_URL || null,
 };
@@ -44,28 +36,29 @@ async function fetchPublicSettings(): Promise<IPublicAppSettings> {
   if (inflightPromise) return inflightPromise;
 
   inflightPromise = api
-    .get<IPublicAppSettings>(AppRoutes.server.public.PUBLIC_SETTINGS)
+    .get<Record<string, unknown>>(AppRoutes.server.public.PUBLIC_SETTINGS)
     .then((response) => {
-      const data = response.data?.data as IPublicAppSettings | undefined;
+      const data = response.data?.data;
       if (response.data?.status?.success && data) {
+        const freeEnabled = data["credits.free_credits_enabled"];
+        const freeAmount = data["credits.free_credits_amount"];
+        const iosUrl = data["store.ios_url"];
+        const androidUrl = data["store.android_url"];
+
         cachedSettings = {
-          free_credits_enabled: Boolean(data.free_credits_enabled),
-          free_credits_amount: Number(data.free_credits_amount ?? 0),
-          configured_free_credits_amount: Number(
-            data.configured_free_credits_amount ?? data.free_credits_amount ?? 0,
+          free_credits_enabled:
+            freeEnabled !== undefined
+              ? Boolean(freeEnabled)
+              : DEFAULT_SETTINGS.free_credits_enabled,
+          free_credits_amount: Number(
+            freeAmount ?? DEFAULT_SETTINGS.free_credits_amount,
           ),
-          feedback_reward_enabled:
-            data.feedback_reward_enabled !== undefined
-              ? Boolean(data.feedback_reward_enabled)
-              : false,
-          feedback_reward_credits: Number(data.feedback_reward_credits ?? 0),
-          configured_feedback_reward_credits: Number(
-            data.configured_feedback_reward_credits ??
-              data.feedback_reward_credits ??
-              0,
-          ),
-          ios_store_url: data.ios_store_url || null,
-          android_store_url: data.android_store_url || PLAY_STORE_URL || null,
+          ios_store_url:
+            typeof iosUrl === "string" && iosUrl ? iosUrl : null,
+          android_store_url:
+            (typeof androidUrl === "string" && androidUrl) ||
+            PLAY_STORE_URL ||
+            null,
         };
         cachedAt = Date.now();
         return cachedSettings;
@@ -123,24 +116,12 @@ export const usePublicSettings = () => {
     : 0;
   const freeMinutesSummary = formatFreeMinutesSummary(freeMinutesAmount);
 
-  const hasFeedbackReward =
-    settings.feedback_reward_enabled && settings.feedback_reward_credits > 0;
-  const feedbackRewardMinutes = hasFeedbackReward
-    ? calculateFreeMinutes(settings.feedback_reward_credits)
-    : 0;
-  const feedbackRewardSummary = formatFreeMinutesSummary(feedbackRewardMinutes);
-
   return {
     freeCreditsEnabled: settings.free_credits_enabled,
     freeCreditsAmount: settings.free_credits_amount,
     freeMinutesAmount,
     freeMinutesSummary,
     hasFreeCreditsPromo,
-    feedbackRewardEnabled: settings.feedback_reward_enabled,
-    feedbackRewardCredits: settings.feedback_reward_credits,
-    feedbackRewardMinutes,
-    feedbackRewardSummary,
-    hasFeedbackReward,
     iosStoreUrl: settings.ios_store_url ?? null,
     androidStoreUrl: settings.android_store_url ?? null,
     isLoaded,

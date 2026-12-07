@@ -195,7 +195,7 @@ for (const file of sourceFiles) {
   );
 
   const inspect = (node) => {
-    // Detect t() or translate() calls
+    // Detect t() calls
     if (ts.isCallExpression(node)) {
       const expr = node.expression;
       const fnName = ts.isIdentifier(expr)
@@ -204,7 +204,7 @@ for (const file of sourceFiles) {
           ? expr.name.text
           : null;
 
-      if (fnName === "t" || fnName === "translate") {
+      if (fnName === "t") {
         const { line, character } = source.getLineAndCharacterOfPosition(node.getStart(source));
         const lineNum = line + 1;
         const colNum = character + 1;

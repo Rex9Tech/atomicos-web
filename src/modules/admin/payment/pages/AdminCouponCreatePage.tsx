@@ -48,7 +48,7 @@ export const AdminCouponCreatePage: React.FC = () => {
   const { isLoading, setLoading } = useLoading();
   const { can, isLoading: permissionsLoading } = usePermissions();
 
-  const canReadRoles = can(ADMIN_ACTIONS.READ, ADMIN_RESOURCES.ROLES);
+  const canReadRoles = can(ADMIN_ACTIONS.READ, ADMIN_RESOURCES.IAM_ROLES);
 
   const [isBatch, setIsBatch] = useState(false);
   const [createdBatchCoupons, setCreatedBatchCoupons] = useState<
@@ -147,7 +147,7 @@ export const AdminCouponCreatePage: React.FC = () => {
     );
 
     // Minor units for fixed discounts (currency-aware: e.g. $10 -> 1000 cents,
-    // 5,000 MMK -> 5,000 — zero-decimal), or raw integer percentage
+    // 5,000 MMK -> 5,000 - zero-decimal), or raw integer percentage
     const finalAmount =
       couponType === COUPON_TYPES.PERCENTAGE
         ? Math.round(amount)

@@ -26,11 +26,10 @@ import {
   FormContainer,
 } from "../../components";
 import { ADMIN_FEEDBACK_PRIORITY, ADMIN_FEEDBACK_STATUS } from "../constants";
-import { useTranslate, AppLocales } from "../../../../locales";
+import { t, AppLocales } from "../../../../locales";
 import { Admin } from "../..";
 
 export const AdminFeedbackDetailPage: React.FC = () => {
-  const t = useTranslate();
   useDocumentTitle(
     `${t(AppLocales.Admin.Feedback.Drawer.Title)} | ${t(AppLocales.Admin.Common.Detail.Admin)}`,
   );
@@ -69,7 +68,7 @@ export const AdminFeedbackDetailPage: React.FC = () => {
         label: t(AppLocales.Admin.Feedback.Filters.Closed),
       },
     ],
-    [t],
+    [],
   );
 
   const priorityOptions = useMemo(
@@ -95,7 +94,7 @@ export const AdminFeedbackDetailPage: React.FC = () => {
         label: t(AppLocales.Admin.Feedback.Filters.Urgent),
       },
     ],
-    [t],
+    [],
   );
 
   useEffect(() => {
@@ -120,7 +119,7 @@ export const AdminFeedbackDetailPage: React.FC = () => {
     };
 
     void loadFeedback();
-  }, [id, setLoading, t]);
+  }, [id, setLoading]);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -197,7 +196,11 @@ export const AdminFeedbackDetailPage: React.FC = () => {
                   {t(AppLocales.Admin.Feedback.Table.User)}
                 </span>
                 <span className="font-medium text-base-content">
-                  {feedback.user_name || feedback.user_email || t(AppLocales.Admin.Feedback.Detail.Anonymous)}
+                  {feedback.user_name ||
+                    feedback.user_email ||
+                    ((feedback.metadata as Record<string, unknown> | undefined)
+                      ?.submitted_email as string | undefined) ||
+                    t(AppLocales.Admin.Feedback.Detail.Anonymous)}
                 </span>
               </div>
 

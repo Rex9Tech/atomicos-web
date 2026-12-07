@@ -1,3 +1,3 @@
 # AtomicOS
 
-> AtomicOS — a modern AI-powered workspace platform.
+> AtomicOS - a modern AI-powered workspace platform.

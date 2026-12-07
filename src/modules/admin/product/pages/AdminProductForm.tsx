@@ -30,7 +30,7 @@ import {
   toMajorUnits,
   toSmallestUnits,
 } from "../currency.utils";
-import { useTranslate, AppLocales } from "../../../../locales";
+import { t, AppLocales } from "../../../../locales";
 import { AdminAssetSelectDialog } from "../../asset/components/AdminAssetSelectDialog";
 import { ASSET_TYPES } from "../../asset/constants";
 
@@ -79,7 +79,6 @@ export const AdminProductForm: React.FC<IAdminProductFormProps> = ({
   onSubmit,
   onCancel,
 }) => {
-  const t = useTranslate();
   const [values, setValues] = useState<IAdminProductFormValues>(() =>
     buildInitialValues(product),
   );
@@ -477,7 +476,7 @@ export const AdminProductForm: React.FC<IAdminProductFormProps> = ({
           containerClassName="min-h-10 md:self-end"
         >
           <span>
-            Available via MyanMyanPay (MMQR) — pay by scanning a QR with any
+            Available via MyanMyanPay (MMQR) - pay by scanning a QR with any
             Myanmar banking app
           </span>
         </Checkbox>

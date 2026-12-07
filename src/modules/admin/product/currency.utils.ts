@@ -9,7 +9,7 @@ export const ZERO_DECIMAL_CURRENCIES = new Set([
   "kmf",
   "krw",
   "mga",
-  "mmk", // MMK is treated as whole kyats — the MMQR gateway convention
+  "mmk", // MMK is treated as whole kyats - the MMQR gateway convention
   "pyg",
   "rwf",
   "ugx",

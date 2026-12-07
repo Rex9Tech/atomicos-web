@@ -1,6 +1,6 @@
 // src/helpers/money.helper.ts
 
-/** Currencies stored as WHOLE units (no minor unit) — displayed without /100. */
+/** Currencies stored as WHOLE units (no minor unit) - displayed without /100. */
 export const ZERO_DECIMAL_CURRENCIES = ["mmk", "jpy", "krw", "vnd"] as const;
 
 export function isZeroDecimalCurrency(currency?: string | null): boolean {

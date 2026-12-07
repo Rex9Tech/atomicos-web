@@ -45,11 +45,10 @@ import {
   ADMIN_FEEDBACK_STATUS,
   ADMIN_FEEDBACK_TABLE_KEYS,
 } from "../constants";
-import { useTranslate, AppLocales } from "../../../../locales";
+import { t, AppLocales } from "../../../../locales";
 import { Admin } from "../..";
 
 export const AdminFeedbacksPage: React.FC = () => {
-  const t = useTranslate();
   useDocumentTitle(`${t(AppLocales.Admin.Feedback.Title)} | Admin`);
 
   const navigate = useNavigate();
@@ -142,7 +141,7 @@ export const AdminFeedbacksPage: React.FC = () => {
         );
       }
     },
-    [toast, t],
+    [toast],
   );
 
   const loadFeedbacks = useCallback(async () => {
@@ -177,18 +176,7 @@ export const AdminFeedbacksPage: React.FC = () => {
     }
 
     setLoading(false);
-  }, [
-    can,
-    page,
-    statusFilter,
-    categoryFilter,
-    priorityFilter,
-    featuredFilter,
-    setLoading,
-    sortBy,
-    sortOrder,
-    t,
-  ]);
+  }, [can, page, statusFilter, categoryFilter, priorityFilter, featuredFilter, setLoading, sortBy, sortOrder]);
 
   useEffect(() => {
     if (permissionsLoading) return;
@@ -315,7 +303,7 @@ export const AdminFeedbacksPage: React.FC = () => {
         ),
       },
     ],
-    [handleToggleFeatured, navigate, t, togglingIds],
+    [handleToggleFeatured, navigate, togglingIds],
   );
 
   return (

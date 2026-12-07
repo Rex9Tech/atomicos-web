@@ -16,7 +16,7 @@ import {
   formatAssetFileSize,
   isImageAsset,
 } from "../constants";
-import { AppLocales, useTranslate } from "../../../../locales";
+import { AppLocales, t } from "../../../../locales";
 
 export interface IAdminAssetChildrenTableProps {
   assets?: IAssetChild[];
@@ -39,7 +39,6 @@ export const AdminAssetChildrenTable: React.FC<
   onDestroy,
   onRowClick,
 }) => {
-  const t = useTranslate();
 
   const columns: IAdminTableColumn<IAssetChild>[] = [
     {
@@ -125,7 +124,7 @@ export const AdminAssetChildrenTable: React.FC<
         asset.created_at ? (
           <DateTime value={asset.created_at} format={DateTimeFormats.ADMIN} />
         ) : (
-          "—"
+          "-"
         ),
     },
   ];

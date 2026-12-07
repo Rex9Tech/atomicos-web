@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { iconsLib } from "../../../../assets";
-import { useTranslate, AppLocales } from "../../../../locales";
+import { t, AppLocales } from "../../../../locales";
 import { useLoading } from "../../../../contexts/LoadingContext";
 import type { IAssetChild } from "../../../../models";
 import type { IAdminAsset } from "../types";
@@ -8,6 +8,7 @@ import {
   ASSET_TYPE_OPTIONS,
   ASSET_TYPES,
   ASSET_FORMATS,
+  ASSET_PICKER_ACCEPT_BY_FORMAT,
   ASSET_STATUSES,
   formatAssetFileSize,
   getAssetChildren,
@@ -99,7 +100,6 @@ export const AdminAssetForm: React.FC<IAdminAssetFormProps> = ({
   isUpdatingSubtitle = false,
   onCancel,
 }) => {
-  const t = useTranslate();
   const { isLoading, setLoading } = useLoading();
   const isCreate = mode === ADMIN_ACTIONS.CREATE;
 
@@ -846,7 +846,7 @@ export const AdminAssetForm: React.FC<IAdminAssetFormProps> = ({
                     asset.format === ASSET_FORMATS.AUDIO) &&
                     onUploadThumbnail && (
                       <FileInput
-                        accept="image/*"
+                        accept={ASSET_PICKER_ACCEPT_BY_FORMAT[ASSET_FORMATS.IMAGE]}
                         disabled={isUpdatingThumbnail}
                         fullWidth={false}
                         size={ComponentSizes.SM}
@@ -874,7 +874,7 @@ export const AdminAssetForm: React.FC<IAdminAssetFormProps> = ({
                     asset.format === ASSET_FORMATS.AUDIO) &&
                     onUploadSubtitle && (
                       <FileInput
-                        accept=".srt"
+                        accept={ASSET_PICKER_ACCEPT_BY_FORMAT[ASSET_FORMATS.SUBTITLE]}
                         disabled={isUpdatingSubtitle}
                         fullWidth={false}
                         size={ComponentSizes.SM}

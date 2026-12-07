@@ -23,7 +23,7 @@ import {
   ButtonTypes,
   ButtonVariants,
 } from "../../../../design/constants";
-import { useTranslate, AppLocales } from "../../../../locales";
+import { t, AppLocales } from "../../../../locales";
 import type { IApiPagination } from "../../../../models";
 import NotificationController from "../notification.controller";
 import type { IAdminNotificationTemplate } from "../types";
@@ -32,7 +32,6 @@ import { useLoading } from "../../../../contexts/LoadingContext";
 import { NOTIFICATION_CATEGORIES } from "../constants";
 
 export const AdminNotificationTemplatesTab: React.FC = () => {
-  const t = useTranslate();
   const toast = useToast();
   const navigate = useNavigate();
   const { isLoading, setLoading } = useLoading();
@@ -204,7 +203,7 @@ export const AdminNotificationTemplatesTab: React.FC = () => {
             )}
             {!hasSocket && !hasPush && !hasEmail && (
               <span className="text-caption text-base-content/40 text-xs">
-                —
+                -
               </span>
             )}
           </div>
@@ -216,7 +215,7 @@ export const AdminNotificationTemplatesTab: React.FC = () => {
       header: t(AppLocales.Admin.Notifications.Templates.Columns.TargetLink),
       render: (record) => (
         <span className="text-caption font-mono text-xs text-base-content/70">
-          {record.link || "—"}
+          {record.link || "-"}
         </span>
       ),
     },

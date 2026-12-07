@@ -5,7 +5,7 @@ import { useSearchParams } from "react-router-dom";
 import { useLoading } from "../../../../contexts/LoadingContext";
 import { useToast } from "../../../../contexts/ToastContext";
 import { useDocumentTitle, usePermissions } from "../../../../hooks";
-import { useTranslate, AppLocales } from "../../../../locales";
+import { t, AppLocales } from "../../../../locales";
 import type { IUser } from "../../../../models";
 import UserController from "../../user/user.controller";
 import RoleController from "../../role/role.controller";
@@ -82,12 +82,11 @@ const mergeUsersById = (currentUsers: IUser[], nextUsers: IUser[]) => {
 };
 
 export const AdminNotificationsPage: React.FC = () => {
-  const t = useTranslate();
   useDocumentTitle(`${t(AppLocales.Admin.Notifications.Title)} | Admin`);
 
   const toast = useToast();
   const { can, isLoading: permissionsLoading } = usePermissions();
-  const canReadRoles = can(ADMIN_ACTIONS.READ, ADMIN_RESOURCES.ROLES);
+  const canReadRoles = can(ADMIN_ACTIONS.READ, ADMIN_RESOURCES.IAM_ROLES);
   const canReadUsers = can(ADMIN_ACTIONS.READ, ADMIN_RESOURCES.USERS);
   const canReadUserNotifications = can(
     ADMIN_ACTIONS.READ,
@@ -170,7 +169,7 @@ export const AdminNotificationsPage: React.FC = () => {
     }
 
     return tabs;
-  }, [canReadUserNotifications, t]);
+  }, [canReadUserNotifications]);
 
   useEffect(() => {
     if (permissionsLoading) return;
@@ -214,7 +213,7 @@ export const AdminNotificationsPage: React.FC = () => {
     };
 
     void loadInitialData();
-  }, [canReadRoles, permissionsLoading, setLoading, t]);
+  }, [canReadRoles, permissionsLoading, setLoading]);
 
   const searchRecipients = useCallback(
     async (search: string) => {
@@ -242,7 +241,7 @@ export const AdminNotificationsPage: React.FC = () => {
         );
       }
     },
-    [canReadUsers, setLoading, t],
+    [canReadUsers, setLoading],
   );
 
   useEffect(() => {
@@ -309,7 +308,7 @@ export const AdminNotificationsPage: React.FC = () => {
         label: t(AppLocales.Admin.Notifications.Labels.SelectedUsers),
       },
     ],
-    [canReadRoles, t],
+    [canReadRoles],
   );
 
   const selectedTemplate = useMemo(

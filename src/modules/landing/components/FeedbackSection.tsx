@@ -90,7 +90,7 @@ export const FeedbackSection: React.FC = () => {
             <span className="text-primary">OS</span>
           </h2>
           <p className="mt-3 text-base text-base-content/70 leading-relaxed">
-            Real feedback from verified AtomicOS users — standout notes are
+            Real feedback from verified AtomicOS users - standout notes are
             featured right here.
           </p>
         </div>

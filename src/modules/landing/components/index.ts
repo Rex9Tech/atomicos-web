@@ -5,6 +5,7 @@ export type { ILandingNavProps } from "./LandingNav";
 export { NeuralBackdrop } from "./NeuralBackdrop";
 export { NeuralCortexCanvas } from "./NeuralCortexCanvas";
 export { HeroSection } from "./HeroSection";
+export { AtomCompanionSection } from "./AtomCompanionSection";
 export { CapabilityStrip } from "./CapabilityStrip";
 export { FeatureBento } from "./FeatureBento";
 export { MeetingFlow } from "./MeetingFlow";

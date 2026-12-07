@@ -47,7 +47,7 @@ import {
   ADMIN_LOG_TABLE_KEYS,
   type TAdminLogResolution,
 } from "../constants";
-import { useTranslate, AppLocales } from "../../../../locales";
+import { t, AppLocales } from "../../../../locales";
 import { Admin } from "../..";
 
 interface IAdminLogsPageProps {
@@ -57,7 +57,6 @@ interface IAdminLogsPageProps {
 export const AdminLogsPage: React.FC<IAdminLogsPageProps> = ({
   view = ADMIN_VIEW_MODES.ACTIVE,
 }) => {
-  const t = useTranslate();
   useDocumentTitle(
     view === ADMIN_VIEW_MODES.ACTIVE
       ? `${t(AppLocales.Admin.Logs.Title)} | Admin`
@@ -127,7 +126,7 @@ export const AdminLogsPage: React.FC<IAdminLogsPageProps> = ({
   );
 
   const loadLogs = useCallback(async () => {
-    if (!can(ADMIN_ACTIONS.READ, ADMIN_RESOURCES.CLIENTS)) return;
+    if (!can(ADMIN_ACTIONS.READ, ADMIN_RESOURCES.CLIENT_LOGS)) return;
 
     setLoading(true);
     setError("");
@@ -156,18 +155,7 @@ export const AdminLogsPage: React.FC<IAdminLogsPageProps> = ({
     }
 
     setLoading(false);
-  }, [
-    can,
-    page,
-    resolutionFilter,
-    severityFilter,
-    platformFilter,
-    setLoading,
-    sortBy,
-    sortOrder,
-    t,
-    view,
-  ]);
+  }, [can, page, resolutionFilter, severityFilter, platformFilter, setLoading, sortBy, sortOrder, view]);
 
   useEffect(() => {
     if (permissionsLoading) return;
@@ -302,7 +290,7 @@ export const AdminLogsPage: React.FC<IAdminLogsPageProps> = ({
         className: "text-right",
         render: (log) => (
           <AdminTableActions
-            resource={ADMIN_RESOURCES.CLIENTS}
+            resource={ADMIN_RESOURCES.CLIENT_LOGS}
             actions={
               view === ADMIN_VIEW_MODES.ACTIVE
                 ? [
@@ -326,7 +314,7 @@ export const AdminLogsPage: React.FC<IAdminLogsPageProps> = ({
         ),
       },
     ],
-    [t, view],
+    [view],
   );
 
   return (
@@ -343,7 +331,7 @@ export const AdminLogsPage: React.FC<IAdminLogsPageProps> = ({
             : t(AppLocales.Admin.Logs.RecycleDescription)
         }
       >
-        {can(ADMIN_ACTIONS.DELETE, ADMIN_RESOURCES.CLIENTS) && (
+        {can(ADMIN_ACTIONS.DELETE, ADMIN_RESOURCES.CLIENT_LOGS) && (
           <Tabs
             value={view}
             onChange={(tab) => {

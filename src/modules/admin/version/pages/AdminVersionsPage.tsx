@@ -46,7 +46,7 @@ import {
   VERSION_STATUSES,
 } from "../constants";
 import { DateTime, DateTimeFormats } from "../../../../design";
-import { useTranslate, AppLocales } from "../../../../locales";
+import { t, AppLocales } from "../../../../locales";
 
 type VersionLifecycleAction =
   | typeof ADMIN_ACTIONS.DISCARD
@@ -59,7 +59,6 @@ interface IAdminVersionsPageProps {
 export const AdminVersionsPage: React.FC<IAdminVersionsPageProps> = ({
   view = ADMIN_VIEW_MODES.ACTIVE,
 }) => {
-  const t = useTranslate();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const tabParam = searchParams.get("tab");
@@ -87,13 +86,13 @@ export const AdminVersionsPage: React.FC<IAdminVersionsPageProps> = ({
   const { isLoading, setLoading } = useLoading();
   const toast = useToast();
   const { can, isLoading: permissionsLoading } = usePermissions();
-  const canReadVersions = can(ADMIN_ACTIONS.READ, ADMIN_RESOURCES.VERSIONS);
+  const canReadVersions = can(ADMIN_ACTIONS.READ, ADMIN_RESOURCES.CLIENT_VERSIONS);
   const canReadUserVersions = can(
     ADMIN_ACTIONS.READ,
-    ADMIN_RESOURCES.USER_VERSIONS,
+    ADMIN_RESOURCES.CLIENT_USER_VERSIONS,
   );
-  const canCreate = can(ADMIN_ACTIONS.CREATE, ADMIN_RESOURCES.VERSIONS);
-  const canDelete = can(ADMIN_ACTIONS.DELETE, ADMIN_RESOURCES.VERSIONS);
+  const canCreate = can(ADMIN_ACTIONS.CREATE, ADMIN_RESOURCES.CLIENT_VERSIONS);
+  const canDelete = can(ADMIN_ACTIONS.DELETE, ADMIN_RESOURCES.CLIENT_VERSIONS);
 
   const [versions, setVersions] = useState<IAdminVersion[]>([]);
   const [pagination, setPagination] = useState<IApiPagination | null>(null);
@@ -166,17 +165,7 @@ export const AdminVersionsPage: React.FC<IAdminVersionsPageProps> = ({
       setError(result.error || t(AppLocales.Admin.Versions.Errors.LoadList));
     }
     setLoading(false);
-  }, [
-    canReadVersions,
-    isUserVersionsTab,
-    page,
-    setLoading,
-    sortBy,
-    sortOrder,
-    statusFilter,
-    t,
-    view,
-  ]);
+  }, [canReadVersions, isUserVersionsTab, page, setLoading, sortBy, sortOrder, statusFilter, view]);
 
   useEffect(() => {
     if (permissionsLoading) return;
@@ -225,7 +214,7 @@ export const AdminVersionsPage: React.FC<IAdminVersionsPageProps> = ({
               label={t(AppLocales.Admin.Versions.Table.Force)}
             />
           ) : (
-            <span className="text-caption text-base-content opacity-50">—</span>
+            <span className="text-caption text-base-content opacity-50">-</span>
           ),
       },
       {
@@ -272,7 +261,7 @@ export const AdminVersionsPage: React.FC<IAdminVersionsPageProps> = ({
         className: "text-right",
         render: (version) => (
           <AdminTableActions
-            resource={ADMIN_RESOURCES.VERSIONS}
+            resource={ADMIN_RESOURCES.CLIENT_VERSIONS}
             actions={
               view === ADMIN_VIEW_MODES.ACTIVE
                 ? [
@@ -310,13 +299,13 @@ export const AdminVersionsPage: React.FC<IAdminVersionsPageProps> = ({
         ),
       },
     ],
-    [navigate, openVersionDetail, t, view],
+    [navigate, openVersionDetail, view],
   );
 
   const handleLifecycleAction = async () => {
     if (
       !lifecycleTarget ||
-      !can(ADMIN_ACTIONS.DELETE, ADMIN_RESOURCES.VERSIONS)
+      !can(ADMIN_ACTIONS.DELETE, ADMIN_RESOURCES.CLIENT_VERSIONS)
     )
       return;
 
@@ -381,14 +370,7 @@ export const AdminVersionsPage: React.FC<IAdminVersionsPageProps> = ({
     }
 
     return items;
-  }, [
-    canDelete,
-    canReadUserVersions,
-    isUserVersionsTab,
-    pagination?.total_count,
-    t,
-    view,
-  ]);
+  }, [canDelete, canReadUserVersions, isUserVersionsTab, pagination?.total_count, view]);
 
   const handleTabChange = useCallback(
     (tab: string) => {

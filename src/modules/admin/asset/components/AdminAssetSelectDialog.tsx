@@ -4,7 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import { Dialog, Button, SearchInput, Image, Badge } from "../../../../design";
 import { ButtonVariants, ComponentSizes } from "../../../../design/constants";
 import { iconsLib } from "../../../../assets";
-import { useTranslate, AppLocales } from "../../../../locales";
+import { t, AppLocales } from "../../../../locales";
 import { useLoading } from "../../../../contexts/LoadingContext";
 import type { IAdminAsset } from "../types";
 import { formatAssetFileSize } from "../constants";
@@ -28,7 +28,6 @@ export const AdminAssetSelectDialog: React.FC<IAdminAssetSelectDialogProps> = ({
   title,
   selectedAssetId,
 }) => {
-  const t = useTranslate();
   const { isLoading, setLoading } = useLoading();
   const [assets, setAssets] = useState<IAdminAsset[]>([]);
   const [pagination, setPagination] = useState<IApiPagination | null>(null);

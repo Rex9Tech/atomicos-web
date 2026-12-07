@@ -113,6 +113,7 @@ class AppRoutes {
         AI_PROFILE_EDIT: AppRoutes.admin("/ai/profiles/:id/edit"),
         AI_RUNS: AppRoutes.admin("/ai/runs"),
         AI_RUN_DETAIL: AppRoutes.admin("/ai/runs/:id"),
+        SETTINGS: AppRoutes.admin("/settings"),
       },
     },
   };
@@ -293,7 +294,9 @@ class AppRoutes {
         PAYMENT_USER_COUPONS: AppRoutes.adminApi("/payment/user_coupons"), // GET
         PAYMENT_CREDITS: AppRoutes.adminApi("/payment/credits"), // GET
         PAYMENT_CREDITS_SUMMARY: AppRoutes.adminApi("/payment/credits/summary"), // GET
-        SETTINGS: AppRoutes.adminApi("/settings"), // GET, PUT
+        SETTINGS: AppRoutes.adminApi("/settings"), // GET
+        SETTING_DETAIL: AppRoutes.adminApi("/settings/:id"), // GET, PUT
+        SETTING_RESET: AppRoutes.adminApi("/settings/:id/reset"), // POST
         ASSETS: AppRoutes.adminApi("/assets"), // GET
         ASSET_DETAIL: AppRoutes.adminApi("/assets/:id"), // GET, PUT, DELETE
         ASSET_UPLOAD: AppRoutes.adminApi("/assets/upload"), // POST

@@ -58,13 +58,13 @@ export interface IAdminAiRun {
   input_chars?: number | null;
   output_chars?: number | null;
   prompt_tokens?: number | null;
+  cached_tokens?: number | null;
   completion_tokens?: number | null;
   total_tokens?: number | null;
-  cost_usd?: number | null;
-  cost_display?: string | null;
+  cost?: number | null;
   latency_ms?: number | null;
   error?: string | null;
-  request_metadata?: Record<string, unknown> | null;
+  metadata?: Record<string, unknown> | null;
   created_at?: string;
   updated_at?: string;
 }

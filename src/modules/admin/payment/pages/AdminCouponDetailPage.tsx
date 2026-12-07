@@ -57,7 +57,7 @@ export const AdminCouponDetailPage: React.FC = () => {
   const { isLoading, setLoading } = useLoading();
   const { can } = usePermissions();
 
-  const canReadRoles = can(ADMIN_ACTIONS.READ, ADMIN_RESOURCES.ROLES);
+  const canReadRoles = can(ADMIN_ACTIONS.READ, ADMIN_RESOURCES.IAM_ROLES);
 
   const [coupon, setCoupon] = useState<ICoupon | null>(null);
   const [error, setError] = useState("");
@@ -81,7 +81,7 @@ export const AdminCouponDetailPage: React.FC = () => {
       setError(couponRes.error || t(AppLocales.Admin.Coupons.Errors.LoadOne));
     }
     setLoading(false);
-  }, [id, setLoading, t]);
+  }, [id, setLoading]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect

@@ -46,7 +46,7 @@ const SUBSCRIPTION_PLANS: IPlanTier[] = [
     periodSuffix: "/year",
     credits: "5,760 Credits every year (480/mo)",
     minutes: "Up to 57,600 mins (960 hrs) of meetings",
-    tagline: "Everything in Month — $20/mo, billed yearly",
+    tagline: "Everything in Month - $20/mo, billed yearly",
     perks: [
       "5,760 Credits every year (480/month)",
       "Up to 57,600 mins (960 hrs) of meetings",
@@ -177,12 +177,12 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
                 {freeCreditsAmount.toLocaleString()} free credits (~
                 {freeMinutesSummary} est.)
               </span>{" "}
-              on signup — no credit card required. Upgrade anytime with USD
+              on signup - no credit card required. Upgrade anytime with USD
               (Stripe) or MMK (MMQR).
             </>
           ) : (
             <>
-              Credits are deducted only for the services you actually use —
+              Credits are deducted only for the services you actually use -
               transcription, AI summaries, or AI chat. Pay in USD via Stripe or
               MMK via MMQR.
             </>
@@ -234,7 +234,7 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
       <div className="mt-6 al-surface rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6 al-reveal">
         <div className="space-y-2">
           <div className="text-xs font-bold uppercase tracking-wider text-primary">
-            Usage-based billing — pay only for actual audio &amp; AI tokens
+            Usage-based billing - pay only for actual audio &amp; AI tokens
           </div>
           <div className="flex flex-wrap gap-3 pt-1">
             {USAGE_BREAKDOWN.map((item) => (

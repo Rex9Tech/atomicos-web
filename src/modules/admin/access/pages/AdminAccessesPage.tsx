@@ -41,13 +41,12 @@ import {
   ADMIN_ACCESS_STATUS,
   ADMIN_ACCESS_TABLE_KEYS,
 } from "../constants";
-import { useTranslate, AppLocales } from "../../../../locales";
+import { t, AppLocales } from "../../../../locales";
 
 import { DropdownSizes } from "../../../../design/constants";
 import { DateTime, DateTimeFormats } from "../../../../design";
 
 export const AdminAccessesPage: React.FC = () => {
-  const t = useTranslate();
   useDocumentTitle(`${t(AppLocales.Admin.Accesses.Title)} | Admin`);
 
   const navigate = useNavigate();
@@ -140,7 +139,7 @@ export const AdminAccessesPage: React.FC = () => {
     }
 
     setLoading(false);
-  }, [can, page, statusFilter, searchQuery, setLoading, sortBy, sortOrder, t]);
+  }, [can, page, statusFilter, searchQuery, setLoading, sortBy, sortOrder]);
 
   useEffect(() => {
     if (permissionsLoading) return;

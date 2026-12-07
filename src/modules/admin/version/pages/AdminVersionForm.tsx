@@ -17,7 +17,7 @@ import {
   VERSION_SEMVER_PATTERN,
   VERSION_STATUSES,
 } from "../constants";
-import { useTranslate, AppLocales } from "../../../../locales";
+import { t, AppLocales } from "../../../../locales";
 import { formatDateTime } from "../../../../helpers";
 
 interface IAdminVersionFormProps {
@@ -84,7 +84,6 @@ export const AdminVersionForm: React.FC<IAdminVersionFormProps> = ({
   onSubmit,
   onCancel,
 }) => {
-  const t = useTranslate();
   const [values, setValues] = useState<IAdminVersionFormState>(() =>
     buildInitialValues(version),
   );

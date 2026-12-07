@@ -16,7 +16,6 @@
     "local_timezone": "Local timezone",
     "not_available": "Not available"
   },
-
   "user": {
     "profile": "User Profile",
     "account_info": "Account Information",
@@ -43,13 +42,12 @@
       "delete_success": "Account deleted successfully"
     }
   },
-
   "feedback": {
     "title": "Share Your Feedback",
     "description": "We value your thoughts and ideas to help improve AtomicOS.",
     "rate_experience": "Rate your experience (1 - 10)",
     "tell_us_more": "What's on your mind?",
-    "placeholder": "Tell us anything — bugs, suggestions, questions, or ideas. We triage automatically!",
+    "placeholder": "Tell us anything - bugs, suggestions, questions, or ideas. We triage automatically!",
     "submit": "Send Feedback",
     "submitting": "Submitting...",
     "success_message": "Thank you for your feedback!",
@@ -58,7 +56,6 @@
     "error_empty": "Please enter your feedback.",
     "error_submit": "Failed to submit feedback. Please try again."
   },
-
   "ai": {
     "title": "AI Assistant",
     "rooms": "Chat Rooms",
@@ -92,7 +89,6 @@
       "delete_room": "Failed to delete room"
     }
   },
-
   "speech": {
     "tts_failed": "Failed to synthesize speech",
     "stt_failed": "Failed to transcribe audio",
@@ -100,7 +96,6 @@
     "permission_denied": "Microphone permission was denied",
     "audio_required": "Audio file or URL is required"
   },
-
   "payment": {
     "title": "Billing & Subscriptions",
     "subscriptions": "Subscriptions",
@@ -163,7 +158,6 @@
       "mmpay_paid": "Payment received! Activating your plan…"
     }
   },
-
   "auth": {
     "sign_out": "Sign Out",
     "shared": {
@@ -180,7 +174,9 @@
         "google_authentication_failed": "Google authentication failed.",
         "google_signin_complete_failed": "Failed to complete Google sign in."
       },
-      "validation": { "passcode_length": "Passcode must be 6 digits" }
+      "validation": {
+        "passcode_length": "Passcode must be 6 digits"
+      }
     },
     "initial": {
       "title": "Welcome to AtomicOS",
@@ -188,19 +184,26 @@
       "continue_with_google": "Continue with Google",
       "or": "or",
       "email_helper": "Enter your email to sign in or create an account",
-      "validation": { "invalid_email": "Please enter a valid email address." },
+      "validation": {
+        "invalid_email": "Please enter a valid email address."
+      },
       "errors": {
         "user_check_failed": "Failed to check user. Please try again.",
         "account_discarded": "This account is in the recycle bin. Contact an administrator to restore it.",
         "google_signin_failed": "Google sign in failed",
         "google_signin_retry": "Google sign in failed. Please try again."
       },
-      "feedback": { "google_signin_success": "Signed in with Google" },
+      "feedback": {
+        "google_signin_success": "Signed in with Google"
+      },
       "ad_blocker": {
         "title": "Ad Blocker Detected",
         "description": "Please disable your ad blocker and retry Google sign in."
       },
-      "actions": { "retry": "Retry", "checking": "Checking..." }
+      "actions": {
+        "retry": "Retry",
+        "checking": "Checking..."
+      }
     },
     "signin_passcode": {
       "title": "Sign In",
@@ -226,7 +229,9 @@
         "please_wait": "Please wait...",
         "sign_in": "Sign In"
       },
-      "links": { "forgot_passcode": "Forgot your passcode?" }
+      "links": {
+        "forgot_passcode": "Forgot your passcode?"
+      }
     },
     "signup_passcode_create": {
       "title": {
@@ -277,7 +282,9 @@
         "signin_with_new_passcode": "Please sign in with your new passcode.",
         "google_signin_complete": "Google sign-in complete!"
       },
-      "actions": { "resetting": "Resetting passcode..." }
+      "actions": {
+        "resetting": "Resetting passcode..."
+      }
     },
     "signup_info": {
       "title": "Complete Profile",
@@ -331,17 +338,26 @@
     "forgot_passcode": {
       "title": "Reset Passcode",
       "description": "Enter your email to receive a reset link.",
-      "feedback": { "reset_link_sent": "Reset link sent to your email." },
+      "feedback": {
+        "reset_link_sent": "Reset link sent to your email."
+      },
       "actions": {
         "resend_in": "Resend in {{seconds}}s",
         "sending": "Sending...",
         "send_reset_link": "Send Passcode Reset Link"
       },
-      "links": { "back_to_signin": "Back to Sign In" }
+      "links": {
+        "back_to_signin": "Back to Sign In"
+      }
     }
   },
-
   "admin": {
+    "layout": {
+      "signed_in_as": "Signed in as",
+      "open_nav": "Open admin navigation",
+      "close_nav": "Close admin navigation",
+      "default_admin_user": "Admin User"
+    },
     "nav": {
       "sections": {
         "overview": "Overview",
@@ -374,7 +390,84 @@
         "logs": "Client Logs & Telemetry",
         "assets": "Assets",
         "versions": "Versions",
-        "user_versions": "User Versions"
+        "user_versions": "User Versions",
+        "settings": "Settings"
+      }
+    },
+    "settings": {
+      "title": "Control Center Settings",
+      "description": "Manage your administrator account, visual comfort preferences, workspace localization, and session controls.",
+      "account_section_title": "Administrator Account & Session",
+      "account_section_desc": "Your active administrator identity, assigned IAM roles, and workspace navigation shortcuts.",
+      "edit_profile": "Edit Profile",
+      "appearance_section_title": "Appearance & Visual Comfort",
+      "appearance_section_desc": "Tailor contrast and lighting for long administrative and review sessions.",
+      "theme_label": "Control Center Theme",
+      "theme_desc": "Switch between dark mode and high-contrast daylight mode.",
+      "theme_night_title": "Night Studio (Dark)",
+      "theme_night_desc": "Deep obsidian surfaces with crisp contrast",
+      "theme_day_title": "Daylight Studio (Light)",
+      "theme_day_desc": "Bright surfaces with high-contrast ink for easy reading",
+      "workspace_section_title": "Workspace & Localization",
+      "workspace_section_desc": "Configure interface language and regional display settings.",
+      "language_label": "Interface Language",
+      "language_desc": "Select the display language for menus, labels, and system messages.",
+      "system_info_title": "Environment & Access Diagnostics",
+      "system_info_desc": "Live telemetry status, browser time zone offset, and active IAM privilege scope.",
+      "socket_status_label": "Realtime Socket",
+      "socket_connected": "Connected",
+      "socket_disconnected": "Disconnected",
+      "access_scope_label": "Privilege Scope",
+      "super_admin_scope": "Super Admin (Full System Access)",
+      "permissions_count_scope": "{{count}} Active Permissions",
+      "tabs": {
+        "runtime": "Runtime Config",
+        "preferences": "Preferences"
+      },
+      "runtime": {
+        "search_placeholder": "Search by key, label, or description...",
+        "all_categories": "All",
+        "refresh": "Refresh",
+        "save": "Save",
+        "save_title": "Update Runtime Setting",
+        "save_confirm": "Save Change",
+        "save_message": "Change {{label}} ({{key}}) from {{from}} to {{to}}?",
+        "discard": "Discard",
+        "clear": "Clear",
+        "reset_filters": "Reset filters",
+        "customized_only": "Customized",
+        "reset": "Reset",
+        "reset_title": "Reset Setting to Default",
+        "reset_confirm": "Reset to Default",
+        "reset_message": "Restore {{label}} ({{key}}) back to its default value ({{value}})?",
+        "public_badge": "Public",
+        "customized_badge": "Customized",
+        "env_required_title": "Active provider environment credentials missing",
+        "env_required_item": "{{label}} is active but missing {{keys}} on the server. Developers must set and deploy these environment variables for it to work.",
+        "env_missing_badge": "{{label}} env missing",
+        "optional_env_missing_badge": "{{label}} optional env not set",
+        "default_hint": "Default: {{value}}",
+        "empty_value": "(empty)",
+        "read_only_notice": "You have read-only access to runtime settings. Contact a super administrator if you need update permission.",
+        "empty_title": "No matching settings",
+        "empty_desc": "Try clearing your search query or selecting another category.",
+        "load_error_title": "Unable to load runtime settings",
+        "saved_toast": "Updated {{label}}.",
+        "reset_toast": "Restored {{label}} to its default value.",
+        "save_error_toast": "Could not update setting.",
+        "enabled_label": "Enabled",
+        "disabled_label": "Disabled",
+        "categories": {
+          "general": "General",
+          "auth": "Authentication",
+          "email": "Email",
+          "notification": "Notifications",
+          "payment": "Payments",
+          "credits": "Credits",
+          "ai": "AI Providers",
+          "speech": "Speech",
+          "media": "Media"
+        }
       }
     },
     "common": {
@@ -419,25 +512,6 @@
         "reset_filter": "Reset Filter",
         "open_recycle_bin": "Open recycle bin",
         "done": "Done"
-      },
-      "recycle_bin": {
-        "empty_button": "Empty Recycle Bin",
-        "empty_title": "Empty all items in the recycle bin",
-        "confirm_empty_title": "Empty Recycle Bin",
-        "confirm_empty_message": "Are you sure you want to empty the recycle bin? This action cannot be undone and will permanently delete all {{count}} discarded item(s) from storage."
-      },
-      "batch": {
-        "selected_count": "{{count}} item(s) selected",
-        "clear_selection": "Clear selection",
-        "discard_selected": "Discard Selected",
-        "restore_selected": "Restore Selected",
-        "destroy_selected": "Delete Permanently",
-        "confirm_discard_title": "Discard Selected Items",
-        "confirm_discard_message": "Are you sure you want to discard {{count}} selected item(s)? They will be moved to the recycle bin.",
-        "confirm_restore_title": "Restore Selected Items",
-        "confirm_restore_message": "Are you sure you want to restore {{count}} selected item(s)?",
-        "confirm_destroy_title": "Permanently Delete Selected Items",
-        "confirm_destroy_message": "Are you sure you want to permanently delete {{count}} selected item(s)? This action cannot be undone and will purge all files from storage."
       },
       "recycle_bin": {
         "empty_button": "Empty Recycle Bin",
@@ -653,7 +727,9 @@
       "title": "Purchases",
       "description": "Review one-time purchases, payment outcomes, and Stripe payment records.",
       "search": "Search user, product, payment intent, or charge...",
-      "filters": { "all": "All statuses" },
+      "filters": {
+        "all": "All statuses"
+      },
       "table": {
         "purchase": "Purchase",
         "user": "User",
@@ -675,11 +751,13 @@
         "transaction_id": "Transaction ID",
         "order_id": "Order ID"
       },
-      "errors": { "load": "Failed to load purchases" }
+      "errors": {
+        "load": "Failed to load purchases"
+      }
     },
     "credits": {
       "title": "Credits",
-      "description": "Credit usage across the platform — chat, meeting summaries, grants, and purchases.",
+      "description": "Credit usage across the platform - chat, meeting summaries, grants, and purchases.",
       "search": "Search user, email, or source...",
       "filters": {
         "all_kinds": "All movements",
@@ -718,7 +796,9 @@
         "grant": "Grant",
         "spend": "Spend"
       },
-      "errors": { "load": "Failed to load credit activity" }
+      "errors": {
+        "load": "Failed to load credit activity"
+      }
     },
     "subscriptions": {
       "title": "Subscriptions",
@@ -748,7 +828,9 @@
         "started_at": "Started",
         "payment_method": "Payment method"
       },
-      "errors": { "load": "Failed to load subscriptions" }
+      "errors": {
+        "load": "Failed to load subscriptions"
+      }
     },
     "coupons": {
       "title": "Promotions & Coupons",
@@ -1130,6 +1212,10 @@
       "profiles_title": "AI Profiles",
       "profiles_description": "Configure AI model profiles, parameters, and system prompts.",
       "profiles_empty": "No AI profiles found",
+      "cache_hit": "HIT",
+      "cache_miss": "MISS",
+      "cache_hit_short": "Hit",
+      "cache_miss_short": "Miss",
       "create_profile": "Create Profile",
       "profile_create_title": "Create AI Profile",
       "profile_create_description": "Define a new AI profile, execution limits, and instructions.",
@@ -1191,8 +1277,10 @@
         "provider": "Provider",
         "model": "Model",
         "status": "Status",
-        "tokens": "Tokens",
-        "cost": "Cost (USD)",
+        "input_tokens": "Input",
+        "output_tokens": "Output",
+        "tokens": "Total",
+        "cost": "Cost",
         "latency": "Latency",
         "created": "Created"
       },
@@ -1204,8 +1292,10 @@
         "diagnostics": "Performance & Tokens",
         "user_id": "User ID",
         "chat_message_id": "Chat Message ID",
-        "prompt_tokens": "Prompt Tokens",
-        "completion_tokens": "Completion Tokens",
+        "prompt_tokens": "Input Tokens (Total)",
+        "uncached_tokens": "Cache Miss Tokens (Uncached Input)",
+        "cached_tokens": "Cache Hit Tokens (Discounted Input)",
+        "completion_tokens": "Output Tokens (Completion)",
         "input_messages_count": "Input Messages Count",
         "input_chars": "Input Characters",
         "output_chars": "Output Characters",
@@ -1535,6 +1625,8 @@
           "email_subject": "Email Subject Line",
           "email_subject_placeholder": "e.g. Important news for {{user_name}}",
           "email_subject_tooltip": "Subject line displayed in the user's email inbox.",
+          "email_subject_helper": "{{count}} chars (recommended: 60-70)",
+          "email_subject_spam_warning": "High spam risk (>90)",
           "email_body": "Email Body (Master Shell)",
           "email_body_placeholder": "Hi {{user_name}},\n\nWe are excited to share our latest update with you...",
           "email_body_tooltip": "Email message body formatted inside the Master Shell. Supports variables.",
@@ -1916,7 +2008,7 @@
     },
     "user_versions": {
       "title": "User Versions",
-      "title_with_version": "{{number}} — {{title}}",
+      "title_with_version": "{{number}} - {{title}}",
       "description": "Current install snapshot per user and platform across every version.",
       "scoped_description": "Current install snapshot per user and platform for this version.",
       "back_to_versions": "Back to versions",
@@ -1959,6 +2051,7 @@
   },
   "notifications": {
     "title": "Notifications",
+    "filter_label": "Filter:",
     "filter_all": "All",
     "filter_unread": "Unread",
     "filter_read": "Read",

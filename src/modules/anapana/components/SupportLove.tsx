@@ -1,11 +1,10 @@
 import React, { useState } from "react";
 import { Asset, Button, TextLink } from "../../../design/components";
 import { iconsLib } from "../../../assets";
-import { AppLocales, useTranslate } from "../../../locales";
+import { AppLocales, t } from "../../../locales";
 
 export const SupportLove: React.FC = () => {
   const [showSnackbar, setShowSnackbar] = useState(false);
-  const t = useTranslate();
   return (
     <>
       <Button

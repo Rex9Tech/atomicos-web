@@ -40,7 +40,7 @@ import {
   ADMIN_CHAT_MESSAGE_TABLE_KEYS,
   ADMIN_CHAT_ROLES,
 } from "../constants";
-import { useTranslate, AppLocales } from "../../../../locales";
+import { t, AppLocales } from "../../../../locales";
 
 interface IAdminChatMessagesPageProps {
   view?: TAdminViewMode;
@@ -49,7 +49,6 @@ interface IAdminChatMessagesPageProps {
 export const AdminChatMessagesPage: React.FC<IAdminChatMessagesPageProps> = ({
   view = ADMIN_VIEW_MODES.ACTIVE,
 }) => {
-  const t = useTranslate();
   useDocumentTitle(
     view === ADMIN_VIEW_MODES.ACTIVE
       ? `${t(AppLocales.Admin.Chat.MessagesTitle)} | Admin`
@@ -99,7 +98,7 @@ export const AdminChatMessagesPage: React.FC<IAdminChatMessagesPageProps> = ({
   );
 
   const loadMessages = useCallback(async () => {
-    if (!can(ADMIN_ACTIONS.READ, ADMIN_RESOURCES.MESSAGES)) return;
+    if (!can(ADMIN_ACTIONS.READ, ADMIN_RESOURCES.CHAT_MESSAGES)) return;
 
     setLoading(true);
     setError("");
@@ -119,7 +118,7 @@ export const AdminChatMessagesPage: React.FC<IAdminChatMessagesPageProps> = ({
       setError(result.error || t(AppLocales.Admin.Chat.Errors.LoadMessages));
     }
     setLoading(false);
-  }, [can, page, setLoading, sortBy, sortOrder, t, view]);
+  }, [can, page, setLoading, sortBy, sortOrder, view]);
 
   useEffect(() => {
     let active = true;
@@ -190,7 +189,7 @@ export const AdminChatMessagesPage: React.FC<IAdminChatMessagesPageProps> = ({
         className: "text-right",
         render: (message) => (
           <AdminTableActions
-            resource={ADMIN_RESOURCES.MESSAGES}
+            resource={ADMIN_RESOURCES.CHAT_MESSAGES}
             actions={
               view === ADMIN_VIEW_MODES.ACTIVE
                 ? [
@@ -224,7 +223,7 @@ export const AdminChatMessagesPage: React.FC<IAdminChatMessagesPageProps> = ({
         ),
       },
     ],
-    [navigate, t, view],
+    [navigate, view],
   );
 
   const handleDiscard = async () => {
@@ -275,7 +274,7 @@ export const AdminChatMessagesPage: React.FC<IAdminChatMessagesPageProps> = ({
             : t(AppLocales.Admin.Chat.MessagesRecycleDescription)
         }
       >
-        {can(ADMIN_ACTIONS.DELETE, ADMIN_RESOURCES.MESSAGES) && (
+        {can(ADMIN_ACTIONS.DELETE, ADMIN_RESOURCES.CHAT_MESSAGES) && (
           <Tabs
             value={view}
             onChange={(tab) => {

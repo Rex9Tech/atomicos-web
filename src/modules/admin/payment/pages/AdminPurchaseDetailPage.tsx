@@ -11,7 +11,7 @@ import {
   DetailSection,
   StatusBadge,
 } from "../../../../design";
-import { AppLocales, useTranslate } from "../../../../locales";
+import { AppLocales, t } from "../../../../locales";
 import {
   AdminState,
 } from "../../components";
@@ -31,7 +31,6 @@ const amount = (value: number, currency: string) =>
 
 export const AdminPurchaseDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
-  const t = useTranslate();
   const { record, error } = useAdminDetail<IAdminPurchase>(id, load);
   const list = AppRoutes.client.protected.admin.PURCHASES;
 
@@ -123,7 +122,7 @@ export const AdminPurchaseDetailPage: React.FC = () => {
                       format={DateTimeFormats.ADMIN}
                     />
                   ) : (
-                    "—"
+                    "-"
                   )
                 }
               />

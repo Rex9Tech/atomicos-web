@@ -26,7 +26,7 @@ import {
   ADMIN_RESOURCES,
   ADMIN_COMMON_LABELS,
 } from "../../constants";
-import { AppLocales, useTranslate } from "../../../../locales";
+import { AppLocales, t } from "../../../../locales";
 import AiController from "../ai.controller";
 import type { IAdminAiProfile } from "../types";
 
@@ -38,7 +38,6 @@ const loadProfile = async (id: string) => {
 export const AdminAiProfileDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const t = useTranslate();
   const { can } = usePermissions();
 
   const { record: profile, error } = useAdminDetail<IAdminAiProfile>(

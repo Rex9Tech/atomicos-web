@@ -5,6 +5,9 @@ import { useParams } from "react-router-dom";
 import AppRoutes from "../../../../AppRoutes";
 import { iconsLib } from "../../../../assets";
 import {
+  Badge,
+  BadgeVariants,
+  ComponentSizes,
   DateTime,
   DateTimeFormats,
   DetailField,
@@ -15,7 +18,11 @@ import {
 } from "../../../../design";
 import { AdminState } from "../../components";
 import { useAdminDetail } from "../../hooks/useAdminDetail";
-import { AppLocales, useTranslate } from "../../../../locales";
+import { AppLocales, t } from "../../../../locales";
+import {
+  formatAiCost,
+  resolveAiTokenBreakdown,
+} from "../helpers/aiCost.helper";
 import AiController from "../ai.controller";
 import type { IAdminAiRun } from "../types";
 
@@ -26,9 +33,14 @@ const loadRun = async (id: string) => {
 
 export const AdminAiRunDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
-  const t = useTranslate();
 
   const { record: run, error } = useAdminDetail<IAdminAiRun>(id, loadRun);
+  const tokens = resolveAiTokenBreakdown(
+    run?.prompt_tokens,
+    run?.cached_tokens,
+    run?.completion_tokens,
+    run?.total_tokens,
+  );
 
   const listPath = AppRoutes.client.protected.admin.AI_RUNS;
 
@@ -135,6 +147,14 @@ export const AdminAiRunDetailPage: React.FC = () => {
                 }
               />
               <DetailField
+                label={t(AppLocales.Admin.Ai.RunsTable.Cost)}
+                value={
+                  <span className="font-mono text-sm font-semibold text-emerald-500">
+                    {formatAiCost(run.cost, { showCurrency: true })}
+                  </span>
+                }
+              />
+              <DetailField
                 label={t(AppLocales.Admin.Common.Detail.Created)}
                 value={
                   run.created_at ? (
@@ -173,17 +193,79 @@ export const AdminAiRunDetailPage: React.FC = () => {
                 <DetailField
                   label={t(AppLocales.Admin.Ai.RunDetail.PromptTokens)}
                   value={
-                    run.prompt_tokens != null
-                      ? run.prompt_tokens.toLocaleString()
-                      : "-"
+                    tokens.prompt != null ? (
+                      <div className="flex items-center gap-2 font-mono">
+                        <span className="font-semibold">
+                          {tokens.prompt.toLocaleString()}
+                        </span>
+                        {tokens.hasCacheHit && (
+                          <Badge
+                            variant={BadgeVariants.SUCCESS}
+                            size={ComponentSizes.XS}
+                          >
+                            {t(AppLocales.Admin.Ai.CacheHit)}
+                          </Badge>
+                        )}
+                      </div>
+                    ) : (
+                      "-"
+                    )
+                  }
+                />
+                <DetailField
+                  label={t(AppLocales.Admin.Ai.RunDetail.CachedTokens)}
+                  value={
+                    tokens.prompt != null ? (
+                      <span className="font-mono font-semibold text-emerald-500">
+                        {tokens.cached.toLocaleString()}
+                      </span>
+                    ) : (
+                      "-"
+                    )
+                  }
+                />
+                <DetailField
+                  label={t(AppLocales.Admin.Ai.RunDetail.UncachedTokens)}
+                  value={
+                    tokens.uncached != null ? (
+                      <span className="font-mono font-semibold">
+                        {tokens.uncached.toLocaleString()}
+                      </span>
+                    ) : (
+                      "-"
+                    )
                   }
                 />
                 <DetailField
                   label={t(AppLocales.Admin.Ai.RunDetail.CompletionTokens)}
                   value={
-                    run.completion_tokens != null
-                      ? run.completion_tokens.toLocaleString()
-                      : "-"
+                    tokens.completion != null ? (
+                      <span className="font-mono font-semibold">
+                        {tokens.completion.toLocaleString()}
+                      </span>
+                    ) : (
+                      "-"
+                    )
+                  }
+                />
+                <DetailField
+                  label={t(AppLocales.Admin.Ai.RunsTable.Tokens)}
+                  value={
+                    tokens.total != null ? (
+                      <span className="font-mono font-semibold text-primary">
+                        {tokens.total.toLocaleString()}
+                      </span>
+                    ) : (
+                      "-"
+                    )
+                  }
+                />
+                <DetailField
+                  label={t(AppLocales.Admin.Ai.RunsTable.Cost)}
+                  value={
+                    <span className="font-mono font-semibold text-emerald-500">
+                      {formatAiCost(run.cost, { showCurrency: true })}
+                    </span>
                   }
                 />
                 <DetailField
@@ -267,14 +349,13 @@ export const AdminAiRunDetailPage: React.FC = () => {
             </DetailSection>
           )}
 
-          {run.request_metadata &&
-            Object.keys(run.request_metadata).length > 0 && (
+          {run.metadata && Object.keys(run.metadata).length > 0 && (
               <DetailSection
                 title={t(AppLocales.Admin.Ai.RunDetail.RequestMetadata)}
                 icon={iconsLib.document}
               >
                 <pre className="rounded-lg bg-base-200/80 border border-base-300 p-4 font-mono text-xs overflow-x-auto text-base-content/90 max-h-60">
-                  {JSON.stringify(run.request_metadata, null, 2)}
+                  {JSON.stringify(run.metadata, null, 2)}
                 </pre>
               </DetailSection>
             )}

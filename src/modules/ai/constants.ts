@@ -11,7 +11,6 @@ export type TAiChatRole = (typeof AI_CHAT_ROLES)[keyof typeof AI_CHAT_ROLES];
 export const AI_MESSAGE_STATUS = {
   QUEUED: "queued",
   PROCESSING: "processing",
-  RETRYING: "retrying",
   COMPLETED: "completed",
   FAILED: "failed",
 } as const;
@@ -25,7 +24,6 @@ export const AI_SOCKET_EVENTS = {
   TTS_READY: "tts_ready",
   TTS_FAILED: "tts_failed",
 } as const;
-
 
 export const AI_DEFAULTS = {
   TEMPERATURE: 0.7,

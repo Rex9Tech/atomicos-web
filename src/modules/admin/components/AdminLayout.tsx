@@ -1,24 +1,22 @@
 // src/modules/admin/components/AdminLayout.tsx
 
-import React, { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { NavLink } from "react-router-dom";
 
 import AppRoutes from "../../../AppRoutes";
 import { iconsLib } from "../../../assets";
-import { useAuth } from "../../../contexts/AuthContext";
 import { Button } from "../../../design/components/button";
 import { ButtonTypes, ButtonVariants } from "../../../design/constants";
 import { HeadNavbarBrand } from "../../../design/components/common";
 import { AdminSidebarNav } from "./AdminSidebarNav";
 import { cn } from "../../../design/helpers";
+import { AppLocales, t } from "../../../locales";
 
 interface IAdminLayoutProps {
   children: React.ReactNode;
 }
 
 export const AdminLayout: React.FC<IAdminLayoutProps> = ({ children }) => {
-  const { currentUser } = useAuth();
-  const navigate = useNavigate();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   // Scope the AtomicOS brand tokens to the admin console (green on forest
@@ -43,14 +41,7 @@ export const AdminLayout: React.FC<IAdminLayoutProps> = ({ children }) => {
     };
   }, []);
 
-  const displayName = useMemo(
-    () =>
-      currentUser?.name ||
-      currentUser?.username ||
-      currentUser?.email ||
-      "Admin User",
-    [currentUser],
-  );
+  const settingsLabel = t(AppLocales.Admin.Nav.Items.Settings);
 
   const toggleSidebar = () => setIsSidebarOpen((prev) => !prev);
   const closeSidebar = () => setIsSidebarOpen(false);
@@ -99,47 +90,42 @@ export const AdminLayout: React.FC<IAdminLayoutProps> = ({ children }) => {
         <div
           className={cn(
             "border-t border-base-300",
-            isSidebarOpen ? "p-4" : "p-2 lg:p-4",
+            isSidebarOpen ? "p-3" : "p-2 lg:p-3",
           )}
         >
-          <div
-            className={cn(
-              "rounded-md bg-base-200 p-3",
-              isSidebarOpen ? "block" : "hidden lg:block",
-            )}
+          <NavLink
+            to={AppRoutes.client.protected.admin.SETTINGS}
+            onClick={closeSidebar}
+            title={settingsLabel}
+            aria-label={settingsLabel}
+            className={({ isActive }) =>
+              cn(
+                "group flex items-center rounded-xl font-medium transition-colors",
+                isSidebarOpen
+                  ? "h-11 w-full gap-3 px-3 text-body-m justify-start"
+                  : "h-10 w-10 p-0 mx-auto justify-center lg:h-11 lg:w-full lg:px-3 lg:gap-3 lg:justify-start text-body-m",
+                isActive
+                  ? "bg-primary text-primary-content shadow-sm"
+                  : "text-base-content/80 hover:bg-base-200 hover:text-base-content",
+              )
+            }
           >
-            <div className="text-body-s font-medium text-base-content">
-              Signed in as
-            </div>
-            <div className="mt-1 truncate text-body-s text-base-content opacity-70">
-              {displayName}
-            </div>
-          </div>
-          <Button
-            type={ButtonTypes.BUTTON}
-            variant={ButtonVariants.SECONDARY}
-            className={cn(
-              "mt-3 h-10 w-full justify-start gap-2 px-3 text-base-content bg-base",
-              isSidebarOpen ? "flex" : "hidden lg:flex",
+            {({ isActive }) => (
+              <>
+                <iconsLib.settings
+                  className={cn(
+                    "h-5 w-5 shrink-0 transition-colors",
+                    isActive
+                      ? "text-primary-content"
+                      : "text-base-content/70 group-hover:text-base-content",
+                  )}
+                />
+                <span className={isSidebarOpen ? "inline truncate" : "hidden lg:inline truncate"}>
+                  {settingsLabel}
+                </span>
+              </>
             )}
-            onClick={() => navigate(AppRoutes.client.protected.SIGN_OUT)}
-          >
-            <iconsLib.logout className="h-5 w-5" />
-            <span>Log out</span>
-          </Button>
-          <Button
-            type={ButtonTypes.BUTTON}
-            variant={ButtonVariants.SECONDARY}
-            className={cn(
-              "h-10 w-10 p-0 mx-auto items-center justify-center text-base-content bg-base",
-              isSidebarOpen ? "hidden" : "flex lg:hidden",
-            )}
-            title="Log out"
-            aria-label="Log out"
-            onClick={() => navigate(AppRoutes.client.protected.SIGN_OUT)}
-          >
-            <iconsLib.logout className="h-5 w-5" />
-          </Button>
+          </NavLink>
         </div>
       </div>
     </aside>

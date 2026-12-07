@@ -1,5 +1,5 @@
-# rexone-web/Dockerfile
-# Multi-stage production build for RexOne Web
+# atomicos-web/Dockerfile
+# Multi-stage production build for AtomicOS Web
 
 # ============================================================
 # Stage 1: Build static assets
@@ -13,19 +13,17 @@ COPY package*.json ./
 RUN npm ci
 
 # Pass Vite environment build arguments
-ARG VITE_REACT_APP_NAME="rexone.me"
+ARG VITE_REACT_APP_NAME="atomicos.io"
 ARG VITE_REACT_APP_GOOGLE_CLIENT_ID=""
-ARG VITE_REACT_APP_GOOGLE_CLIENT_SECRET=""
-ARG VITE_REACT_APP_SERVER_BASE_URL="https://api.rexone.me"
-ARG VITE_REACT_APP_CLIENT_BASE_URL="https://rexone.me"
-ARG VITE_REACT_APP_SERVER_WS_BASE_URL="wss://api.rexone.me"
+ARG VITE_REACT_APP_SERVER_BASE_URL="https://api.atomicos.io"
+ARG VITE_REACT_APP_CLIENT_BASE_URL="https://atomicos.io"
+ARG VITE_REACT_APP_SERVER_WS_BASE_URL="wss://api.atomicos.io"
 ARG VITE_MEDIA_MAX_NON_VIDEO_SIZE_MB="10"
 ARG VITE_MEDIA_MAX_VIDEO_SIZE_MB="300"
 ARG VITE_MEDIA_MAX_FILE_COUNT="30"
 
 ENV VITE_REACT_APP_NAME=$VITE_REACT_APP_NAME \
     VITE_REACT_APP_GOOGLE_CLIENT_ID=$VITE_REACT_APP_GOOGLE_CLIENT_ID \
-    VITE_REACT_APP_GOOGLE_CLIENT_SECRET=$VITE_REACT_APP_GOOGLE_CLIENT_SECRET \
     VITE_REACT_APP_SERVER_BASE_URL=$VITE_REACT_APP_SERVER_BASE_URL \
     VITE_REACT_APP_CLIENT_BASE_URL=$VITE_REACT_APP_CLIENT_BASE_URL \
     VITE_REACT_APP_SERVER_WS_BASE_URL=$VITE_REACT_APP_SERVER_WS_BASE_URL \

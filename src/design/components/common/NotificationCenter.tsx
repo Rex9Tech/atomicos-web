@@ -3,16 +3,15 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { iconsLib } from "../../../assets";
-import { AppLocales, translate } from "../../../locales";
+import { AppLocales, t } from "../../../locales";
 import {
   type IUserNotification,
   type INotificationMetadata,
-  type TAsyncOperationStatus,
-  type TAsyncOperationType,
   NotificationController,
   type NotificationFilter,
   NOTIFICATION_FILTERS,
   NOTIFICATION_CLIENTS,
+  NOTIFICATION_SOCKET_TYPES,
   isExternalNotificationLink,
   resolveNotificationRoute,
 } from "../../../modules/notification";
@@ -50,6 +49,10 @@ export const NotificationCenter: React.FC<INotificationCenterProps> = ({
   const [detailNotification, setDetailNotification] =
     useState<IUserNotification | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  const isSignInAlert = (item: IUserNotification) =>
+    (item.metadata as INotificationMetadata | undefined)?.type ===
+    NOTIFICATION_SOCKET_TYPES.SIGN_IN_ALERT;
 
   const isNotificationOverflowing = (item: IUserNotification) => {
     return (
@@ -165,6 +168,8 @@ export const NotificationCenter: React.FC<INotificationCenterProps> = ({
       const title = envelope.title || msg.message;
 
       if (notificationId && title) {
+        const metadata: INotificationMetadata =
+          (envelope.data as INotificationMetadata) || {};
         const newNotification: IUserNotification = {
           id: notificationId,
           title: title,
@@ -174,31 +179,13 @@ export const NotificationCenter: React.FC<INotificationCenterProps> = ({
             NOTIFICATION_CLIENTS.WEB,
             NOTIFICATION_CLIENTS.MOBILE,
           ],
-          metadata: (envelope.data as INotificationMetadata) || {},
-          operation_id:
-            typeof envelope.operation_id === "string"
-              ? envelope.operation_id
-              : typeof envelope.data?.operation_id === "string"
-                ? envelope.data.operation_id
-                : null,
-          operation_type:
-            (envelope.operation_type as TAsyncOperationType | undefined) ||
-            (envelope.data?.operation_type as
-              | TAsyncOperationType
-              | undefined) ||
-            null,
-          operation_status:
-            (envelope.operation_status as TAsyncOperationStatus | undefined) ||
-            (envelope.data?.operation_status as
-              | TAsyncOperationStatus
-              | undefined) ||
-            null,
+          metadata,
+          operation_id: envelope.operation_id ?? null,
+          operation_type: envelope.operation_type ?? null,
+          operation_status: envelope.operation_status ?? null,
           read: false,
           read_at: null,
-          notification_id:
-            typeof envelope.notification_id === "string"
-              ? envelope.notification_id
-              : null,
+          notification_id: envelope.notification_id ?? null,
           created_at: envelope.created_at || getUtcNowIso(),
         };
 
@@ -261,7 +248,7 @@ export const NotificationCenter: React.FC<INotificationCenterProps> = ({
     }
 
     // Otherwise, direct navigation flow for compact notifications
-    if (item.link) {
+    if (item.link && !isSignInAlert(item)) {
       setIsOpen(false);
       if (isExternalNotificationLink(item.link)) {
         window.open(item.link, "_blank", "noopener,noreferrer");
@@ -272,7 +259,7 @@ export const NotificationCenter: React.FC<INotificationCenterProps> = ({
   };
 
   const handleDetailActionClick = (item: IUserNotification) => {
-    if (!item.link) return;
+    if (!item.link || isSignInAlert(item)) return;
     setDetailNotification(null);
     setIsOpen(false);
     if (isExternalNotificationLink(item.link)) {
@@ -327,15 +314,15 @@ export const NotificationCenter: React.FC<INotificationCenterProps> = ({
   const filterOptions = [
     {
       value: NOTIFICATION_FILTERS.ALL,
-      label: translate(AppLocales.Notifications.FilterAll),
+      label: t(AppLocales.Notifications.FilterAll),
     },
     {
       value: NOTIFICATION_FILTERS.UNREAD,
-      label: translate(AppLocales.Notifications.FilterUnread),
+      label: t(AppLocales.Notifications.FilterUnread),
     },
     {
       value: NOTIFICATION_FILTERS.READ,
-      label: translate(AppLocales.Notifications.FilterRead),
+      label: t(AppLocales.Notifications.FilterRead),
     },
   ];
 
@@ -348,8 +335,8 @@ export const NotificationCenter: React.FC<INotificationCenterProps> = ({
         size={ComponentSizes.SM}
         className="relative h-10 w-10 p-0 inline-flex items-center justify-center cursor-pointer"
         onClick={() => setIsOpen((prev) => !prev)}
-        aria-label={translate(AppLocales.Notifications.Title)}
-        title={translate(AppLocales.Notifications.Title)}
+        aria-label={t(AppLocales.Notifications.Title)}
+        title={t(AppLocales.Notifications.Title)}
       >
         <iconsLib.bell className="h-5 w-5 text-base-content/80 hover:text-base-content transition-colors" />
 
@@ -375,7 +362,7 @@ export const NotificationCenter: React.FC<INotificationCenterProps> = ({
       {isOpen && (
         <div
           role="dialog"
-          aria-label={translate(AppLocales.Notifications.Title)}
+          aria-label={t(AppLocales.Notifications.Title)}
           className={cn(
             "fixed inset-x-3 top-16 mt-2 z-50 mx-auto max-w-sm sm:absolute sm:inset-auto sm:right-0 sm:top-12 sm:mt-1 sm:w-96 sm:max-w-none sm:mx-0",
             "rounded-2xl border border-base-300 bg-base-100 shadow-2xl overflow-hidden flex flex-col font-primary",
@@ -386,12 +373,12 @@ export const NotificationCenter: React.FC<INotificationCenterProps> = ({
           <div className="flex items-center justify-between border-b border-base-200 px-4 py-3 bg-base-100/90 backdrop-blur-sm sticky top-0 z-10">
             <div className="flex items-center gap-2">
               <h3 className="text-body-m font-bold text-base-content">
-                {translate(AppLocales.Notifications.Title)}
+                {t(AppLocales.Notifications.Title)}
               </h3>
               {unreadCount > 0 && (
                 <span className="badge badge-primary badge-sm font-semibold">
                   {unreadCount}{" "}
-                  {translate(
+                  {t(
                     AppLocales.Notifications.FilterUnread,
                   ).toLowerCase()}
                 </span>
@@ -404,11 +391,11 @@ export const NotificationCenter: React.FC<INotificationCenterProps> = ({
                   type="button"
                   onClick={handleMarkAllAsRead}
                   className="text-caption text-primary hover:text-primary-focus transition-colors flex items-center gap-1 cursor-pointer font-medium"
-                  title={translate(AppLocales.Notifications.MarkAllRead)}
+                  title={t(AppLocales.Notifications.MarkAllRead)}
                 >
                   <iconsLib.checkr className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">
-                    {translate(AppLocales.Notifications.MarkAllRead)}
+                    {t(AppLocales.Notifications.MarkAllRead)}
                   </span>
                 </button>
               )}
@@ -426,7 +413,7 @@ export const NotificationCenter: React.FC<INotificationCenterProps> = ({
           {/* Filter Bar */}
           <div className="px-4 py-2 border-b border-base-200 bg-base-200/40 flex items-center justify-between gap-2">
             <span className="text-caption font-medium text-base-content/60">
-              Filter:
+              {t(AppLocales.Notifications.FilterLabel)}
             </span>
             <div className="w-32">
               <Dropdown
@@ -459,13 +446,13 @@ export const NotificationCenter: React.FC<INotificationCenterProps> = ({
                 <iconsLib.bell className="w-10 h-10 mb-2 stroke-1 opacity-40 text-base-content" />
                 <p className="font-semibold text-body-s text-base-content/80">
                   {filter === NOTIFICATION_FILTERS.UNREAD
-                    ? translate(AppLocales.Notifications.EmptyUnread)
+                    ? t(AppLocales.Notifications.EmptyUnread)
                     : filter === NOTIFICATION_FILTERS.READ
-                      ? translate(AppLocales.Notifications.EmptyRead)
-                      : translate(AppLocales.Notifications.EmptyAll)}
+                      ? t(AppLocales.Notifications.EmptyRead)
+                      : t(AppLocales.Notifications.EmptyAll)}
                 </p>
                 <p className="text-caption text-base-content/50 mt-1 max-w-60">
-                  {translate(AppLocales.Notifications.EmptyDesc)}
+                  {t(AppLocales.Notifications.EmptyDesc)}
                 </p>
               </div>
             ) : (
@@ -511,7 +498,7 @@ export const NotificationCenter: React.FC<INotificationCenterProps> = ({
                       </span>
                       {isNotificationOverflowing(item) && (
                         <span className="text-[11px] font-medium text-primary hover:underline">
-                          {translate(AppLocales.Notifications.ReadMore)}
+                          {t(AppLocales.Notifications.ReadMore)}
                         </span>
                       )}
                     </div>
@@ -522,8 +509,8 @@ export const NotificationCenter: React.FC<INotificationCenterProps> = ({
                     type="button"
                     onClick={(e) => handleDelete(e, item.id)}
                     className="absolute right-2.5 top-3 p-1.5 rounded-lg text-base-content/40 hover:text-error hover:bg-base-200/80 transition-colors opacity-70 hover:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 cursor-pointer"
-                    title={translate(AppLocales.Notifications.Delete)}
-                    aria-label={translate(AppLocales.Notifications.Delete)}
+                    title={t(AppLocales.Notifications.Delete)}
+                    aria-label={t(AppLocales.Notifications.Delete)}
                   >
                     <iconsLib.trash className="w-4 h-4" />
                   </button>
@@ -546,8 +533,8 @@ export const NotificationCenter: React.FC<INotificationCenterProps> = ({
                   className="text-body-s font-medium text-primary hover:text-primary-focus transition-colors disabled:opacity-50 cursor-pointer py-1 px-3 rounded-lg hover:bg-primary/10"
                 >
                   {isLoadingMore
-                    ? translate(AppLocales.Notifications.Loading)
-                    : translate(AppLocales.Notifications.LoadMore)}
+                    ? t(AppLocales.Notifications.Loading)
+                    : t(AppLocales.Notifications.LoadMore)}
                 </button>
               </div>
             )}
@@ -560,7 +547,7 @@ export const NotificationCenter: React.FC<INotificationCenterProps> = ({
         isOpen={Boolean(detailNotification)}
         onClose={() => setDetailNotification(null)}
         title={
-          detailNotification?.title || translate(AppLocales.Notifications.Title)
+          detailNotification?.title || t(AppLocales.Notifications.Title)
         }
         footer={
           <div className="flex items-center justify-end gap-2 w-full">
@@ -570,9 +557,9 @@ export const NotificationCenter: React.FC<INotificationCenterProps> = ({
               size={ComponentSizes.SM}
               onClick={() => setDetailNotification(null)}
             >
-              {translate(AppLocales.Common.Cancel)}
+              {t(AppLocales.Common.Cancel)}
             </Button>
-            {detailNotification?.link && (
+            {detailNotification?.link && !isSignInAlert(detailNotification) && (
               <Button
                 type={ButtonTypes.BUTTON}
                 variant={ButtonVariants.PRIMARY}
@@ -581,7 +568,7 @@ export const NotificationCenter: React.FC<INotificationCenterProps> = ({
               >
                 {((detailNotification.metadata as Record<string, unknown>)
                   ?.cta_text as string) ||
-                  translate(AppLocales.Notifications.OpenLink)}
+                  t(AppLocales.Notifications.OpenLink)}
               </Button>
             )}
           </div>

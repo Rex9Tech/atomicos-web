@@ -12,11 +12,10 @@ import { IAccess, IProduct, ISubscription, IPurchase } from "..";
 import { PaymentController } from "..";
 import { CheckoutDialog } from "../components";
 import { AnalyticsService } from "../../../services";
-import { useTranslate, AppLocales } from "../../../locales";
+import { t, AppLocales } from "../../../locales";
 import { useAccess } from "../../../hooks";
 
 export const PaymentPage: React.FC = () => {
-  const t = useTranslate();
   const { hasAccess: hasEntitlementAccess, refresh: refreshAccesses } = useAccess();
   const { setLoading } = useLoading();
   const { success, error } = useToast();

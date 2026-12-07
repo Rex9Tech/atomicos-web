@@ -23,7 +23,6 @@ export const ADMIN_ACCESS_DURATION_OPTIONS = {
 export type TAdminAccessDurationOption =
   (typeof ADMIN_ACCESS_DURATION_OPTIONS)[keyof typeof ADMIN_ACCESS_DURATION_OPTIONS];
 
-
 export const ADMIN_ACCESS_PAGE_TITLES = {
   LIST: "Entitlements & Access",
 } as const;

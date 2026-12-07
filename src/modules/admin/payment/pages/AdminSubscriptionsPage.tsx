@@ -17,7 +17,7 @@ import {
 } from "../../../../hooks";
 import { useLoading } from "../../../../contexts";
 import type { IApiPagination } from "../../../../models";
-import { AppLocales, useTranslate } from "../../../../locales";
+import { AppLocales, t } from "../../../../locales";
 import {
   BILLING_INTERVALS,
   SUBSCRIPTION_STATUS,
@@ -48,7 +48,6 @@ const money = (amount: number, currency: string) =>
   }).format(amount / 100);
 
 export const AdminSubscriptionsPage: React.FC = () => {
-  const t = useTranslate();
   useDocumentTitle(`${t(AppLocales.Admin.Subscriptions.Title)} | Admin`);
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
@@ -96,7 +95,7 @@ export const AdminSubscriptionsPage: React.FC = () => {
   const loadSubscriptions = useCallback(async () => {
     if (
       permissionsLoading ||
-      !can(ADMIN_ACTIONS.READ, ADMIN_RESOURCES.SUBSCRIPTIONS)
+      !can(ADMIN_ACTIONS.READ, ADMIN_RESOURCES.PAYMENT_SUBSCRIPTIONS)
     )
       return;
 
@@ -125,18 +124,7 @@ export const AdminSubscriptionsPage: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  }, [
-    can,
-    interval,
-    page,
-    permissionsLoading,
-    search,
-    setLoading,
-    sortBy,
-    sortOrder,
-    status,
-    t,
-  ]);
+  }, [can, interval, page, permissionsLoading, search, setLoading, sortBy, sortOrder, status]);
 
   useEffect(() => {
     let active = true;
@@ -157,7 +145,7 @@ export const AdminSubscriptionsPage: React.FC = () => {
         header: t(AppLocales.Admin.Subscriptions.Table.Subscription),
         render: (record) => (
           <div>
-            <div className="font-semibold">{record.product_name || "—"}</div>
+            <div className="font-semibold">{record.product_name || "-"}</div>
             <div className="font-mono text-xs opacity-60 flex items-center gap-1">
               <span className="badge badge-xs badge-outline uppercase">{record.provider}</span>
               <span>{record.provider_subscription_id}</span>
@@ -171,7 +159,7 @@ export const AdminSubscriptionsPage: React.FC = () => {
         render: (record) => (
           <div>
             <div className="font-medium">
-              {record.user_name || record.username || "—"}
+              {record.user_name || record.username || "-"}
             </div>
             <div className="text-xs opacity-60">{record.user_email}</div>
           </div>
@@ -211,10 +199,10 @@ export const AdminSubscriptionsPage: React.FC = () => {
         render: (record) =>
           record.cancel_at_period_end
             ? t(AppLocales.Admin.Subscriptions.Scheduled)
-            : "—",
+            : "-",
       },
     ],
-    [t],
+    [],
   );
 
   return (

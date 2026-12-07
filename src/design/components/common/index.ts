@@ -32,3 +32,5 @@ export type {
   ISegmentedProgressBarItem,
   ISegmentedProgressBarProps,
 } from "./SegmentedProgressBar";
+export { Tooltip, TooltipPositions } from "./Tooltip";
+export type { ITooltipProps, TooltipPosition } from "./Tooltip";

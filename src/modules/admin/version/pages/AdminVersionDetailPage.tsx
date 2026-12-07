@@ -11,7 +11,7 @@ import {
   DetailSection,
   StatusBadge,
 } from "../../../../design";
-import { AppLocales, useTranslate } from "../../../../locales";
+import { AppLocales, t } from "../../../../locales";
 import {
   AdminState,
 } from "../../components";
@@ -27,7 +27,6 @@ const loadVersion = async (id: string) => {
 
 export const AdminVersionDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
-  const t = useTranslate();
   const { record: version, error } = useAdminDetail<IAdminVersion>(
     id,
     loadVersion,

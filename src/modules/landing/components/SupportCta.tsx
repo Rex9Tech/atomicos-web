@@ -110,7 +110,7 @@ export const SupportCta: React.FC<{ id?: string }> = ({ id = "Support" }) => {
             >
               {LANDING_DATA.supportEmail}
             </a>{" "}
-            anytime — or share your feedback below.
+            anytime - or share your feedback below.
           </p>
         </div>
 

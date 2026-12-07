@@ -134,18 +134,7 @@ export const AdminRedemptionsTable: React.FC<IAdminRedemptionsTableProps> = ({
     }
 
     setLoading(false);
-  }, [
-    couponId,
-    page,
-    paymentType,
-    search,
-    sortBy,
-    sortOrder,
-    permissionsLoading,
-    can,
-    setLoading,
-    t,
-  ]);
+  }, [couponId, page, paymentType, search, sortBy, sortOrder, permissionsLoading, can, setLoading]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -175,7 +164,7 @@ export const AdminRedemptionsTable: React.FC<IAdminRedemptionsTableProps> = ({
                       )
                     }
                   >
-                    {item.coupon_code || "—"}
+                    {item.coupon_code || "-"}
                   </Badge>
                   {item.coupon_title && (
                     <span className="text-xs text-base-content/60 block mt-1">
@@ -194,7 +183,7 @@ export const AdminRedemptionsTable: React.FC<IAdminRedemptionsTableProps> = ({
         render: (item) => (
           <div>
             <span className="font-medium text-sm block">
-              {item.user_email || "—"}
+              {item.user_email || "-"}
             </span>
             {item.user_name && item.user_name !== item.user_email && (
               <span className="text-xs text-base-content/60 block">
@@ -211,7 +200,7 @@ export const AdminRedemptionsTable: React.FC<IAdminRedemptionsTableProps> = ({
         render: (item) => (
           <div>
             <span className="font-medium text-sm block">
-              {item.product_name || "—"}
+              {item.product_name || "-"}
             </span>
           </div>
         ),
@@ -265,12 +254,12 @@ export const AdminRedemptionsTable: React.FC<IAdminRedemptionsTableProps> = ({
           <DateTime
             value={item.created_at}
             format={DateTimeFormats.DATE_TIME}
-            fallback="—"
+            fallback="-"
           />
         ),
       },
     ],
-    [hideCouponColumn, navigate, t],
+    [hideCouponColumn, navigate],
   );
 
   return (

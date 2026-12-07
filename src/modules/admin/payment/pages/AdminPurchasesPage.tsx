@@ -18,7 +18,7 @@ import {
 } from "../../../../hooks";
 import { useLoading } from "../../../../contexts";
 import type { IApiPagination } from "../../../../models";
-import { AppLocales, useTranslate } from "../../../../locales";
+import { AppLocales, t } from "../../../../locales";
 import {
   ADMIN_ACTIONS,
   ADMIN_PAGE_SIZE,
@@ -46,7 +46,6 @@ const money = (amount: number, currency: string) =>
   }).format(amount / 100);
 
 export const AdminPurchasesPage: React.FC = () => {
-  const t = useTranslate();
   useDocumentTitle(`${t(AppLocales.Admin.Purchases.Title)} | Admin`);
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
@@ -95,7 +94,7 @@ export const AdminPurchasesPage: React.FC = () => {
   const loadPurchases = useCallback(async () => {
     if (
       permissionsLoading ||
-      !can(ADMIN_ACTIONS.READ, ADMIN_RESOURCES.PURCHASES)
+      !can(ADMIN_ACTIONS.READ, ADMIN_RESOURCES.PAYMENT_PURCHASES)
     )
       return;
 
@@ -123,17 +122,7 @@ export const AdminPurchasesPage: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  }, [
-    can,
-    page,
-    permissionsLoading,
-    search,
-    setLoading,
-    sortBy,
-    sortOrder,
-    status,
-    t,
-  ]);
+  }, [can, page, permissionsLoading, search, setLoading, sortBy, sortOrder, status]);
 
   useEffect(() => {
     let active = true;
@@ -154,7 +143,7 @@ export const AdminPurchasesPage: React.FC = () => {
         header: t(AppLocales.Admin.Purchases.Table.Purchase),
         render: (record) => (
           <div>
-            <div className="font-semibold">{record.product_name || "—"}</div>
+            <div className="font-semibold">{record.product_name || "-"}</div>
             <div className="font-mono text-xs opacity-60 flex items-center gap-1">
               <span className="badge badge-xs badge-outline uppercase">{record.provider}</span>
               <span>{record.provider_payment_id}</span>
@@ -168,7 +157,7 @@ export const AdminPurchasesPage: React.FC = () => {
         render: (record) => (
           <div>
             <div className="font-medium">
-              {record.user_name || record.username || "—"}
+              {record.user_name || record.username || "-"}
             </div>
             <div className="text-xs opacity-60">{record.user_email}</div>
           </div>
@@ -193,7 +182,7 @@ export const AdminPurchasesPage: React.FC = () => {
       {
         key: ADMIN_PURCHASE_TABLE_KEYS.METHOD,
         header: t(AppLocales.Admin.Purchases.Table.Method),
-        render: (record) => record.payment_method_display || "—",
+        render: (record) => record.payment_method_display || "-",
       },
       {
         key: ADMIN_PURCHASE_TABLE_KEYS.CREATED,
@@ -207,7 +196,7 @@ export const AdminPurchasesPage: React.FC = () => {
         ),
       },
     ],
-    [t],
+    [],
   );
 
   return (

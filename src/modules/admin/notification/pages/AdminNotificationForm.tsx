@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { iconsLib } from "../../../../assets";
-import { useTranslate, AppLocales } from "../../../../locales";
+import { t, AppLocales } from "../../../../locales";
 import type {
   IAdminNotificationTemplate,
   IAdminNotificationTemplateFormValues,
@@ -21,8 +21,10 @@ import {
   Dropdown,
   FormActionRow,
   FormContainer,
+  FormField,
   TextArea,
   TextInput,
+  Toggle,
 } from "../../components";
 import { Button } from "../../../../design";
 import { ButtonVariants } from "../../../../design/constants";
@@ -46,7 +48,6 @@ const emptyForm: IAdminNotificationTemplateFormValues = {
   admin: true,
   in_app_title: "",
   in_app_body: "",
-  in_app_data: {},
   push_title: "",
   push_body: "",
   push_template_id: "",
@@ -61,7 +62,6 @@ export const AdminNotificationForm: React.FC<IAdminNotificationFormProps> = ({
   onSubmit,
   onCancel,
 }) => {
-  const t = useTranslate();
   const isCreate = mode === ADMIN_ACTIONS.CREATE;
 
   const [formValues, setFormValues] =
@@ -78,7 +78,6 @@ export const AdminNotificationForm: React.FC<IAdminNotificationFormProps> = ({
           admin: template.admin ?? true,
           in_app_title: template.in_app_title || "",
           in_app_body: template.in_app_body || "",
-          in_app_data: template.in_app_data || {},
           push_title: template.push_title || "",
           push_body: template.push_body || "",
           push_template_id: template.push_template_id || "",
@@ -168,7 +167,7 @@ export const AdminNotificationForm: React.FC<IAdminNotificationFormProps> = ({
         ),
       },
     ],
-    [t],
+    [],
   );
 
   const handleChange = <K extends keyof IAdminNotificationTemplateFormValues>(
@@ -356,53 +355,36 @@ export const AdminNotificationForm: React.FC<IAdminNotificationFormProps> = ({
             rows={2}
           />
 
-          <div className="rounded-lg border border-base-200 bg-base-200/20 p-3 space-y-1">
-            <div className="flex items-center gap-2">
-              <Checkbox
-                checked={formValues.admin}
-                onChange={(e) => handleChange("admin", e.target.checked)}
-              >
-                {t(AppLocales.Admin.Notifications.Templates.Dialog.AdminOnly)}
-              </Checkbox>
-              <div
-                className="tooltip tooltip-right flex items-center text-base-content/50 hover:text-base-content transition-colors cursor-help"
-                data-tip={t(
-                  AppLocales.Admin.Notifications.Templates.Dialog
-                    .AdminOnlyTooltip,
-                )}
-              >
-                <iconsLib.info className="h-4 w-4 text-primary" />
-              </div>
-            </div>
-            <p className="text-caption text-xs text-base-content/60 pl-8">
-              {t(
-                AppLocales.Admin.Notifications.Templates.Dialog
-                  .AdminOnlyHelper,
+          <div className="rounded-xl border border-base-200 bg-base-200/20 p-3">
+            <Toggle
+              checked={formValues.admin}
+              onCheckedChange={(checked) => handleChange("admin", checked)}
+              label={t(
+                AppLocales.Admin.Notifications.Templates.Dialog.AdminOnly,
               )}
-            </p>
+              description={t(
+                AppLocales.Admin.Notifications.Templates.Dialog.AdminOnlyHelper,
+              )}
+              tooltip={t(
+                AppLocales.Admin.Notifications.Templates.Dialog
+                  .AdminOnlyTooltip,
+              )}
+            />
           </div>
 
-          <div className="space-y-2 pt-1">
-            <div className="flex items-center gap-2">
-              <p className="text-body-s font-semibold text-base-content">
-                {t(AppLocales.Admin.Notifications.Templates.Dialog.ClientsLabel)}
-              </p>
-              <div
-                className="tooltip tooltip-right flex items-center text-base-content/50 hover:text-base-content transition-colors cursor-help"
-                data-tip={t(
-                  AppLocales.Admin.Notifications.Templates.Dialog
-                    .ClientsTooltip,
-                )}
-              >
-                <iconsLib.info className="h-4 w-4 text-primary" />
-              </div>
-            </div>
-            <p className="text-caption text-xs text-base-content/60">
-              {t(
-                AppLocales.Admin.Notifications.Templates.Dialog.ClientsHelper,
-              )}
-            </p>
-            <div className="flex flex-wrap gap-x-6 gap-y-2">
+          <FormField
+            label={t(
+              AppLocales.Admin.Notifications.Templates.Dialog.ClientsLabel,
+            )}
+            tooltip={t(
+              AppLocales.Admin.Notifications.Templates.Dialog.ClientsTooltip,
+            )}
+            helperText={t(
+              AppLocales.Admin.Notifications.Templates.Dialog.ClientsHelper,
+            )}
+            className="pt-1"
+          >
+            <div className="flex flex-wrap gap-x-6 gap-y-2 pt-0.5">
               {Object.values(NOTIFICATION_CLIENTS).map((client) => (
                 <Checkbox
                   key={client}
@@ -426,7 +408,7 @@ export const AdminNotificationForm: React.FC<IAdminNotificationFormProps> = ({
                 </Checkbox>
               ))}
             </div>
-          </div>
+          </FormField>
         </div>
 
         {/* Section 2: Multi-Channel Content */}
@@ -697,7 +679,18 @@ export const AdminNotificationForm: React.FC<IAdminNotificationFormProps> = ({
                 )}
                 value={formValues.email_subject || ""}
                 onChange={(e) => handleChange("email_subject", e.target.value)}
-                helperText={`${(formValues.email_subject || "").length} chars (recommended: 60-70)${(formValues.email_subject || "").length > 90 ? " ⚠️ High spam risk (>90)" : ""}`}
+                helperText={`${t(
+                  AppLocales.Admin.Notifications.Templates.Dialog
+                    .EmailSubjectHelper,
+                  { count: (formValues.email_subject || "").length },
+                )}${
+                  (formValues.email_subject || "").length > 90
+                    ? ` - ${t(
+                        AppLocales.Admin.Notifications.Templates.Dialog
+                          .EmailSubjectSpamWarning,
+                      )}`
+                    : ""
+                }`}
               />
               <TextArea
                 label={t(

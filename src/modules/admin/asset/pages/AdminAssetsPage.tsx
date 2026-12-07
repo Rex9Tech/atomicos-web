@@ -23,7 +23,7 @@ import {
   ButtonSizes,
   ButtonVariants,
 } from "../../../../design";
-import { AppLocales, useTranslate } from "../../../../locales";
+import { AppLocales, t } from "../../../../locales";
 import type { IAdminAsset } from "../types";
 import SocketService, {
   ISocketMessage,
@@ -73,7 +73,6 @@ export const AdminAssetsPage: React.FC<IAdminAssetsPageProps> = ({
   view = ADMIN_VIEW_MODES.ACTIVE,
 }) => {
   const isActive = view === ADMIN_VIEW_MODES.ACTIVE;
-  const t = useTranslate();
 
   useDocumentTitle(
     isActive
@@ -175,20 +174,7 @@ export const AdminAssetsPage: React.FC<IAdminAssetsPageProps> = ({
         if (!silent) setLoading(false);
       }
     },
-    [
-      page,
-      sortBy,
-      sortOrder,
-      searchQuery,
-      typeFilter,
-      formatFilter,
-      statusFilter,
-      recordScopeFilter,
-      isActive,
-      setLoading,
-      toast,
-      t,
-    ],
+    [page, sortBy, sortOrder, searchQuery, typeFilter, formatFilter, statusFilter, recordScopeFilter, isActive, setLoading, toast],
   );
 
   useEffect(() => {
@@ -495,7 +481,7 @@ export const AdminAssetsPage: React.FC<IAdminAssetsPageProps> = ({
         onClick: () => setIsBatchDestroyOpen(true),
       },
     ];
-  }, [isActive, t]);
+  }, [isActive]);
 
   const handleCompress = async (asset: IAdminAsset) => {
     setCompressingId(asset.id);
@@ -732,7 +718,7 @@ export const AdminAssetsPage: React.FC<IAdminAssetsPageProps> = ({
     }
 
     return base;
-  }, [isActive, navigate, t, canUpdate, compressingId]);
+  }, [isActive, navigate, canUpdate, compressingId]);
 
   return (
     <div className="space-y-6">

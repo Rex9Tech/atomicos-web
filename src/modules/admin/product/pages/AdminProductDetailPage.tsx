@@ -16,7 +16,7 @@ import {
   AdminState,
 } from "../../components";
 import { useAdminDetail } from "../../hooks/useAdminDetail";
-import { AppLocales, useTranslate } from "../../../../locales";
+import { AppLocales, t } from "../../../../locales";
 import ProductController from "../product.controller";
 import AccessController from "../../access/access.controller";
 import type { IAdminAccess } from "../../access/types";
@@ -29,7 +29,6 @@ const loadProduct = async (id: string) => {
 export const AdminProductDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const t = useTranslate();
   const { record: product, error } = useAdminDetail<IAdminProduct>(
     id,
     loadProduct,
@@ -192,7 +191,7 @@ export const AdminProductDetailPage: React.FC = () => {
                       >
                         <td>
                           <div className="font-semibold text-base-content">
-                            {access.user_name || access.username || "—"}
+                            {access.user_name || access.username || "-"}
                           </div>
                           {access.username && (
                             <div className="text-xs text-base-content/50">
@@ -200,7 +199,7 @@ export const AdminProductDetailPage: React.FC = () => {
                             </div>
                           )}
                         </td>
-                        <td className="text-xs font-mono">{access.user_email || "—"}</td>
+                        <td className="text-xs font-mono">{access.user_email || "-"}</td>
                         <td className="text-center">
                           <StatusBadge status={access.status} />
                         </td>
@@ -211,7 +210,7 @@ export const AdminProductDetailPage: React.FC = () => {
                               format={DateTimeFormats.ADMIN}
                             />
                           ) : (
-                            "—"
+                            "-"
                           )}
                         </td>
                         <td className="text-center text-xs">

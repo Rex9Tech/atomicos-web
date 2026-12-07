@@ -88,6 +88,9 @@ import {
   DevicePhoneMobileIcon,
   ComputerDesktopIcon,
   ArrowTopRightOnSquareIcon,
+  WifiIcon,
+  SignalSlashIcon,
+  Cog6ToothIcon,
 } from "@heroicons/react/24/outline";
 
 // Videos
@@ -232,4 +235,7 @@ export const iconsLib = {
   devicePhoneMobile: DevicePhoneMobileIcon,
   computerDesktop: ComputerDesktopIcon,
   externalLink: ArrowTopRightOnSquareIcon,
+  wifi: WifiIcon,
+  wifiOff: SignalSlashIcon,
+  settings: Cog6ToothIcon,
 } as const;

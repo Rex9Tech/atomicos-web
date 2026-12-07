@@ -22,10 +22,9 @@ import {
   AI_PROVIDER_MODELS,
   AI_PROFILE_KEY_PRESETS,
 } from "../constants";
-import { useTranslate, AppLocales } from "../../../../locales";
+import { t, AppLocales } from "../../../../locales";
 
 export const AdminAiProfileCreatePage: React.FC = () => {
-  const t = useTranslate();
   useDocumentTitle(`${t(AppLocales.Admin.Ai.ProfileCreateTitle)} | Admin`);
 
   const navigate = useNavigate();
@@ -56,7 +55,7 @@ export const AdminAiProfileCreatePage: React.FC = () => {
         label: t(AppLocales.Admin.Ai.CustomModel),
       },
     ];
-  }, [provider, t]);
+  }, [provider]);
 
   const handleProviderChange = (newProvider: string) => {
     setProvider(newProvider);

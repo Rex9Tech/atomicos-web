@@ -25,7 +25,7 @@ import {
   useSort,
   SORT_ORDERS,
 } from "../../../../hooks";
-import { AppLocales, useTranslate } from "../../../../locales";
+import { AppLocales, t } from "../../../../locales";
 import type { IApiPagination } from "../../../../models";
 import {
   AdminBatchActionBar,
@@ -61,7 +61,6 @@ interface IAdminUserNotificationsPageProps {
 export const AdminUserNotificationsPage: React.FC<
   IAdminUserNotificationsPageProps
 > = ({ view: initialView = ADMIN_VIEW_MODES.ACTIVE, embedded = false }) => {
-  const t = useTranslate();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const toast = useToast();
@@ -190,18 +189,7 @@ export const AdminUserNotificationsPage: React.FC<
     } finally {
       setLoading(false, { overlay: false });
     }
-  }, [
-    clientFilter,
-    currentView,
-    page,
-    searchQuery,
-    setLoading,
-    sortBy,
-    sortOrder,
-    statusFilter,
-    t,
-    toast,
-  ]);
+  }, [clientFilter, currentView, page, searchQuery, setLoading, sortBy, sortOrder, statusFilter, toast]);
 
   useEffect(() => {
     void fetchNotifications();
@@ -413,7 +401,7 @@ export const AdminUserNotificationsPage: React.FC<
         onClick: () => setIsBatchDestroyOpen(true),
       },
     ];
-  }, [isActive, t]);
+  }, [isActive]);
 
   const columns: IAdminTableColumn<IAdminUserNotification>[] = useMemo(() => {
     const base: IAdminTableColumn<IAdminUserNotification>[] = [
@@ -556,7 +544,7 @@ export const AdminUserNotificationsPage: React.FC<
     ];
 
     return base;
-  }, [isActive, t]);
+  }, [isActive]);
 
   const content = (
     <div className="space-y-4">

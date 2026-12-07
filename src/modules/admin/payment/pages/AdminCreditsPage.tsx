@@ -2,22 +2,16 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { iconsLib } from "../../../../assets";
 import {
-  Button,
-  ButtonVariants,
-  ComponentSizes,
   DateTime,
   DateTimeFormats,
   Dropdown,
   DropdownSizes,
-  NumberInput,
   SearchInput,
-  TextInput,
-  Toggle,
 } from "../../../../design";
 import { useDocumentTitle, usePermissions } from "../../../../hooks";
-import { useLoading, useToast } from "../../../../contexts";
+import { useLoading } from "../../../../contexts";
 import type { IApiPagination } from "../../../../models";
-import { AppLocales, useTranslate } from "../../../../locales";
+import { AppLocales, t } from "../../../../locales";
 import {
   ADMIN_ACTIONS,
   ADMIN_PAGE_SIZE,
@@ -31,7 +25,6 @@ import {
   PageHeader,
   type IAdminTableColumn,
 } from "../../components";
-import { invalidatePublicSettingsCache } from "../../../landing/helpers/usePublicSettings";
 import PaymentController from "../payment.controller";
 import { ADMIN_CREDIT_TABLE_KEYS } from "../constants";
 import type { IAdminCreditTransaction, IAdminCreditSummary } from "../types";
@@ -41,7 +34,6 @@ const KNOWN_SOURCES = [
   "meeting_summary",
   "transcription",
   "signup",
-  "feedback_reward",
   "backfill",
   "purchase",
   "admin_adjustment",
@@ -54,7 +46,6 @@ const KIND_OPTIONS = [
 ];
 
 export const AdminCreditsPage: React.FC = () => {
-  const t = useTranslate();
   useDocumentTitle(`${t(AppLocales.Admin.Credits.Title)} | Admin`);
   const [params, setParams] = useSearchParams();
   const page = Number(params.get("page") || 1);
@@ -66,20 +57,7 @@ export const AdminCreditsPage: React.FC = () => {
   const [summary, setSummary] = useState<IAdminCreditSummary | null>(null);
   const [pagination, setPagination] = useState<IApiPagination | null>(null);
   const [error, setError] = useState("");
-  const [freeCreditsEnabled, setFreeCreditsEnabled] = useState(true);
-  const [freeCreditsAmount, setFreeCreditsAmount] = useState<number>(10);
-  const [feedbackRewardEnabled, setFeedbackRewardEnabled] = useState(false);
-  const [feedbackRewardCredits, setFeedbackRewardCredits] =
-    useState<number>(0);
-  const [creditsPerUsd, setCreditsPerUsd] = useState<number>(30);
-  const [subscriptionCreditsRollover, setSubscriptionCreditsRollover] =
-    useState(false);
-  const [iosStoreUrl, setIosStoreUrl] = useState("");
-  const [androidStoreUrl, setAndroidStoreUrl] = useState("");
-  const [settingsLoaded, setSettingsLoaded] = useState(false);
-  const [savingSettings, setSavingSettings] = useState(false);
   const { isLoading, setLoading } = useLoading();
-  const toast = useToast();
   const { can, isLoading: permissionsLoading } = usePermissions();
 
   const update = useCallback(
@@ -112,14 +90,13 @@ export const AdminCreditsPage: React.FC = () => {
 
   const sourceLabel = useCallback(
     (value?: string | null) => {
-      if (!value) return "—";
+      if (!value) return "-";
       const key = value.startsWith("purchase") ? "purchase" : value;
       const map: Record<string, string> = {
         chat: t(AppLocales.Admin.Credits.Sources.Chat),
         meeting_summary: t(AppLocales.Admin.Credits.Sources.MeetingSummary),
         transcription: "Transcription",
         signup: t(AppLocales.Admin.Credits.Sources.Signup),
-        feedback_reward: "Feedback reward",
         backfill: t(AppLocales.Admin.Credits.Sources.Backfill),
         purchase: t(AppLocales.Admin.Credits.Sources.Purchase),
         admin_adjustment: "Admin adjustment",
@@ -127,22 +104,21 @@ export const AdminCreditsPage: React.FC = () => {
       };
       return map[key] || key.replace(/_/g, " ");
     },
-    [t],
+    [],
   );
 
   const loadCredits = useCallback(async () => {
     if (
       permissionsLoading ||
-      !can(ADMIN_ACTIONS.READ, ADMIN_RESOURCES.CREDITS)
+      !can(ADMIN_ACTIONS.READ, ADMIN_RESOURCES.PAYMENT_CREDITS)
     )
       return;
 
     setError("");
     setLoading(true);
 
-    const canReadSettings = can(ADMIN_ACTIONS.READ, ADMIN_RESOURCES.SETTINGS);
     try {
-      const [listResult, summaryResult, settingsResult] = await Promise.all([
+      const [listResult, summaryResult] = await Promise.all([
         PaymentController.getCredits({
           page,
           limit: ADMIN_PAGE_SIZE,
@@ -151,9 +127,6 @@ export const AdminCreditsPage: React.FC = () => {
           search: search || undefined,
         }),
         PaymentController.getCreditSummary(),
-        canReadSettings
-          ? PaymentController.getCreditSettings()
-          : Promise.resolve(null),
       ]);
 
       if (listResult.success) {
@@ -168,53 +141,10 @@ export const AdminCreditsPage: React.FC = () => {
       if (summaryResult.success) {
         setSummary(summaryResult.summary);
       }
-
-      if (settingsResult?.success && settingsResult.settings) {
-        setFreeCreditsEnabled(settingsResult.settings.free_credits_enabled);
-        setFreeCreditsAmount(settingsResult.settings.free_credits_amount);
-        setFeedbackRewardEnabled(
-          settingsResult.settings.feedback_reward_enabled ?? true,
-        );
-        setFeedbackRewardCredits(
-          settingsResult.settings.feedback_reward_credits ?? 50,
-        );
-        setCreditsPerUsd(settingsResult.settings.credits_per_usd ?? 30);
-        setSubscriptionCreditsRollover(
-          settingsResult.settings.subscription_credits_rollover ?? false,
-        );
-        setIosStoreUrl(settingsResult.settings.ios_store_url ?? "");
-        setAndroidStoreUrl(settingsResult.settings.android_store_url ?? "");
-        setSettingsLoaded(true);
-      }
     } finally {
       setLoading(false);
     }
-  }, [can, kind, page, permissionsLoading, search, setLoading, source, t]);
-
-  const handleSavePromotionSettings = async (
-    event: React.FormEvent<HTMLFormElement>,
-  ) => {
-    event.preventDefault();
-    setSavingSettings(true);
-    const result = await PaymentController.updateCreditSettings({
-      free_credits_enabled: freeCreditsEnabled,
-      free_credits_amount: Math.max(0, Number(freeCreditsAmount || 0)),
-      feedback_reward_enabled: feedbackRewardEnabled,
-      feedback_reward_credits: Math.max(0, Number(feedbackRewardCredits || 0)),
-      credits_per_usd: Math.max(0.0001, Number(creditsPerUsd || 30)),
-      subscription_credits_rollover: subscriptionCreditsRollover,
-      ios_store_url: iosStoreUrl.trim() || null,
-      android_store_url: androidStoreUrl.trim() || null,
-    });
-    setSavingSettings(false);
-
-    if (result.success) {
-      invalidatePublicSettingsCache();
-      toast.success("Free credits promotion & store settings saved.");
-    } else {
-      toast.error(result.error || "Failed to save promotion settings.");
-    }
-  };
+  }, [can, kind, page, permissionsLoading, search, setLoading, source]);
 
   useEffect(() => {
     let active = true;
@@ -247,7 +177,7 @@ export const AdminCreditsPage: React.FC = () => {
         render: (record) => (
           <div>
             <div className="font-medium">
-              {record.username || record.email || "—"}
+              {record.username || record.email || "-"}
             </div>
             {record.username && record.email && (
               <div className="text-xs opacity-60">{record.email}</div>
@@ -320,7 +250,7 @@ export const AdminCreditsPage: React.FC = () => {
               {parts.join(" · ")}
             </span>
           ) : (
-            <span className="text-xs opacity-40">—</span>
+            <span className="text-xs opacity-40">-</span>
           );
         },
       },
@@ -337,7 +267,7 @@ export const AdminCreditsPage: React.FC = () => {
         ),
       },
     ],
-    [sourceLabel, t],
+    [sourceLabel],
   );
 
   const usageRows = (data?: Record<string, number>) =>
@@ -353,154 +283,6 @@ export const AdminCreditsPage: React.FC = () => {
         title={t(AppLocales.Admin.Credits.Title)}
         description={t(AppLocales.Admin.Credits.Description)}
       />
-
-      {/* New User Free Credits Promotion & Store Links */}
-      {settingsLoaded && (
-        <form
-          onSubmit={handleSavePromotionSettings}
-          className="bg-base-100 rounded-xl border border-base-200 p-5 sm:p-6 space-y-5"
-        >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-base-200 pb-4">
-            <div>
-              <h3 className="text-base font-semibold text-base-content">
-                New User Free Credits Promotion
-              </h3>
-              <p className="text-xs text-base-content/65 mt-0.5">
-                Control whether new signups receive free starter credits and how
-                many credits are shown on the public landing page.
-              </p>
-            </div>
-            <Toggle
-              checked={freeCreditsEnabled}
-              onCheckedChange={setFreeCreditsEnabled}
-              label={freeCreditsEnabled ? "Promotion ON" : "Promotion OFF"}
-            />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <NumberInput
-              label="Free credits for new users"
-              value={freeCreditsAmount}
-              onChange={(val) => setFreeCreditsAmount(val ?? 0)}
-              min={0}
-              step={1}
-              allowDecimals={true}
-              allowNegative={false}
-              disabled={!freeCreditsEnabled}
-              helperText={
-                freeCreditsEnabled
-                  ? "Granted automatically on signup and displayed on the web landing page (unified decimal credits)."
-                  : "Disabled — new users will start with 0 credits and promo banners are hidden."
-              }
-              fullWidth
-            />
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-base-content/80">
-                  Feedback reward credits
-                </span>
-                <Toggle
-                  checked={feedbackRewardEnabled}
-                  onCheckedChange={setFeedbackRewardEnabled}
-                  label={feedbackRewardEnabled ? "ON" : "OFF"}
-                />
-              </div>
-              <NumberInput
-                label="Credits per feedback"
-                value={feedbackRewardCredits}
-                onChange={(val) => setFeedbackRewardCredits(val ?? 0)}
-                min={0}
-                step={1}
-                allowDecimals={true}
-                allowNegative={false}
-                disabled={!feedbackRewardEnabled}
-                helperText={
-                  feedbackRewardEnabled
-                    ? "One-time unified credits granted when a user submits feedback."
-                    : "Disabled — users can still submit feedback without credit reward."
-                }
-                fullWidth
-              />
-            </div>
-            <NumberInput
-              label="Credits per $1 USD"
-              value={creditsPerUsd}
-              onChange={(val) => setCreditsPerUsd(val ?? 30)}
-              min={0.01}
-              step={0.01}
-              allowDecimals={true}
-              allowNegative={false}
-              helperText="Dynamic conversion rate from provider API cost ($1 USD) to user credits (default: 30)."
-              fullWidth
-            />
-          </div>
-
-          <div className="border-t border-base-200 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h4 className="text-sm font-semibold text-base-content">
-                Subscription Credit Renewal Policy
-              </h4>
-              <p className="text-xs text-base-content/65 mt-0.5">
-                {subscriptionCreditsRollover
-                  ? "Rollover ON — unused credits carry over and stack onto the new period allowance."
-                  : "Reset ON (Default) — unused credits reset at each renewal before granting the new period allowance."}
-              </p>
-            </div>
-            <Toggle
-              checked={subscriptionCreditsRollover}
-              onCheckedChange={setSubscriptionCreditsRollover}
-              label={subscriptionCreditsRollover ? "Rollover ON" : "Reset ON"}
-            />
-          </div>
-
-          <div className="border-t border-base-200 pt-4 space-y-3">
-            <div>
-              <h4 className="text-sm font-semibold text-base-content">
-                App Store &amp; Platform Links
-              </h4>
-              <p className="text-xs text-base-content/65 mt-0.5">
-                Configure store download URLs displayed on the public landing page.
-              </p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <TextInput
-                label="Apple App Store URL (optional)"
-                placeholder="https://apps.apple.com/..."
-                value={iosStoreUrl}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                  setIosStoreUrl(e.target.value)
-                }
-                helperText="Leave empty to show 'Coming soon' on the App Store badge."
-                fullWidth
-              />
-              <TextInput
-                label="Google Play Store URL (optional)"
-                placeholder="https://play.google.com/store/apps/details?id=..."
-                value={androidStoreUrl}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                  setAndroidStoreUrl(e.target.value)
-                }
-                helperText="Leave empty to show 'Coming soon' on the Google Play badge."
-                fullWidth
-              />
-            </div>
-          </div>
-
-          <div className="flex justify-end">
-            <Button
-              type="submit"
-              variant={ButtonVariants.PRIMARY}
-              size={ComponentSizes.SM}
-              disabled={
-                savingSettings ||
-                !can(ADMIN_ACTIONS.UPDATE, ADMIN_RESOURCES.SETTINGS)
-              }
-            >
-              {savingSettings ? "Saving..." : "Save promotion settings"}
-            </Button>
-          </div>
-        </form>
-      )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <AdminKpiCard
@@ -567,7 +349,7 @@ export const AdminCreditsPage: React.FC = () => {
           >
             <h3 className="font-semibold mb-3">{panel.title}</h3>
             {panel.rows.length === 0 ? (
-              <div className="text-sm opacity-60">—</div>
+              <div className="text-sm opacity-60">-</div>
             ) : (
               <div className="space-y-2">
                 {panel.rows.map(([key, value]) => (

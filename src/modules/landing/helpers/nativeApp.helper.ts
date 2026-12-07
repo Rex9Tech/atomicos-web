@@ -34,7 +34,7 @@ export interface OpenNativeAppOptions {
  *
  * Android goes through a Chrome `intent://` handoff which opens the app when a
  * handler is installed and cleanly follows `browser_fallback_url` otherwise.
- * iOS (Safari has no equivalent) tries the scheme and falls back on a timer —
+ * iOS (Safari has no equivalent) tries the scheme and falls back on a timer -
  * the app opening hides the page, which cancels the timer, so the fallback
  * only fires when the app really is missing.
  */
@@ -56,7 +56,7 @@ export const openNativeApp = (
     return;
   }
 
-  // iOS: no intent handoff — try the scheme, redirect on a timer.
+  // iOS: no intent handoff - try the scheme, redirect on a timer.
   const timer = window.setTimeout(() => {
     if (storeUrl) {
       window.location.href = storeUrl;
