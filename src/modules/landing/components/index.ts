@@ -3,6 +3,7 @@
 export { LandingNav } from "./LandingNav";
 export type { ILandingNavProps } from "./LandingNav";
 export { NeuralBackdrop } from "./NeuralBackdrop";
+export { NeuralCortexCanvas } from "./NeuralCortexCanvas";
 export { HeroSection } from "./HeroSection";
 export { CapabilityStrip } from "./CapabilityStrip";
 export { FeatureBento } from "./FeatureBento";

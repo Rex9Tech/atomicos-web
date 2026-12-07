@@ -89,7 +89,7 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
       key={plan.id}
       className={`rounded-2xl p-6 sm:p-7 flex flex-col gap-5 al-reveal transition-transform duration-200 hover:-translate-y-0.5 ${
         plan.popular
-          ? "al-bento-a border-2 border-primary/50 shadow-[0_10px_40px_rgba(var(--color-primary-rgb),0.16)]"
+          ? "al-bento-a"
           : "al-surface al-surface-hover"
       }`}
     >
@@ -144,8 +144,8 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
           onClick={openApp}
           className={
             plan.popular
-              ? "rounded-full! bg-primary! border-primary! text-primary-content! font-bold shadow-[0_6px_26px_rgba(var(--color-primary-rgb),0.28)] hover:bg-primary-dark! hover:border-primary-dark! hover:text-white!"
-              : "rounded-full! bg-glass-card! border! border-glass-border! font-semibold hover:bg-glass-card-hover! hover:border-glass-border-hover!"
+              ? "al-neu-btn-primary rounded-full!"
+              : "al-neu-btn-clay rounded-full!"
           }
         >
           {hasFreeCreditsPromo
@@ -192,21 +192,21 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
 
       {/* Free Signup Bonus Banner */}
       {hasFreeCreditsPromo && (
-        <div className="mb-6 rounded-2xl border border-primary/35 bg-primary/10 px-5 py-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 al-reveal shadow-[0_8px_32px_rgba(var(--color-primary-rgb),0.12)]">
+        <div className="mb-6 al-bento-a rounded-2xl px-5 py-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 al-reveal">
           <div className="flex items-start sm:items-center gap-3.5">
-            <div className="h-11 w-11 rounded-2xl bg-primary/20 border border-primary/35 flex items-center justify-center shrink-0">
-              <iconsLib.sparkles className="w-5 h-5 text-primary" />
+            <div className="al-tile h-11 w-11 rounded-2xl flex items-center justify-center shrink-0">
+              <iconsLib.sparkles className="w-5 h-5" />
             </div>
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-base sm:text-lg font-extrabold text-base-content tracking-tight">
                   Get {freeCreditsAmount.toLocaleString()} Free Credits on Signup
                 </span>
-                <span className="inline-flex items-center rounded-full bg-primary/20 border border-primary/40 px-2.5 py-0.5 text-xs font-extrabold text-primary">
+                <span className="al-chip text-primary-light! py-0.5! px-2.5! text-xs!">
                   ~{freeMinutesSummary} est.
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-base-content/70">
+              <p className="text-xs sm:text-sm text-base-content/75">
                 Try live transcription, AI summaries, and AI chat with no credit
                 card required.
               </p>
@@ -217,7 +217,7 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
             variant={ButtonVariants.PRIMARY}
             size={ComponentSizes.SM}
             onClick={openApp}
-            className="shrink-0 rounded-full! bg-primary! border-primary! text-primary-content! font-bold px-5! py-2.5! shadow-[0_6px_24px_rgba(var(--color-primary-rgb),0.28)] hover:bg-primary-dark! hover:border-primary-dark! hover:text-white!"
+            className="al-neu-btn-primary shrink-0 rounded-full! px-5! py-2.5!"
           >
             Start with {freeCreditsAmount.toLocaleString()} credits
             <iconsLib.arrowRight className="w-4 h-4 ml-1.5" />
@@ -240,7 +240,7 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
             {USAGE_BREAKDOWN.map((item) => (
               <div
                 key={item.label}
-                className="rounded-xl border border-glass-border bg-glass-card px-3.5 py-2 text-xs"
+                className="al-neu-inset rounded-xl px-3.5 py-2 text-xs"
               >
                 <span className="font-bold text-base-content">
                   {item.label}:{" "}
@@ -256,7 +256,7 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
           {PAYMENT_METHODS.map((method) => (
             <span
               key={method}
-              className="rounded-full border border-glass-border bg-glass-card px-3 py-1 text-[11px] font-semibold text-base-content/80"
+              className="al-chip py-1! px-3! text-[11px]!"
             >
               {method}
             </span>

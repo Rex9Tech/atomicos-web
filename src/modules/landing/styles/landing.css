@@ -1,32 +1,31 @@
 /* src/modules/landing/styles/landing.css
- * AtomicOS landing styles. Brand tokens live in the [data-page="landing"] theme
- * block (see tailwind.config.js + src/design/elements/colors.ts).
- * No hardcoded brand colors here: everything resolves from CSS variables.
+ * AtomicOS landing styles — True Mobile Dark Neumorphism (#2F3642 clay + #22C55E emerald)
+ * paired with a high-contrast JARVIS 3D Electric Neural Cortex chamber.
  */
 
 .al-root {
   position: relative;
   overflow-x: clip;
   background-color: var(--color-base-100);
+  color: var(--color-base-content);
 }
 
 .al-bg {
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   background:
     radial-gradient(
-      1100px 520px at 78% -6%,
-      rgba(var(--color-primary-rgb), 0.14),
-      transparent 62%
+      980px 520px at 74% 8%,
+      rgba(var(--color-primary-rgb), 0.08),
+      transparent 64%
     ),
     radial-gradient(
-      840px 460px at 4% 104%,
-      rgba(var(--color-primary-rgb), 0.08),
-      transparent 58%
-    ),
-    linear-gradient(180deg, rgba(var(--color-primary-rgb), 0.05), transparent 34%);
+      760px 440px at 8% 92%,
+      rgba(var(--color-primary-rgb), 0.05),
+      transparent 60%
+    );
 }
 
 .al-content {
@@ -34,109 +33,154 @@
   z-index: 1;
 }
 
-/* Dark Neumorphism surfaces */
+/* ==========================================================================
+   Soft-UI Dark Neumorphism (mirrors atomicos-mobile AppNeumoSurface #2F3642)
+   Same clay fill as the page so dual outer light/dark shadows carry depth.
+   ========================================================================== */
+
 .al-surface {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.042) 0%,
-    rgba(17, 24, 34, 0.88) 45%,
-    rgba(0, 0, 0, 0.34) 100%
-  );
-  border: 1px solid var(--color-glass-border);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: var(--color-base-100);
+  border: none;
   box-shadow:
-    inset 1px 1px 0 rgba(255, 255, 255, 0.065),
-    inset -1px -1px 0 rgba(0, 0, 0, 0.45),
-    12px 14px 30px rgba(0, 0, 0, 0.56),
-    -5px -5px 16px rgba(255, 255, 255, 0.025);
+    -7px -7px 16px rgba(255, 255, 255, 0.075),
+    8px 8px 18px rgba(0, 0, 0, 0.54);
 }
 
 .al-surface-hover {
   transition:
-    border-color 0.25s ease,
-    box-shadow 0.25s ease,
-    background 0.25s ease,
-    transform 0.25s ease;
+    box-shadow 0.24s ease,
+    transform 0.24s ease;
 }
 
 .al-surface-hover:hover {
-  border-color: rgba(var(--color-primary-rgb), 0.38);
-  background: linear-gradient(
-    145deg,
-    rgba(var(--color-primary-rgb), 0.07) 0%,
-    rgba(19, 27, 38, 0.92) 52%,
-    rgba(0, 0, 0, 0.36) 100%
-  );
   box-shadow:
-    inset 1px 1px 0 rgba(var(--color-primary-rgb), 0.16),
-    inset -1px -1px 0 rgba(0, 0, 0, 0.52),
-    14px 18px 36px rgba(0, 0, 0, 0.65),
+    -8px -8px 18px rgba(255, 255, 255, 0.095),
+    10px 12px 24px rgba(0, 0, 0, 0.62),
+    0 0 24px rgba(var(--color-primary-rgb), 0.12);
+}
+
+/* Featured raised clay with subtle top-left emerald rim glow */
+.al-bento-a {
+  background:
+    radial-gradient(
+      460px 260px at 12% 0%,
+      rgba(var(--color-primary-rgb), 0.14),
+      transparent 68%
+    ),
+    var(--color-base-100);
+  box-shadow:
+    inset 1px 1px 0 rgba(var(--color-primary-rgb), 0.22),
+    -7px -7px 16px rgba(255, 255, 255, 0.075),
+    9px 10px 22px rgba(0, 0, 0, 0.58),
     0 0 28px rgba(var(--color-primary-rgb), 0.12);
 }
 
+/* Recessed Clay Well (mirrors ENeumoDepth.inset on #2F3642) */
+.al-neu-inset {
+  background: var(--color-base-200);
+  border: none;
+  box-shadow:
+    inset 4px 4px 10px rgba(0, 0, 0, 0.58),
+    inset -3px -3px 8px rgba(255, 255, 255, 0.065);
+}
+
+/* Sculpted Icon Tile (extruded clay + glowing emerald rim) */
 .al-tile {
   background: linear-gradient(
     145deg,
-    rgba(var(--color-primary-rgb), 0.16),
-    rgba(var(--color-primary-rgb), 0.05)
+    rgba(var(--color-primary-rgb), 0.22),
+    rgba(var(--color-primary-rgb), 0.08)
   );
-  border: 1px solid rgba(var(--color-primary-rgb), 0.32);
-  color: var(--color-primary);
+  color: var(--color-primary-light);
+  border: 1px solid rgba(var(--color-primary-rgb), 0.28);
   box-shadow:
-    inset 1px 1px 0 rgba(255, 255, 255, 0.1),
-    inset -2px -2px 5px rgba(0, 0, 0, 0.45),
-    0 6px 18px rgba(0, 0, 0, 0.38),
-    0 0 18px rgba(var(--color-primary-rgb), 0.16);
+    -4px -4px 10px rgba(255, 255, 255, 0.06),
+    5px 5px 12px rgba(0, 0, 0, 0.5),
+    0 0 18px rgba(var(--color-primary-rgb), 0.18);
 }
 
+/* Soft-UI Pill Chip (matches mobile neumoShadowSoft) */
 .al-chip {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.42rem 0.85rem;
+  padding: 0.44rem 0.9rem;
   border-radius: 9999px;
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.055),
-    rgba(0, 0, 0, 0.25)
-  );
-  border: 1px solid var(--color-glass-border);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--color-base-100);
+  border: none;
   color: var(--color-base-content);
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   box-shadow:
-    inset 1px 1px 0 rgba(255, 255, 255, 0.08),
-    inset -1px -1px 0 rgba(0, 0, 0, 0.4),
-    0 8px 24px rgba(0, 0, 0, 0.42);
+    -4px -4px 10px rgba(255, 255, 255, 0.07),
+    4px 5px 12px rgba(0, 0, 0, 0.52);
 }
 
-/* Bento variants — Dark Neumorphism with electric neural core rim */
-.al-bento-a {
-  background:
-    radial-gradient(
-      420px 240px at 14% 0%,
-      rgba(var(--color-primary-rgb), 0.16),
-      transparent 68%
-    ),
-    linear-gradient(
-      145deg,
-      rgba(var(--color-primary-rgb), 0.1) 0%,
-      rgba(17, 25, 36, 0.92) 48%,
-      rgba(0, 0, 0, 0.4) 100%
-    );
+/* Sculpted Emerald Primary Button (mirrors mobile neumoPrimaryGradient + neumoPrimaryShadow) */
+.al-neu-btn-primary {
+  background: linear-gradient(135deg, #4ade80 0%, #22c55e 48%, #15803d 100%) !important;
+  color: #052e16 !important;
+  border: none !important;
+  font-weight: 700 !important;
   box-shadow:
-    inset 1px 1px 0 rgba(var(--color-primary-rgb), 0.2),
-    inset -1px -1px 0 rgba(0, 0, 0, 0.55),
-    14px 18px 38px rgba(0, 0, 0, 0.62),
-    -6px -6px 18px rgba(255, 255, 255, 0.025),
-    0 0 36px rgba(var(--color-primary-rgb), 0.1);
+    -4px -4px 10px rgba(134, 239, 172, 0.22),
+    5px 6px 14px rgba(0, 0, 0, 0.56),
+    0 4px 20px rgba(var(--color-primary-rgb), 0.34) !important;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    filter 0.18s ease !important;
 }
 
-/* Sculpted Dark Neumorphic Medallion (Logo housing + Recessed Wells) */
+.al-neu-btn-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow:
+    -4px -4px 12px rgba(134, 239, 172, 0.28),
+    6px 8px 18px rgba(0, 0, 0, 0.62),
+    0 6px 28px rgba(var(--color-primary-rgb), 0.48) !important;
+}
+
+.al-neu-btn-primary:active {
+  transform: translateY(0) scale(0.985);
+  box-shadow:
+    inset 3px 3px 8px rgba(0, 0, 0, 0.55),
+    inset -2px -2px 6px rgba(255, 255, 255, 0.18) !important;
+}
+
+/* Raised Clay Secondary Button (extruded #2F3642 -> presses to inset) */
+.al-neu-btn-clay {
+  background: var(--color-base-100) !important;
+  color: var(--color-base-content) !important;
+  border: none !important;
+  font-weight: 600 !important;
+  box-shadow:
+    -5px -5px 12px rgba(255, 255, 255, 0.075),
+    5px 6px 14px rgba(0, 0, 0, 0.52) !important;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    color 0.18s ease !important;
+}
+
+.al-neu-btn-clay:hover {
+  color: var(--color-primary-light) !important;
+  transform: translateY(-1px);
+  box-shadow:
+    -6px -6px 14px rgba(255, 255, 255, 0.095),
+    7px 8px 18px rgba(0, 0, 0, 0.6),
+    0 0 20px rgba(var(--color-primary-rgb), 0.14) !important;
+}
+
+.al-neu-btn-clay:active {
+  transform: scale(0.985);
+  box-shadow:
+    inset 4px 4px 10px rgba(0, 0, 0, 0.58),
+    inset -3px -3px 8px rgba(255, 255, 255, 0.065) !important;
+}
+
+/* Sculpted Dark Neumorphic Medallion (Logo housing) */
 .al-neu-medallion {
   position: relative;
   display: inline-flex;
@@ -144,19 +188,11 @@
   justify-content: center;
   padding: 5px;
   border-radius: 18px;
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.07),
-    rgba(0, 0, 0, 0.46)
-  );
-  border: 1px solid rgba(var(--color-primary-rgb), 0.34);
+  background: var(--color-base-100);
   box-shadow:
-    inset 1px 1px 0 rgba(255, 255, 255, 0.1),
-    inset -2px -2px 6px rgba(0, 0, 0, 0.55),
-    10px 12px 28px rgba(0, 0, 0, 0.65),
-    -4px -4px 12px rgba(255, 255, 255, 0.03),
-    0 0 28px rgba(var(--color-primary-rgb), 0.24);
-  animation: al-core-breathe 4.4s ease-in-out infinite;
+    -6px -6px 14px rgba(255, 255, 255, 0.08),
+    7px 8px 18px rgba(0, 0, 0, 0.62),
+    0 0 24px rgba(var(--color-primary-rgb), 0.2);
 }
 
 .al-neu-medallion-sm {
@@ -164,61 +200,126 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 2px;
-  border-radius: 13px;
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.075),
-    rgba(0, 0, 0, 0.44)
-  );
-  border: 1px solid rgba(var(--color-primary-rgb), 0.28);
+  padding: 3px;
+  border-radius: 14px;
+  background: var(--color-base-100);
   box-shadow:
-    inset 1px 1px 0 rgba(255, 255, 255, 0.1),
-    inset -1px -1px 3px rgba(0, 0, 0, 0.55),
-    5px 6px 14px rgba(0, 0, 0, 0.55),
-    0 0 18px rgba(var(--color-primary-rgb), 0.22);
+    -4px -4px 10px rgba(255, 255, 255, 0.075),
+    5px 6px 14px rgba(0, 0, 0, 0.56),
+    0 0 16px rgba(var(--color-primary-rgb), 0.18);
   transition:
-    border-color 0.25s ease,
     box-shadow 0.25s ease,
     transform 0.25s ease;
 }
 
 .group:hover .al-neu-medallion-sm {
-  border-color: rgba(var(--color-primary-rgb), 0.58);
   box-shadow:
-    inset 1px 1px 0 rgba(var(--color-primary-rgb), 0.22),
-    inset -1px -1px 3px rgba(0, 0, 0, 0.55),
-    6px 8px 18px rgba(0, 0, 0, 0.6),
-    0 0 24px rgba(var(--color-primary-rgb), 0.38);
+    -5px -5px 12px rgba(255, 255, 255, 0.095),
+    6px 7px 16px rgba(0, 0, 0, 0.64),
+    0 0 24px rgba(var(--color-primary-rgb), 0.36);
 }
 
-.al-neu-inset {
-  background: linear-gradient(
-    145deg,
-    rgba(0, 0, 0, 0.42),
-    rgba(255, 255, 255, 0.02)
-  );
-  border: 1px solid rgba(255, 255, 255, 0.07);
+/* JARVIS Cortex Viewport Chamber inside Neumorphic Console */
+.al-cortex-chamber {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background:
+    radial-gradient(
+      62% 58% at 50% 48%,
+      rgba(var(--color-primary-rgb), 0.12),
+      rgba(10, 15, 24, 0.96) 72%,
+      #090e15 100%
+    );
   box-shadow:
-    inset 3px 3px 8px rgba(0, 0, 0, 0.62),
-    inset -2px -2px 5px rgba(255, 255, 255, 0.03);
+    inset 6px 6px 16px rgba(0, 0, 0, 0.78),
+    inset -4px -4px 12px rgba(255, 255, 255, 0.05),
+    0 0 32px rgba(var(--color-primary-rgb), 0.12);
 }
 
-/* Electric Synaptic Backdrop motion */
+.al-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.68rem;
+  border-radius: 9999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary-light);
+  background: rgba(15, 22, 33, 0.85);
+  box-shadow:
+    inset 1px 1px 0 rgba(var(--color-primary-rgb), 0.28),
+    0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.al-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--color-primary);
+  box-shadow: 0 0 10px rgba(var(--color-primary-rgb), 0.95);
+}
+
+/* Synaptic Backdrop Animations (respecting prefers-reduced-motion) */
 .al-synapse-path {
-  stroke-dasharray: 8 18;
-  animation: al-synapse-flow 7.5s linear infinite;
+  stroke-dasharray: 10 22;
 }
 
 .al-synapse-path-slow {
-  stroke-dasharray: 6 24;
-  animation: al-synapse-flow 12s linear infinite reverse;
+  stroke-dasharray: 6 26;
 }
 
 .al-neural-node {
   transform-box: fill-box;
   transform-origin: center;
-  animation: al-node-pulse 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .al-neu-medallion {
+    animation: al-core-breathe 4.4s ease-in-out infinite;
+  }
+
+  .al-live-dot {
+    animation: al-pulse 2.2s ease-in-out infinite;
+  }
+
+  .al-synapse-path {
+    animation: al-synapse-flow 6.5s linear infinite;
+  }
+
+  .al-synapse-path-slow {
+    animation: al-synapse-flow 11s linear infinite reverse;
+  }
+
+  .al-neural-node {
+    animation: al-node-pulse 3.4s ease-in-out infinite;
+  }
+
+  .al-enter {
+    animation: al-rise 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .al-enter-delay-1 {
+    animation-delay: 0.08s;
+  }
+
+  .al-enter-delay-2 {
+    animation-delay: 0.16s;
+  }
+
+  .al-enter-delay-3 {
+    animation-delay: 0.24s;
+  }
+
+  @supports (animation-timeline: view()) {
+    .al-reveal {
+      animation: al-rise both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 38%;
+    }
+  }
 }
 
 @keyframes al-synapse-flow {
@@ -226,19 +327,19 @@
     stroke-dashoffset: 0;
   }
   to {
-    stroke-dashoffset: -130;
+    stroke-dashoffset: -128;
   }
 }
 
 @keyframes al-node-pulse {
   0%,
   100% {
-    opacity: 0.4;
+    opacity: 0.42;
     transform: scale(0.92);
   }
   50% {
     opacity: 1;
-    transform: scale(1.18);
+    transform: scale(1.2);
   }
 }
 
@@ -246,279 +347,16 @@
   0%,
   100% {
     box-shadow:
-      inset 1px 1px 0 rgba(255, 255, 255, 0.1),
-      inset -2px -2px 6px rgba(0, 0, 0, 0.55),
-      10px 12px 28px rgba(0, 0, 0, 0.65),
-      -4px -4px 12px rgba(255, 255, 255, 0.03),
+      -6px -6px 14px rgba(255, 255, 255, 0.08),
+      7px 8px 18px rgba(0, 0, 0, 0.62),
       0 0 22px rgba(var(--color-primary-rgb), 0.2);
   }
   50% {
     box-shadow:
-      inset 1px 1px 0 rgba(var(--color-primary-rgb), 0.2),
-      inset -2px -2px 6px rgba(0, 0, 0, 0.55),
-      10px 12px 28px rgba(0, 0, 0, 0.65),
-      -4px -4px 12px rgba(255, 255, 255, 0.03),
-      0 0 36px rgba(var(--color-primary-rgb), 0.4);
+      -6px -6px 14px rgba(255, 255, 255, 0.1),
+      7px 8px 18px rgba(0, 0, 0, 0.62),
+      0 0 36px rgba(var(--color-primary-rgb), 0.38);
   }
-}
-
-/* App icon showcase */
-.al-app-icon {
-  border-radius: 30%;
-  box-shadow:
-    0 26px 80px rgba(0, 0, 0, 0.6),
-    0 0 70px rgba(var(--color-primary-rgb), 0.28);
-}
-
-.al-orbit {
-  position: absolute;
-  border-radius: 9999px;
-  border: 1px dashed rgba(var(--color-primary-rgb), 0.38);
-}
-
-.al-orbit-2 {
-  border-style: solid;
-  border-color: rgba(var(--color-primary-rgb), 0.2);
-}
-
-.al-halo {
-  position: absolute;
-  border-radius: 9999px;
-  background: radial-gradient(
-    circle,
-    rgba(var(--color-primary-rgb), 0.32),
-    transparent 66%
-  );
-  filter: blur(26px);
-}
-
-.al-ring-dot {
-  position: absolute;
-  top: -5px;
-  left: 50%;
-  margin-left: -5px;
-  width: 10px;
-  height: 10px;
-  border-radius: 9999px;
-  background: var(--color-primary);
-  box-shadow:
-    0 0 10px rgba(var(--color-primary-rgb), 0.9),
-    0 0 26px rgba(var(--color-primary-rgb), 0.5);
-}
-
-/* Motion (all guarded by prefers-reduced-motion below) */
-.al-float {
-  animation: al-float 6.5s ease-in-out infinite;
-}
-
-.al-float-slow {
-  animation: al-float 9s ease-in-out infinite;
-}
-
-.al-spin {
-  animation: al-spin 70s linear infinite;
-}
-
-.al-spin-reverse {
-  animation: al-spin 110s linear infinite reverse;
-}
-
-@keyframes al-float {
-  0%,
-  100% {
-    transform: translateY(-6px);
-  }
-  50% {
-    transform: translateY(8px);
-  }
-}
-
-@keyframes al-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Live equalizer (transcribe tile) */
-.al-eq {
-  display: flex;
-  align-items: flex-end;
-  gap: 3px;
-  height: 22px;
-}
-
-.al-eq span {
-  width: 3px;
-  border-radius: 9999px;
-  background: rgba(var(--color-primary-rgb), 0.85);
-  animation: al-eq 1.15s ease-in-out infinite;
-  transform-origin: bottom;
-}
-
-.al-eq span:nth-child(1) {
-  height: 35%;
-  animation-delay: 0s;
-}
-
-.al-eq span:nth-child(2) {
-  height: 70%;
-  animation-delay: 0.15s;
-}
-
-.al-eq span:nth-child(3) {
-  height: 100%;
-  animation-delay: 0.3s;
-}
-
-.al-eq span:nth-child(4) {
-  height: 55%;
-  animation-delay: 0.45s;
-}
-
-.al-eq span:nth-child(5) {
-  height: 80%;
-  animation-delay: 0.6s;
-}
-
-@keyframes al-eq {
-  0%,
-  100% {
-    transform: scaleY(0.55);
-  }
-  50% {
-    transform: scaleY(1);
-  }
-}
-
-/* Hero entrance (time-based, runs once on load) */
-.al-enter {
-  animation: al-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.al-enter-delay-1 {
-  animation-delay: 0.08s;
-}
-
-.al-enter-delay-2 {
-  animation-delay: 0.16s;
-}
-
-.al-enter-delay-3 {
-  animation-delay: 0.24s;
-}
-
-/* Scroll-driven reveal (progressive enhancement only) */
-@supports (animation-timeline: view()) {
-  .al-reveal {
-    animation: al-rise both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 42%;
-  }
-}
-
-@keyframes al-rise {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* ------------------------------------------------------------------ */
-/* Hero product showcase — a DOM-composed app screenshot (crisp + live) */
-/* ------------------------------------------------------------------ */
-
-.al-shot-frame {
-  position: relative;
-  width: 100%;
-  max-width: 560px;
-  margin: 0 auto;
-}
-
-.al-hero-glow {
-  position: absolute;
-  inset: -12% -8%;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      60% 60% at 50% 40%,
-      rgba(var(--color-primary-rgb), 0.22),
-      transparent 70%
-    ),
-    radial-gradient(
-      40% 40% at 80% 85%,
-      rgba(var(--color-primary-rgb), 0.12),
-      transparent 70%
-    );
-  filter: blur(30px);
-}
-
-.al-shot {
-  position: relative;
-  z-index: 1;
-  overflow: hidden;
-  border-radius: 24px;
-  background: linear-gradient(
-    155deg,
-    rgba(255, 255, 255, 0.075) 0%,
-    rgba(16, 23, 33, 0.94) 48%,
-    rgba(0, 0, 0, 0.5) 100%
-  );
-  border: 1px solid rgba(var(--color-primary-rgb), 0.22);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow:
-    inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.12),
-    inset -2px -2px 0 rgba(0, 0, 0, 0.55),
-    22px 34px 90px rgba(0, 0, 0, 0.72),
-    -8px -8px 26px rgba(255, 255, 255, 0.03),
-    0 0 75px rgba(var(--color-primary-rgb), 0.2);
-  transform: rotate(-1.2deg);
-}
-
-.al-shot-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.7rem 0.95rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  background: rgba(0, 0, 0, 0.22);
-}
-
-.al-shot-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.18);
-}
-
-.al-live-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.22rem 0.6rem;
-  border-radius: 9999px;
-  font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-primary);
-  background: rgba(var(--color-primary-rgb), 0.14);
-  border: 1px solid rgba(var(--color-primary-rgb), 0.4);
-}
-
-.al-live-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 9999px;
-  background: var(--color-primary);
-  box-shadow: 0 0 8px rgba(var(--color-primary-rgb), 0.9);
-  animation: al-pulse 1.8s ease-in-out infinite;
 }
 
 @keyframes al-pulse {
@@ -529,202 +367,51 @@
   }
   50% {
     opacity: 0.45;
-    transform: scale(0.8);
+    transform: scale(0.82);
   }
 }
 
-.al-shot-body {
-  padding: 0.95rem 1rem 1.05rem;
+@keyframes al-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.al-shot-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 7px;
-  background: rgba(var(--color-primary-rgb), 0.14);
-  border: 1px solid rgba(var(--color-primary-rgb), 0.26);
-  color: var(--color-primary);
+/* Hero Console Frame */
+.al-shot-frame {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
 }
 
-.al-wave {
-  display: flex;
-  align-items: flex-end;
-  gap: 2px;
-  height: 16px;
-}
-
-.al-wave span {
-  width: 3px;
-  height: 40%;
-  border-radius: 9999px;
-  background: var(--color-primary);
-  animation: al-eq 1s ease-in-out infinite;
-}
-
-.al-wave span:nth-child(2) {
-  height: 75%;
-  animation-delay: 0.15s;
-}
-
-.al-wave span:nth-child(3) {
-  height: 100%;
-  animation-delay: 0.3s;
-}
-
-.al-wave span:nth-child(4) {
-  height: 65%;
-  animation-delay: 0.45s;
-}
-
-.al-wave span:nth-child(5) {
-  height: 45%;
-  animation-delay: 0.6s;
-}
-
-.al-speaker {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  padding: 0.14rem 0.5rem;
-  border-radius: 9999px;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-}
-
-.al-speaker-1 {
-  color: var(--color-primary);
-  background: rgba(var(--color-primary-rgb), 0.14);
-  border: 1px solid rgba(var(--color-primary-rgb), 0.28);
-}
-
-.al-speaker-2 {
-  color: var(--color-base-content);
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  opacity: 0.85;
-}
-
-.al-speaker-3 {
-  color: var(--color-base-content);
-  background: rgba(var(--color-primary-rgb), 0.05);
-  border: 1px solid rgba(var(--color-primary-rgb), 0.18);
-  opacity: 0.8;
-}
-
-.al-shot-summary {
-  margin-top: 0.95rem;
-  padding: 0.7rem 0.8rem;
-  border-radius: 12px;
-  background: rgba(var(--color-primary-rgb), 0.07);
-  border: 1px solid rgba(var(--color-primary-rgb), 0.2);
-}
-
-.al-hero-chip {
+.al-hero-glow {
   position: absolute;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.4rem 0.7rem;
-  border-radius: 9999px;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--color-base-content);
-  background: var(--color-glass-card);
-  border: 1px solid var(--color-glass-border);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
-  white-space: nowrap;
+  inset: -10% -6%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      58% 58% at 50% 42%,
+      rgba(var(--color-primary-rgb), 0.22),
+      transparent 72%
+    );
+  filter: blur(28px);
 }
 
-.al-hero-chip-a {
-  top: -28px;
-  right: 30px;
-}
-
-.al-hero-chip-b {
-  bottom: -34px;
-  right: 60px;
-}
-
-.al-send {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 9999px;
-  background: rgba(var(--color-primary-rgb), 0.2);
-  color: var(--color-primary);
-}
-
-.al-ask-row {
-  margin-top: 1rem;
-  padding-top: 0.85rem;
-  border-top: 1px dashed rgba(255, 255, 255, 0.13);
-}
-
-.al-ask-input {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.7rem;
-  border-radius: 9999px;
-  background: rgba(0, 0, 0, 0.22);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.al-ask-answer {
-  margin-top: 0.5rem;
-  padding: 0.55rem 0.7rem;
-  border-radius: 10px;
-  background: rgba(var(--color-primary-rgb), 0.1);
-  border: 1px solid rgba(var(--color-primary-rgb), 0.26);
-}
-
-@media (max-width: 1023px) {
-  .al-hero-chip-a {
-    top: -18px;
-    right: 8px;
-  }
-
-  .al-hero-chip-b {
-    bottom: -18px;
-    right: 12px;
-  }
-}
-
-@media (max-width: 639px) {
-  .al-shot {
-    transform: none;
-  }
-
-  .al-hero-chip {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .al-float,
-  .al-float-slow,
-  .al-spin,
-  .al-spin-reverse,
-  .al-eq span,
-  .al-wave span,
-  .al-live-dot,
-  .al-enter,
-  .al-reveal,
-  .al-synapse-path,
-  .al-synapse-path-slow,
-  .al-neural-node,
-  .al-neu-medallion {
-    animation: none;
-  }
+.al-shot {
+  position: relative;
+  z-index: 1;
+  border-radius: 28px;
+  padding: 0.9rem;
+  background: var(--color-base-100);
+  box-shadow:
+    -10px -10px 24px rgba(255, 255, 255, 0.085),
+    14px 16px 34px rgba(0, 0, 0, 0.65),
+    0 0 42px rgba(var(--color-primary-rgb), 0.14);
 }

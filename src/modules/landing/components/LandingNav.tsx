@@ -75,7 +75,7 @@ export const LandingNav: React.FC<ILandingNavProps> = ({
       variant={ButtonVariants.PRIMARY}
       size={ComponentSizes.SM}
       onClick={handleOpenApp}
-      className={`rounded-full! bg-primary! border-primary! text-primary-content! font-bold hover:bg-primary-dark! hover:border-primary-dark! hover:text-white! shadow-[0_0_22px_rgba(var(--color-primary-rgb),0.38)] transition-all duration-200 ${
+      className={`al-neu-btn-primary rounded-full! transition-all duration-200 ${
         full ? "px-5! py-1.5!" : "py-1.5! px-3.5! text-xs!"
       }`}
     >

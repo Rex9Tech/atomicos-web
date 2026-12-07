@@ -21,20 +21,22 @@ export const PlatformsSection: React.FC<{ id?: string }> = ({
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <div className="al-bento-a border border-glass-border rounded-2xl p-6 sm:p-8 flex flex-col gap-5 transition-all duration-300 hover:-translate-y-1 al-reveal">
+        <div className="al-bento-a rounded-2xl p-6 sm:p-8 flex flex-col gap-5 transition-all duration-300 hover:-translate-y-1 al-reveal">
           <div className="flex items-center justify-between gap-3">
-            <Asset
-              asset={brand.appIcon}
-              showLoadingPlaceholder={false}
-              className="w-11 h-11 rounded-xl"
-            />
-            <span className="al-chip text-primary!">iOS</span>
+            <span className="al-neu-medallion-sm">
+              <Asset
+                asset={brand.appIcon}
+                showLoadingPlaceholder={false}
+                className="w-11 h-11 rounded-xl"
+              />
+            </span>
+            <span className="al-chip text-primary-light!">iOS</span>
           </div>
           <div className="space-y-1.5">
             <h3 className="text-xl font-bold tracking-tight">
               Native iOS app
             </h3>
-            <p className="text-sm text-base-content/70 leading-relaxed">
+            <p className="text-sm text-base-content/75 leading-relaxed">
               Built for touch, with live recording, AI summaries, and your atoms
               close at hand.
             </p>
@@ -46,12 +48,14 @@ export const PlatformsSection: React.FC<{ id?: string }> = ({
 
         <div className="al-surface al-surface-hover rounded-2xl p-6 sm:p-8 flex flex-col gap-5 transition-all duration-300 hover:-translate-y-1 al-reveal">
           <div className="flex items-center justify-between gap-3">
-            <Asset
-              asset={brand.appIcon}
-              showLoadingPlaceholder={false}
-              className="w-11 h-11 rounded-xl"
-            />
-            <span className="al-chip text-primary!">Android</span>
+            <span className="al-neu-medallion-sm">
+              <Asset
+                asset={brand.appIcon}
+                showLoadingPlaceholder={false}
+                className="w-11 h-11 rounded-xl"
+              />
+            </span>
+            <span className="al-chip text-primary-light!">Android</span>
           </div>
           <div className="space-y-1.5">
             <h3 className="text-xl font-bold tracking-tight">

@@ -47,7 +47,7 @@ export const MeetingFlow: React.FC = () => {
                   <div
                     className={`rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 al-reveal ${
                       step.highlighted
-                        ? "al-bento-a border border-glass-border"
+                        ? "al-bento-a"
                         : "al-surface al-surface-hover"
                     }`}
                   >
@@ -90,7 +90,7 @@ export const MeetingFlow: React.FC = () => {
               variant={ButtonVariants.PRIMARY}
               size={ComponentSizes.MD}
               onClick={openApp}
-              className="bg-primary! border-primary! text-primary-content! font-bold px-6! shadow-[0_6px_26px_rgba(var(--color-primary-rgb),0.25)] hover:bg-primary-dark! hover:border-primary-dark! hover:text-white!"
+              className="al-neu-btn-primary rounded-full! px-6!"
             >
               Try it on your next meeting
               <iconsLib.arrowRight className="w-4 h-4 ml-2" />

@@ -100,7 +100,7 @@ export const FeedbackSection: React.FC = () => {
             variant={ButtonVariants.PRIMARY}
             size={ComponentSizes.MD}
             onClick={handleGiveFeedbackClick}
-            className="rounded-full! bg-primary! border-primary! text-primary-content! font-bold hover:bg-primary-dark! hover:border-primary-dark! hover:text-white! shadow-[0_0_20px_rgba(var(--color-primary-rgb),0.28)]"
+            className="al-neu-btn-primary rounded-full! px-5!"
           >
             <iconsLib.feedback className="w-4 h-4" />
             <span>Write feedback</span>
@@ -150,7 +150,7 @@ export const FeedbackSection: React.FC = () => {
                       <span />
                     )}
 
-                    <span className="rounded-full bg-base-content/5 border border-glass-border px-2.5 py-0.5 text-[11px] font-medium text-base-content/65">
+                    <span className="al-neu-inset rounded-full px-2.5 py-0.5 text-[11px] font-medium text-base-content/70">
                       {formatCategoryLabel(item.category)}
                     </span>
                   </div>

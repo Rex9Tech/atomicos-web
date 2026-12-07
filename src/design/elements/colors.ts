@@ -135,31 +135,31 @@ export const atomicos = {
     glassHover: "rgba(34, 197, 94, 0.45)",
   },
 
-  // Night (Deep Forest) surfaces
+  // Night (Dark Slate-Clay Soft UI — exact parity with atomicos-mobile so dual neumo shadows read cleanly)
   night: {
-    background: "#08130D",
-    surface: "#10231A",
-    card: "#13261A",
-    border: "#23412E",
-    divider: "#193222",
+    background: "#2F3642",
+    surface: "#2B323D",
+    card: "#2F3642",
+    border: "#3E4756",
+    divider: "#384150",
     textPrimary: "#FFFFFF",
-    textSecondary: "#D7E8DC",
-    textMuted: "#98B5A0",
+    textSecondary: "#DCE4EE",
+    textMuted: "#9BA8B8",
   },
 
-  // Glassmorphism tokens in the AtomicOS palette
+  // Glassmorphism & Slate Soft-UI tokens in the AtomicOS palette
   glass: {
-    nav: "rgba(8, 19, 13, 0.82)",
-    card: "rgba(17, 37, 24, 0.42)",
-    cardHover: "rgba(22, 50, 34, 0.6)",
-    form: "rgba(13, 30, 20, 0.65)",
-    project: "rgba(12, 26, 17, 0.55)",
-    projectHover: "rgba(16, 35, 24, 0.75)",
-    border: "rgba(34, 197, 94, 0.22)",
-    borderHover: "rgba(34, 197, 94, 0.55)",
+    nav: "rgba(47, 54, 66, 0.88)",
+    card: "rgba(47, 54, 66, 0.78)",
+    cardHover: "rgba(55, 63, 77, 0.90)",
+    form: "rgba(43, 50, 61, 0.88)",
+    project: "rgba(38, 45, 56, 0.84)",
+    projectHover: "rgba(47, 54, 66, 0.94)",
+    border: "rgba(255, 255, 255, 0.08)",
+    borderHover: "rgba(34, 197, 94, 0.45)",
     tag: "rgba(34, 197, 94, 0.65)",
-    tagBg: "rgba(34, 197, 94, 0.08)",
-    tagBgHover: "rgba(34, 197, 94, 0.28)",
+    tagBg: "rgba(34, 197, 94, 0.10)",
+    tagBgHover: "rgba(34, 197, 94, 0.24)",
   },
 } as const;
 

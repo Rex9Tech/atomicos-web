@@ -57,12 +57,12 @@ async function fetchPublicSettings(): Promise<IPublicAppSettings> {
           feedback_reward_enabled:
             data.feedback_reward_enabled !== undefined
               ? Boolean(data.feedback_reward_enabled)
-              : true,
-          feedback_reward_credits: Number(data.feedback_reward_credits ?? 50),
+              : false,
+          feedback_reward_credits: Number(data.feedback_reward_credits ?? 0),
           configured_feedback_reward_credits: Number(
             data.configured_feedback_reward_credits ??
               data.feedback_reward_credits ??
-              50,
+              0,
           ),
           ios_store_url: data.ios_store_url || null,
           android_store_url: data.android_store_url || PLAY_STORE_URL || null,

@@ -74,9 +74,9 @@ export const FeatureBento: React.FC<{ id?: string }> = ({ id = "Features" }) => 
           return (
             <div
               key={cell.id}
-              className={`relative overflow-hidden rounded-2xl p-6 sm:p-7 flex flex-col gap-3.5 transition-all duration-300 hover:-translate-y-1 hover:border-glass-border-hover ${
+              className={`relative overflow-hidden rounded-2xl p-6 sm:p-7 flex flex-col gap-3.5 transition-all duration-300 hover:-translate-y-1 ${
                 cell.variant === "gradient"
-                  ? "al-bento-a border border-glass-border"
+                  ? "al-bento-a"
                   : "al-surface al-surface-hover"
               } ${cell.className} al-reveal`}
             >
@@ -98,7 +98,7 @@ export const FeatureBento: React.FC<{ id?: string }> = ({ id = "Features" }) => 
                   ].map((format) => (
                     <span
                       key={format.label}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-glass-border bg-glass-card px-3 py-1 text-[11px] font-semibold text-base-content/80"
+                      className="al-neu-inset inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold text-base-content/85"
                     >
                       <format.icon className="w-3.5 h-3.5 text-primary" />
                       {format.label}
@@ -112,7 +112,7 @@ export const FeatureBento: React.FC<{ id?: string }> = ({ id = "Features" }) => 
                   {cell.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-glass-border bg-glass-card px-3 py-1 text-[11px] font-medium text-base-content/75"
+                      className="al-neu-inset rounded-full px-3 py-1 text-[11px] font-medium text-base-content/80"
                     >
                       {tag}
                     </span>

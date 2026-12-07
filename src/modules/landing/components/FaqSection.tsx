@@ -47,7 +47,7 @@ export const GENERAL_FAQS: IFaqItem[] = [
   {
     question: "How do credits work?",
     answer:
-      "AI actions spend credits. New accounts start with free credits, and you can top up with the wallets you already use, including KBZPay, WavePay, AyaPay, and MMQR.",
+      "AI actions spend credits metered from real token and audio usage. New accounts start with free credits (configured live by AtomicOS), and monthly or yearly subscriptions unlock full capacity via Stripe (USD), App Store, Google Play, and MMQR wallets (KBZPay, WavePay, AyaPay).",
   },
   {
     question: "Is my data safe?",

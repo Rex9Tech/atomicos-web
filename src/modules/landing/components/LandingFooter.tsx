@@ -31,11 +31,13 @@ export const LandingFooter: React.FC<ILandingFooterProps> = ({
         {/* Brand */}
         <div className="flex flex-col items-center gap-3">
           <div className="flex items-center gap-2.5">
-            <Asset
-              asset={brand.appIcon}
-              showLoadingPlaceholder={false}
-              className="h-8 w-8 rounded-[9px]"
-            />
+            <span className="al-neu-medallion-sm">
+              <Asset
+                asset={brand.appIcon}
+                showLoadingPlaceholder={false}
+                className="h-8 w-8 rounded-[9px]"
+              />
+            </span>
             <span className="font-primary text-lg font-bold tracking-tight">
               Atomic<span className="text-primary font-extrabold">OS</span>
             </span>

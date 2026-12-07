@@ -96,7 +96,7 @@ export const SupportCta: React.FC<{ id?: string }> = ({ id = "Support" }) => {
 
   return (
     <section id={id} className="py-12 sm:py-16 scroll-mt-24">
-      <div className="al-bento-a border border-glass-border rounded-3xl px-6 py-12 sm:px-10 sm:py-16 text-center space-y-6 al-reveal">
+      <div className="al-bento-a rounded-3xl px-6 py-12 sm:px-10 sm:py-16 text-center space-y-6 al-reveal">
         <div className="space-y-3 max-w-2xl mx-auto">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
             Share Your Atomic
@@ -127,7 +127,7 @@ export const SupportCta: React.FC<{ id?: string }> = ({ id = "Support" }) => {
                 variant={ButtonVariants.TERTIARY}
                 size={ComponentSizes.SM}
                 onClick={() => setSuccessMessage("")}
-                className="rounded-full! bg-glass-card! border! border-glass-border! font-semibold px-5!"
+                className="al-neu-btn-clay rounded-full! px-5!"
               >
                 Send another feedback
               </Button>
@@ -139,7 +139,7 @@ export const SupportCta: React.FC<{ id?: string }> = ({ id = "Support" }) => {
             className="max-w-xl mx-auto space-y-5 pt-1 text-left"
           >
             {/* Experience Rating (1–10) */}
-            <div className="rounded-2xl border border-glass-border bg-base-100/40 px-4 py-4">
+            <div className="al-neu-inset rounded-2xl px-4 py-4">
               <RatingSlider
                 value={rating}
                 onChange={setRating}
@@ -157,7 +157,7 @@ export const SupportCta: React.FC<{ id?: string }> = ({ id = "Support" }) => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your AtomicOS account email"
-                className="w-full rounded-xl border border-glass-border bg-base-100/60 px-4 py-3.5 text-sm sm:text-base text-base-content placeholder:text-base-content/45 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25 transition-all"
+                className="al-neu-inset w-full rounded-xl px-4 py-3.5 text-sm sm:text-base text-base-content placeholder:text-base-content/45 focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all"
               />
             </div>
 
@@ -169,7 +169,7 @@ export const SupportCta: React.FC<{ id?: string }> = ({ id = "Support" }) => {
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 placeholder="Share your experience with AtomicOS..."
-                className="w-full rounded-xl border border-glass-border bg-base-100/60 px-4 py-3.5 text-sm sm:text-base text-base-content placeholder:text-base-content/45 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25 transition-all resize-y"
+                className="al-neu-inset w-full rounded-xl px-4 py-3.5 text-sm sm:text-base text-base-content placeholder:text-base-content/45 focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all resize-y"
               />
             </div>
 
@@ -186,7 +186,7 @@ export const SupportCta: React.FC<{ id?: string }> = ({ id = "Support" }) => {
                 variant={ButtonVariants.PRIMARY}
                 size={ComponentSizes.LG}
                 disabled={submitting}
-                className="w-full sm:w-auto rounded-full! bg-primary! border-primary! text-primary-content! font-bold px-8! shadow-[0_6px_30px_rgba(var(--color-primary-rgb),0.32)] hover:bg-primary-dark! hover:border-primary-dark! hover:text-white!"
+                className="al-neu-btn-primary w-full sm:w-auto rounded-full! px-8!"
               >
                 {submitting ? "Submitting..." : "Submit Feedback"}
                 {!submitting && <iconsLib.arrowRight className="w-4 h-4 ml-2" />}

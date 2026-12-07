@@ -36,7 +36,7 @@ export const NeuralBackdrop: React.FC = () => {
       <svg
         viewBox="0 0 1440 900"
         preserveAspectRatio="xMidYMin slice"
-        className="w-full h-full text-primary opacity-35"
+        className="w-full h-full text-primary opacity-45"
         fill="none"
       >
         <defs>
