@@ -4,6 +4,7 @@ export * from "./AdminSubscriptionsPage";
 export * from "./AdminSubscriptionDetailPage";
 export * from "./AdminCouponsPage";
 export * from "./AdminCouponCreatePage";
+export * from "./AdminCouponEditPage";
 export * from "./AdminCouponDetailPage";
 export * from "./AdminUserCouponsPage";
 export * from "./AdminCreditsPage";

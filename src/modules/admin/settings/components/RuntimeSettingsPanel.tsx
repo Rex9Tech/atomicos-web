@@ -398,6 +398,39 @@ export const RuntimeSettingsPanel: React.FC = () => {
     );
   };
 
+  const renderFilterChip = (
+    key: string,
+    label: string,
+    count: number,
+    isActive: boolean,
+    onClick: () => void,
+  ) => (
+    <Button
+      key={key}
+      type={ButtonTypes.BUTTON}
+      variant={ButtonVariants.TERTIARY}
+      size={ComponentSizes.SM}
+      aria-pressed={isActive}
+      className={
+        isActive
+          ? "gap-2 rounded-full border border-primary/50 bg-primary/15 px-3 py-1.5 font-semibold text-primary hover:bg-primary/20"
+          : "gap-2 rounded-full border border-glass-border bg-base-200/40 px-3 py-1.5 font-medium text-base-content/75 hover:border-glass-border-hover hover:bg-base-200/80 hover:text-base-content"
+      }
+      onClick={onClick}
+    >
+      <span>{label}</span>
+      <span
+        className={
+          isActive
+            ? "rounded-full bg-primary/20 px-1.5 py-0.5 text-caption leading-none font-semibold text-primary tabular-nums"
+            : "rounded-full bg-base-content/10 px-1.5 py-0.5 text-caption leading-none font-medium text-base-content/60 tabular-nums"
+        }
+      >
+        {count}
+      </span>
+    </Button>
+  );
+
   return (
     <div className="space-y-6">
       {!canUpdate && (
@@ -431,8 +464,9 @@ export const RuntimeSettingsPanel: React.FC = () => {
             )}
             <Button
               type={ButtonTypes.BUTTON}
-              variant={ButtonVariants.SECONDARY}
+              variant={ButtonVariants.TERTIARY}
               size={ComponentSizes.SM}
+              className="gap-2 rounded-xl border border-glass-border bg-base-200/40 text-base-content hover:border-glass-border-hover hover:bg-base-200/80"
               onClick={() => void loadSettings()}
               isLoading={isLoading}
             >
@@ -441,54 +475,42 @@ export const RuntimeSettingsPanel: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-2">
-          <Button
-            type={ButtonTypes.BUTTON}
-            variant={
-              activeCategory === SETTING_CATEGORIES.ALL && !customizedOnly
-                ? ButtonVariants.PRIMARY
-                : ButtonVariants.SECONDARY
-            }
-            size={ComponentSizes.SM}
-            onClick={() => {
+        <div className="flex flex-wrap items-center gap-2">
+          {renderFilterChip(
+            SETTING_CATEGORIES.ALL,
+            t(AppLocales.Admin.Settings.Runtime.AllCategories),
+            settings.length,
+            activeCategory === SETTING_CATEGORIES.ALL && !customizedOnly,
+            () => {
               setActiveCategory(SETTING_CATEGORIES.ALL);
               setCustomizedOnly(false);
-            }}
-          >
-            <span>{t(AppLocales.Admin.Settings.Runtime.AllCategories)}</span>
-            <span className="text-caption opacity-75">{settings.length}</span>
-          </Button>
+            },
+          )}
 
-          <Button
-            type={ButtonTypes.BUTTON}
-            variant={
-              customizedOnly ? ButtonVariants.PRIMARY : ButtonVariants.SECONDARY
-            }
-            size={ComponentSizes.SM}
-            onClick={() => setCustomizedOnly((prev) => !prev)}
-          >
-            <span>{t(AppLocales.Admin.Settings.Runtime.CustomizedOnly)}</span>
-            <span className="text-caption opacity-75">{customizedCount}</span>
-          </Button>
+          {renderFilterChip(
+            "customized",
+            t(AppLocales.Admin.Settings.Runtime.CustomizedOnly),
+            customizedCount,
+            customizedOnly,
+            () => setCustomizedOnly((prev) => !prev),
+          )}
 
-          {orderedCategories.map((category) => (
-            <Button
-              key={category}
-              type={ButtonTypes.BUTTON}
-              variant={
-                activeCategory === category
-                  ? ButtonVariants.PRIMARY
-                  : ButtonVariants.SECONDARY
-              }
-              size={ComponentSizes.SM}
-              onClick={() => setActiveCategory(category)}
-            >
-              <span>{resolveCategoryLabel(category)}</span>
-              <span className="text-caption opacity-75">
-                {categoryCounts[category] ?? 0}
-              </span>
-            </Button>
-          ))}
+          {orderedCategories.length > 0 && (
+            <span
+              aria-hidden="true"
+              className="mx-0.5 hidden h-5 w-px self-center bg-glass-border sm:block"
+            />
+          )}
+
+          {orderedCategories.map((category) =>
+            renderFilterChip(
+              category,
+              resolveCategoryLabel(category),
+              categoryCounts[category] ?? 0,
+              activeCategory === category,
+              () => setActiveCategory(category),
+            ),
+          )}
         </div>
       </div>
 
