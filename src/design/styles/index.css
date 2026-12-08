@@ -132,3 +132,124 @@ label.opacity-50,
   border-color: var(--color-primary) !important;
 }
 
+/* ==========================================================================
+   AtomicOS Neumorphic Tracks, Progress Fills, Pills & Range Sliders
+   ========================================================================== */
+
+.neu-track {
+  background: var(--color-base-200);
+  box-shadow:
+    inset 3px 3px 6px rgba(0, 0, 0, 0.52),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="light"] .neu-track {
+  box-shadow:
+    inset 2px 2px 5px rgba(15, 23, 42, 0.14),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.78);
+}
+
+.neu-fill-primary {
+  background: linear-gradient(
+    90deg,
+    var(--color-primary-dark) 0%,
+    var(--color-primary) 55%,
+    var(--color-primary-light) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 0 10px rgba(var(--color-primary-rgb), 0.35);
+}
+
+.neu-fill-segment {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.neu-pill {
+  background: var(--color-base-100);
+  border: 1px solid rgba(var(--color-primary-rgb), 0.28);
+  box-shadow:
+    -3px -3px 7px rgba(255, 255, 255, 0.065),
+    3px 4px 9px rgba(0, 0, 0, 0.48),
+    0 0 12px rgba(var(--color-primary-rgb), 0.12);
+}
+
+[data-theme="light"] .neu-pill {
+  box-shadow:
+    -3px -3px 7px rgba(255, 255, 255, 0.85),
+    3px 4px 9px rgba(15, 23, 42, 0.12);
+}
+
+.neu-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.neu-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.neu-range:focus-visible {
+  outline: none;
+}
+
+.neu-range::-webkit-slider-runnable-track {
+  height: 10px;
+  background: transparent;
+}
+
+.neu-range::-moz-range-track {
+  height: 10px;
+  background: transparent;
+}
+
+.neu-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -6px;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.42);
+  background: linear-gradient(145deg, var(--color-primary-light) 0%, var(--color-primary) 52%, var(--color-primary-dark) 100%);
+  box-shadow:
+    -2px -2px 5px rgba(255, 255, 255, 0.18),
+    3px 4px 8px rgba(0, 0, 0, 0.55),
+    0 0 12px rgba(var(--color-primary-rgb), 0.4);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.neu-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.42);
+  background: linear-gradient(145deg, var(--color-primary-light) 0%, var(--color-primary) 52%, var(--color-primary-dark) 100%);
+  box-shadow:
+    -2px -2px 5px rgba(255, 255, 255, 0.18),
+    3px 4px 8px rgba(0, 0, 0, 0.55),
+    0 0 12px rgba(var(--color-primary-rgb), 0.4);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.neu-range:hover:not(:disabled)::-webkit-slider-thumb {
+  transform: scale(1.08);
+  box-shadow:
+    -2px -2px 6px rgba(255, 255, 255, 0.24),
+    4px 5px 10px rgba(0, 0, 0, 0.62),
+    0 0 16px rgba(var(--color-primary-rgb), 0.55);
+}
+
+.neu-range:hover:not(:disabled)::-moz-range-thumb {
+  transform: scale(1.08);
+}
+
+.neu-range:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 4px rgba(var(--color-primary-rgb), 0.28),
+    3px 4px 8px rgba(0, 0, 0, 0.55);
+}
+

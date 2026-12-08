@@ -30,35 +30,46 @@ export const RatingSlider: React.FC<IRatingSliderProps> = ({
   disabled = false,
 }) => {
   const sentiment = getSentiment(value);
+  const span = max - min;
+  const percent = span > 0 ? Math.min(100, Math.max(0, ((value - min) / span) * 100)) : 0;
 
   return (
-    <div className={cn("flex flex-col gap-2 w-full", className)}>
-      <div className="flex justify-between items-center">
+    <div className={cn("flex flex-col gap-2.5 w-full", className)}>
+      <div className="flex justify-between items-center gap-3">
         {label && (
           <span className="text-sm font-medium text-base-content/80">
             {label}
           </span>
         )}
-        <div className="badge badge-primary badge-outline gap-1 py-3 px-3 font-medium text-xs">
+        <div className="neu-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-base-content shrink-0">
           <span>{sentiment.emoji}</span>
-          <span className="font-bold">
+          <span className="font-bold text-primary">
             {value} / {max}
           </span>
           <span className="opacity-80">({sentiment.text})</span>
         </div>
       </div>
 
-      <div className="w-full">
-        <input
-          type="range"
-          min={min}
-          max={max}
-          value={value}
-          step={1}
-          onChange={(e) => onChange(Number(e.target.value))}
-          disabled={disabled}
-          className="range range-primary text-primary range-xs w-full"
-        />
+      <div className="w-full pt-1">
+        <div className="relative flex h-6 items-center">
+          <div className="neu-track h-2.5 w-full overflow-hidden rounded-full">
+            <div
+              className="neu-fill-primary h-full rounded-full transition-all duration-150 ease-out"
+              style={{ width: `${percent}%` }}
+            />
+          </div>
+          <input
+            type="range"
+            min={min}
+            max={max}
+            value={value}
+            step={1}
+            onChange={(e) => onChange(Number(e.target.value))}
+            disabled={disabled}
+            aria-label={label || "Rating"}
+            className="neu-range absolute inset-0 h-full w-full"
+          />
+        </div>
         <div className="flex justify-between text-xs px-1 mt-1 text-base-content/50 font-mono">
           <span>{min} (Low)</span>
           <span>5</span>

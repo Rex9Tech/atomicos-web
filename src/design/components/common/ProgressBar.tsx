@@ -29,10 +29,10 @@ const SIZE_CLASSES: Record<ProgressBarSize, string> = {
 } as const;
 
 const VARIANT_CLASSES: Record<ProgressBarVariant, string> = {
-  [ProgressBarVariants.PRIMARY]: "bg-primary",
-  [ProgressBarVariants.SUCCESS]: "bg-success",
-  [ProgressBarVariants.WARNING]: "bg-warning",
-  [ProgressBarVariants.ERROR]: "bg-error",
+  [ProgressBarVariants.PRIMARY]: "neu-fill-primary",
+  [ProgressBarVariants.SUCCESS]: "bg-success neu-fill-segment",
+  [ProgressBarVariants.WARNING]: "bg-warning neu-fill-segment",
+  [ProgressBarVariants.ERROR]: "bg-error neu-fill-segment",
 } as const;
 
 export const ProgressBar: React.FC<IProgressBarProps> = ({
@@ -61,7 +61,7 @@ export const ProgressBar: React.FC<IProgressBarProps> = ({
       )}
       <div
         className={cn(
-          "w-full overflow-hidden rounded-full bg-base-200",
+          "neu-track w-full overflow-hidden rounded-full",
           SIZE_CLASSES[size],
         )}
         role="progressbar"

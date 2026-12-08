@@ -24,13 +24,13 @@ export const SegmentedProgressBar: React.FC<ISegmentedProgressBarProps> = ({
     <div
       role="img"
       aria-label={ariaLabel}
-      className={cn("flex h-2 w-full overflow-hidden rounded-full bg-base-200", className)}
+      className={cn("neu-track flex h-2.5 w-full overflow-hidden rounded-full", className)}
     >
       {items.map((item) => (
         <div
           key={item.label}
           title={`${item.label}: ${total > 0 ? ((item.value / total) * 100).toFixed(1) : 0}%`}
-          className={cn("h-full transition-all duration-300", item.className)}
+          className={cn("neu-fill-segment h-full transition-all duration-300", item.className)}
           style={{ width: `${total > 0 ? (item.value / total) * 100 : 0}%` }}
         />
       ))}
