@@ -2067,5 +2067,22 @@
     "mark_read_success": "Marked as read",
     "open_link": "Open link",
     "read_more": "Read more"
+  },
+  "shared_atom": {
+    "badge": "Shared Note",
+    "try_cta": "Try AtomicOS",
+    "loading": "Loading shared note...",
+    "not_found_title": "Note link unavailable",
+    "not_found_desc": "This shared note may have been revoked or does not exist anymore.",
+    "back_home": "Back to AtomicOS",
+    "summary_title": "Summary",
+    "action_items_title": "Action Items & Follow-Ups",
+    "topics_title": "Topics",
+    "duration_minutes": "{{count}} min",
+    "footer_title": "Captured with AtomicOS",
+    "footer_subtitle": "Turn meetings, voice memos, and quick notes into structured action.",
+    "no_summary": "No summary content attached to this shared note yet.",
+    "copy_notes": "Copy notes",
+    "notes_copied": "Notes copied to clipboard"
   }
 }

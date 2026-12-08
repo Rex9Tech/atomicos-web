@@ -29,6 +29,7 @@ class AppRoutes {
       ANAPANA: "/anapana",
       PRIVACY_POLICY: "/privacy",
       TERMS_AND_CONDITIONS: "/terms",
+      SHARED_ATOM: "/shared/:token",
       ROOT: "/",
     },
 
@@ -142,6 +143,9 @@ class AppRoutes {
 
       // Public app settings (free credits promotion, store links)
       PUBLIC_SETTINGS: AppRoutes.api("/settings/public"), // GET
+
+      // Public read-only shared atom snapshot
+      SHARED_ATOM_DETAIL: AppRoutes.api("/shared-atoms/:token"), // GET
     },
 
     protected: {

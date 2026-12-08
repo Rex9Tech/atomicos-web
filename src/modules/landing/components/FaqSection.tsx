@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { iconsLib } from "../../../assets";
+import { Button, ButtonTypes, ButtonVariants } from "../../../design";
 
 export interface IFaqItem {
   question: string;
@@ -101,13 +102,15 @@ export const FaqSection: React.FC<IFaqSectionProps> = ({
             key={i}
             className="al-surface al-surface-hover rounded-2xl overflow-hidden transition-all duration-300"
           >
-            <button
-              type="button"
+            <Button
+              type={ButtonTypes.BUTTON}
+              variant={ButtonVariants.TERTIARY}
+              fullWidth
               onClick={() => setActiveFaq(activeFaq === i ? null : i)}
-              className="w-full py-4 px-6 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base hover:text-primary-light transition-colors cursor-pointer"
+              className="w-full! justify-between! border-0! bg-transparent! py-4! px-6! text-left! font-semibold! text-sm! sm:text-base! hover:text-primary-light!"
               aria-expanded={activeFaq === i}
             >
-              <span>{faq.question}</span>
+              <span className="flex-1 text-left">{faq.question}</span>
               <iconsLib.chevronDown
                 className={`w-5 h-5 shrink-0 transition-transform duration-300 ${
                   activeFaq === i
@@ -115,7 +118,7 @@ export const FaqSection: React.FC<IFaqSectionProps> = ({
                     : "text-base-content/50"
                 }`}
               />
-            </button>
+            </Button>
             {activeFaq === i && (
               <div className="px-6 pb-5 pt-1 text-sm text-base-content/80 leading-relaxed border-t border-glass-border/40 font-primary">
                 {faq.answer}

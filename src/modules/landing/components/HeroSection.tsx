@@ -114,9 +114,9 @@ const ProductShowcase: React.FC = () => {
             </div>
 
             <div className="rounded-xl bg-primary/10 px-3.5 py-2.5 flex items-start gap-2.5">
-              <img
-                src={brand.atomAvatar.src}
-                alt={brand.atomAvatar.alt}
+              <Asset
+                asset={brand.atomAvatar}
+                showLoadingPlaceholder={false}
                 width={32}
                 height={32}
                 decoding="async"

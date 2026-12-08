@@ -9,7 +9,6 @@ interface IPlanTier {
   id: string;
   name: string;
   priceUsd: string;
-  originalPriceUsd?: string;
   savingsBadge?: string;
   periodSuffix: string;
   credits: string;
@@ -41,7 +40,6 @@ const SUBSCRIPTION_PLANS: IPlanTier[] = [
     id: "year",
     name: "Year",
     priceUsd: "$240",
-    originalPriceUsd: "$300",
     savingsBadge: "Save $60 · 20% off",
     periodSuffix: "/year",
     credits: "5,760 Credits every year (480/mo)",
@@ -115,11 +113,6 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
           <span className="text-sm text-base-content/60">
             {plan.periodSuffix}
           </span>
-          {plan.originalPriceUsd && (
-            <span className="text-lg font-bold text-base-content/40 line-through decoration-2 ml-1">
-              {plan.originalPriceUsd}
-            </span>
-          )}
         </div>
         <div className="text-sm font-bold text-primary">{plan.credits}</div>
         <div className="text-xs text-base-content/65">{plan.minutes}</div>
@@ -153,6 +146,9 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
             : `Get ${plan.name}`}
           <iconsLib.arrowRight className="w-4 h-4 ml-2" />
         </Button>
+        <p className="mt-2.5 text-center text-[11px] text-base-content/55">
+          Subscribe inside the iOS or Android app
+        </p>
       </div>
     </div>
   );

@@ -7,6 +7,11 @@ import {
   TextArea,
   Button,
 } from "../../../design/components";
+import {
+  ButtonSizes,
+  ButtonTypes,
+  ButtonVariants,
+} from "../../../design/constants";
 import { useToast, useLoading } from "../../../contexts";
 import FeedbackController from "../feedback.controller";
 import { FEEDBACK_RATINGS } from "../constants";
@@ -86,17 +91,18 @@ export const FeedbackDialog: React.FC<IFeedbackDialogProps> = ({
 
         <div className="flex justify-end gap-2 pt-2">
           <Button
-            variant="tertiary"
-            size="sm"
+            type={ButtonTypes.BUTTON}
+            variant={ButtonVariants.TERTIARY}
+            size={ButtonSizes.SM}
             onClick={onClose}
             disabled={isLoading}
           >
             {t(AppLocales.Common.Cancel)}
           </Button>
           <Button
-            type="submit"
-            variant="primary"
-            size="sm"
+            type={ButtonTypes.SUBMIT}
+            variant={ButtonVariants.PRIMARY}
+            size={ButtonSizes.SM}
             isLoading={isLoading}
             disabled={isLoading || !content.trim()}
           >

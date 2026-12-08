@@ -25,6 +25,12 @@ import quoteIcon from "./icons/quote.svg";
 // AtomicOS Brand Assets (mirrored from the AtomicOS mobile app)
 import atomicosAppIcon from "./brand/atomicos-app-icon.png";
 import atomicosMark from "./brand/atomicos-mark.png";
+import atomMascotHero from "./brand/atom-mascot-hero.webp";
+import atomAvatar from "./brand/atom-avatar.webp";
+import atomMomentMeeting from "./brand/atom-moment-meeting.webp";
+import atomMomentSummarize from "./brand/atom-moment-summarize.webp";
+import atomMomentConnect from "./brand/atom-moment-connect.webp";
+import atomMomentDecide from "./brand/atom-moment-decide.webp";
 
 // Icons (Library components - Heroicons, Lucide, etc.)
 import {
@@ -133,6 +139,36 @@ export const brand = {
     src: atomicosMark,
     alt: "AtomicOS mark",
     title: "AtomicOS",
+  },
+  atomMascotHero: {
+    src: atomMascotHero,
+    alt: "Atom, your AtomicOS AI meeting and knowledge companion",
+    title: "Atom",
+  },
+  atomAvatar: {
+    src: atomAvatar,
+    alt: "Atom companion avatar",
+    title: "Atom",
+  },
+  atomMomentMeeting: {
+    src: atomMomentMeeting,
+    alt: "Atom capturing live meeting audio",
+    title: "Meeting",
+  },
+  atomMomentSummarize: {
+    src: atomMomentSummarize,
+    alt: "Atom turning talks into clear notes",
+    title: "Summarize",
+  },
+  atomMomentConnect: {
+    src: atomMomentConnect,
+    alt: "Atom linking ideas across notes",
+    title: "Connect",
+  },
+  atomMomentDecide: {
+    src: atomMomentDecide,
+    alt: "Atom turning insights into action",
+    title: "Decide",
   },
 } as const;
 

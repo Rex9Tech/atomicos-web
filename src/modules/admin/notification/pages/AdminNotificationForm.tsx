@@ -27,7 +27,7 @@ import {
   Toggle,
 } from "../../components";
 import { Button } from "../../../../design";
-import { ButtonVariants } from "../../../../design/constants";
+import { ButtonTypes, ButtonVariants } from "../../../../design/constants";
 import { ADMIN_ACTIONS } from "../../constants";
 
 export interface IAdminNotificationFormProps {
@@ -526,7 +526,7 @@ export const AdminNotificationForm: React.FC<IAdminNotificationFormProps> = ({
           {/* Channel Tabs */}
           <div className="flex gap-2 border-b border-base-200 pb-2">
             <Button
-              type="button"
+              type={ButtonTypes.BUTTON}
               variant={ButtonVariants.TERTIARY}
               onClick={() => setActiveChannelTab(NOTIFICATION_CHANNELS.IN_APP)}
               className={`flex items-center gap-1.5 px-3 py-1.5 text-body-s font-semibold rounded-lg transition-colors ${
@@ -539,7 +539,7 @@ export const AdminNotificationForm: React.FC<IAdminNotificationFormProps> = ({
               {t(AppLocales.Admin.Notifications.Templates.Dialog.InAppTab)}
             </Button>
             <Button
-              type="button"
+              type={ButtonTypes.BUTTON}
               variant={ButtonVariants.TERTIARY}
               onClick={() => setActiveChannelTab(NOTIFICATION_CHANNELS.PUSH)}
               className={`flex items-center gap-1.5 px-3 py-1.5 text-body-s font-semibold rounded-lg transition-colors ${
@@ -552,7 +552,7 @@ export const AdminNotificationForm: React.FC<IAdminNotificationFormProps> = ({
               {t(AppLocales.Admin.Notifications.Templates.Dialog.PushTab)}
             </Button>
             <Button
-              type="button"
+              type={ButtonTypes.BUTTON}
               variant={ButtonVariants.TERTIARY}
               onClick={() => setActiveChannelTab(NOTIFICATION_CHANNELS.EMAIL)}
               className={`flex items-center gap-1.5 px-3 py-1.5 text-body-s font-semibold rounded-lg transition-colors ${
