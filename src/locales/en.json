@@ -159,6 +159,12 @@
     }
   },
   "auth": {
+    "signed_in_notice": {
+      "title": "Already Signed In",
+      "description": "You are currently signed in as {{account}}. Sign out to switch to an administrator account.",
+      "switch_account": "Sign Out & Switch Account",
+      "back_home": "Back to Home"
+    },
     "sign_out": "Sign Out",
     "shared": {
       "email_label": "Email",

@@ -31,4 +31,16 @@ describe("AppRoutes", () => {
       expect(AppRoutes.isAuthEndpoint(undefined)).toBe(false);
     });
   });
+
+  describe("client routes", () => {
+    it("normalizes admin.HOME without a trailing slash", () => {
+      expect(AppRoutes.client.protected.admin.HOME).toBe("/admin");
+    });
+
+    it("preserves query params in buildDialogUrl", () => {
+      expect(
+        AppRoutes.buildDialogUrl("initial", { email: "admin@atomicos.io" }),
+      ).toBe("/?dialog=auth&step=initial&email=admin%40atomicos.io");
+    });
+  });
 });

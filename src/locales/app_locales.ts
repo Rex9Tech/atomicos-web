@@ -128,6 +128,12 @@ export const AppLocales = {
       SendResetLink: "auth.forgot_passcode.actions.send_reset_link",
       BackToSignIn: "auth.forgot_passcode.links.back_to_signin",
     },
+    SignedInNotice: {
+      Title: "auth.signed_in_notice.title",
+      Description: "auth.signed_in_notice.description",
+      SwitchAccount: "auth.signed_in_notice.switch_account",
+      BackHome: "auth.signed_in_notice.back_home",
+    },
     SignOut: "auth.sign_out",
   },
   Admin: {

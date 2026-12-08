@@ -141,17 +141,6 @@ export const AdminSettingsPage: React.FC = () => {
               type={ButtonTypes.BUTTON}
               variant={ButtonVariants.SECONDARY}
               size={ComponentSizes.MD}
-              className="gap-2 rounded-xl border border-glass-border bg-glass-card text-base-content hover:border-glass-border-hover hover:bg-glass-card-hover"
-              onClick={() => navigate(AppRoutes.client.protected.PROFILE)}
-            >
-              <iconsLib.pencilSquare className="h-4 w-4 shrink-0" />
-              <span>{t(AppLocales.Admin.Settings.EditProfile)}</span>
-            </Button>
-
-            <Button
-              type={ButtonTypes.BUTTON}
-              variant={ButtonVariants.SECONDARY}
-              size={ComponentSizes.MD}
               className="gap-2 rounded-xl border border-error/30 bg-error/10 text-error hover:border-error/50 hover:bg-error/20"
               onClick={() => navigate(AppRoutes.client.protected.SIGN_OUT)}
             >

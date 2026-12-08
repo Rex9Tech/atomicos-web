@@ -74,25 +74,41 @@ export const AuthDialog: React.FC = () => {
     const hasSensitiveParams = SENSITIVE_AUTH_QUERY_KEYS.some((key) =>
       searchParams.has(key),
     );
+    const hasAuthDialog =
+      searchParams.get(DialogParams.DIALOG) === DialogParams.AUTH;
+    const hasAuthParams =
+      isAuthenticated &&
+      AUTH_QUERY_KEYS.some((key) =>
+        key === DialogParams.DIALOG ? hasAuthDialog : searchParams.has(key),
+      );
 
-    if (!isAuthenticated && !hasSensitiveParams) return;
+    if (!hasSensitiveParams && !hasAuthParams) return;
 
     const params = new URLSearchParams(searchParams);
     const keysToDelete = isAuthenticated
       ? AUTH_QUERY_KEYS
       : SENSITIVE_AUTH_QUERY_KEYS;
 
-    keysToDelete.forEach((key) => params.delete(key));
+    keysToDelete.forEach((key) => {
+      if (key === DialogParams.DIALOG && !hasAuthDialog) return;
+      params.delete(key);
+    });
 
-    setPassword("");
-    setConfirmPassword("");
     setSearchParams(params, { replace: true });
+    queueMicrotask(() => {
+      setPassword("");
+      setConfirmPassword("");
+    });
   }, [isAuthenticated, searchParams, setSearchParams]);
 
   const handleClose = () => {
     AtomService.remove(StorageKeys.CONTINUE_URL);
     const params = new URLSearchParams(searchParams);
-    AUTH_QUERY_KEYS.forEach((key) => params.delete(key));
+    const hasAuthDialog = params.get(DialogParams.DIALOG) === DialogParams.AUTH;
+    AUTH_QUERY_KEYS.forEach((key) => {
+      if (key === DialogParams.DIALOG && !hasAuthDialog) return;
+      params.delete(key);
+    });
     setSearchParams(params, { replace: true });
     setPassword("");
     setConfirmPassword("");

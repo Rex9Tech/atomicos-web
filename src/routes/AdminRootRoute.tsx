@@ -49,7 +49,11 @@ export const AdminRootRoute: React.FC<TAdminRootRouteProps> = ({
   }
 
   const normalizedPath = location.pathname.replace(/\/+$/, "");
-  if (normalizedPath === AppRoutes.client.protected.admin.HOME) {
+  const normalizedAdminHome = AppRoutes.client.protected.admin.HOME.replace(
+    /\/+$/,
+    "",
+  );
+  if (normalizedPath === normalizedAdminHome) {
     const entry = ADMIN_NAV_ITEMS.find((item) =>
       item.superAdminOnly
         ? isSuperAdmin
