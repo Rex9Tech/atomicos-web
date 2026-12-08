@@ -6,15 +6,26 @@ import { colors } from "./colors";
  * Sourced directly from colors.ts
  */
 
+export const themeShadows = {
+  day: {
+    glassCard: `0 4px 16px ${colors.shadow.slateSm}, 0 1px 3px ${colors.shadow.slateXs}`,
+    glassHover: `0 8px 24px ${colors.shadow.glassDayHover}, 0 2px 6px ${colors.shadow.slateSm}`,
+  },
+  night: {
+    glassCard: `0 6px 30px ${colors.shadow.glassNightCard}`,
+    glassHover: `0 8px 32px ${colors.shadow.glassNightHover}`,
+  },
+} as const;
+
 export const shadows = {
-  xs: `0px 1px 3px ${colors.shadows.blackXs}`,
-  sm: `0px 2px 6px ${colors.shadows.blackSm}`,
-  md: `0px 4px 12px ${colors.shadows.blackMd}`,
+  xs: `0px 1px 3px ${colors.shadow.blackXs}`,
+  sm: `0px 2px 6px ${colors.shadow.blackSm}`,
+  md: `0px 4px 12px ${colors.shadow.blackMd}`,
   glow: `0px 0px 20px var(--color-shadow-glow)`,
   neon: `0 0 8px var(--color-primary), 0 0 25px var(--color-primary-dark)`,
   "neon-lg": `0 0 8px var(--color-primary), 0 0 25px var(--color-primary-dark), 0 0 50px var(--color-glow-outer)`,
-  "glass-card": `0 6px 30px var(--color-shadow-glass-card)`,
-  "glass-hover": `0 8px 32px var(--color-shadow-glass-hover)`,
+  "glass-card": "var(--shadow-glass-card)",
+  "glass-hover": "var(--shadow-glass-hover)",
 } as const;
 
 export const dropShadows = {

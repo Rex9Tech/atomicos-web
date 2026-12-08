@@ -1,29 +1,19 @@
 // src/design/elements/colors.ts
 
 export const colors = {
-  // Brand (Rex9 Neon Scarlet Red Palette - More Red, Less Pink)
-  primary: "#FF2238",
-  primaryLight: "#FF5263",
-  primaryDark: "#CC1125",
-  secondary: "#FF4D2E",
-  accent: "#FF0D2D",
+  // AtomicOS Brand Palette (Emerald Green + Slate-Clay Soft UI)
+  primary: "#22C55E",
+  primaryLight: "#4ADE80",
+  primaryDark: "#15803D",
+  secondary: "#34D399",
+  accent: "#166534",
+  primaryContent: "#052E16",
 
   // Neon Glow Colors
-  glowWhite: "#FFF2F4",
-  glowOuter: "#5C0916",
+  glowWhite: "#F0FDF4",
+  glowOuter: "#14532D",
 
-  // Shadow color tokens
-  shadows: {
-    blackXs: "rgba(0, 0, 0, 0.08)",
-    blackSm: "rgba(0, 0, 0, 0.08)",
-    blackMd: "rgba(0, 0, 0, 0.10)",
-    glow: "rgba(255, 34, 56, 0.4)",
-    glassCard: "rgba(255, 34, 56, 0.35)",
-    glassHover: "rgba(255, 34, 56, 0.45)",
-    textDark: "rgba(0, 0, 0, 0.9)",
-  },
-
-  // Semantic (Unified across Light & Dark themes)
+  // Semantic (Unified across Day & Night themes)
   semantic: {
     success: "#10B981",
     warning: "#F59E0B",
@@ -31,73 +21,89 @@ export const colors = {
     info: "#38BDF8",
   },
 
-  // Centralized Text Tokens (Single Source of Truth)
-  text: {
+  // Shadow & Elevation Alpha Colors (consumed by shadows.ts)
+  shadow: {
+    blackXs: "rgba(0, 0, 0, 0.08)",
+    blackSm: "rgba(0, 0, 0, 0.08)",
+    blackMd: "rgba(0, 0, 0, 0.10)",
+    slateXs: "rgba(17, 24, 39, 0.04)",
+    slateSm: "rgba(17, 24, 39, 0.06)",
+    glow: "rgba(34, 197, 94, 0.40)",
+    glassDayHover: "rgba(34, 197, 94, 0.14)",
+    glassNightCard: "rgba(34, 197, 94, 0.25)",
+    glassNightHover: "rgba(34, 197, 94, 0.40)",
+  },
+
+  // Day Theme (Light Mode - Emerald & Pure Black, High Contrast)
+  day: {
+    primary: "#16A34A",
+    primaryRgb: "22, 163, 74",
+    primaryLight: "#22C55E",
+    primaryDark: "#15803D",
+    primaryContent: "#FFFFFF",
+    background: "#FAFAF8",
+    surface: "#FFFFFF",
+    card: "#F3F4F6",
+    border: "#E5E7EB",
+    divider: "#E5E7EB",
+    textPrimary: "#0F172A",
+    textPrimaryRgb: "15, 23, 42",
+    textSecondary: "#1E293B",
+    textMuted: "#475569",
+    glowWhite: "#F0FDF4",
+    glowOuter: "#14532D",
+    glowOuterRgb: "20, 83, 45",
+  },
+
+  // Night Theme (Dark Slate-Clay Soft UI - mirrors atomicos-mobile)
+  night: {
+    primary: "#22C55E",
+    primaryRgb: "34, 197, 94",
+    primaryLight: "#4ADE80",
+    primaryDark: "#15803D",
+    primaryContent: "#052E16",
+    background: "#2F3642",
+    surface: "#2B323D",
+    card: "#363E4C",
+    border: "#3E4756",
+    divider: "#384150",
+    textPrimary: "#FFFFFF",
+    textPrimaryRgb: "255, 255, 255",
+    textSecondary: "#DCE4EE",
+    textMuted: "#9BA8B8",
+    glowWhite: "#F0FDF4",
+    glowOuter: "#14532D",
+    glowOuterRgb: "20, 83, 45",
+  },
+
+  // Theme-Aware Glassmorphism Tokens (Synced with RexOne architecture)
+  glass: {
     day: {
-      primary: "#000000",
-      primaryRgb: "0, 0, 0",
-      secondary: "#000000",
-      muted: "#111827",
+      nav: "rgba(255, 255, 255, 0.90)",
+      card: "rgba(255, 255, 255, 0.96)",
+      cardHover: "rgba(240, 253, 244, 0.98)",
+      form: "rgba(255, 255, 255, 0.98)",
+      project: "rgba(255, 255, 255, 0.94)",
+      projectHover: "rgba(240, 253, 244, 0.98)",
+      border: "rgba(229, 231, 235, 0.95)",
+      borderHover: "rgba(22, 163, 74, 0.45)",
+      tag: "rgba(21, 128, 61, 0.92)",
+      tagBg: "rgba(22, 163, 74, 0.08)",
+      tagBgHover: "rgba(22, 163, 74, 0.16)",
     },
     night: {
-      primary: "#FFFFFF",
-      primaryRgb: "255, 255, 255",
-      secondary: "#FFFFFF",
-      muted: "#F8FAFC",
+      nav: "rgba(47, 54, 66, 0.88)",
+      card: "rgba(47, 54, 66, 0.78)",
+      cardHover: "rgba(55, 63, 77, 0.90)",
+      form: "rgba(43, 50, 61, 0.88)",
+      project: "rgba(38, 45, 56, 0.84)",
+      projectHover: "rgba(47, 54, 66, 0.94)",
+      border: "rgba(255, 255, 255, 0.08)",
+      borderHover: "rgba(34, 197, 94, 0.45)",
+      tag: "rgba(34, 197, 94, 0.65)",
+      tagBg: "rgba(34, 197, 94, 0.10)",
+      tagBgHover: "rgba(34, 197, 94, 0.24)",
     },
-  },
-
-  // Day Theme (White / Light Mode - Red & Black, Industrial Standard High Contrast)
-  day: {
-    primary: "#FF2238",
-    primaryRgb: "255, 34, 56",
-    primaryLight: "#FF5263",
-    primaryDark: "#CC1125",
-    background: "#FFFFFF",
-    surface: "#FFFFFF",
-    card: "#F8F8FA",
-    border: "#E5E7EB",
-    divider: "#F3F4F6",
-    textPrimary: "#000000",
-    textSecondary: "#000000",
-    textMuted: "#111827",
-    glowWhite: "#FFF2F4",
-    glowOuter: "#5C0916",
-    glowOuterRgb: "92, 9, 22",
-  },
-
-  // Night Theme (Dark Mode - Rex9 Scarlet Red & Pure White, High Contrast)
-  night: {
-    primary: "#FF2238",
-    primaryRgb: "255, 34, 56",
-    primaryLight: "#FF5263",
-    primaryDark: "#CC1125",
-    background: "#160b11",
-    surface: "#1f1018",
-    card: "#26131e",
-    border: "#3d1b28",
-    divider: "#2c111c",
-    textPrimary: "#FFFFFF",
-    textSecondary: "#FFFFFF",
-    textMuted: "#F8FAFC",
-    glowWhite: "#FFF2F4",
-    glowOuter: "#5C0916",
-    glowOuterRgb: "92, 9, 22",
-  },
-
-  // Rex9 Glassmorphism Tokens
-  glass: {
-    nav: "rgba(22, 7, 13, 0.75)",
-    card: "rgba(35, 12, 20, 0.38)",
-    cardHover: "rgba(50, 16, 28, 0.55)",
-    form: "rgba(28, 8, 16, 0.65)",
-    project: "rgba(18, 6, 12, 0.55)",
-    projectHover: "rgba(22, 7, 15, 0.75)",
-    border: "rgba(255, 34, 56, 0.22)",
-    borderHover: "rgba(255, 34, 56, 0.55)",
-    tag: "rgba(255, 34, 56, 0.65)",
-    tagBg: "rgba(255, 34, 56, 0.08)",
-    tagBgHover: "rgba(255, 34, 56, 0.28)",
   },
 
   // Centralized Glow & Text Shadow Effects
@@ -115,54 +121,6 @@ export const colors = {
   },
 } as const;
 
-// AtomicOS Brand Tokens (mirrors the AtomicOS mobile design system: deep forest night + emerald green)
-export const atomicos = {
-  primary: "#22C55E",
-  primaryRgb: "34, 197, 94",
-  primaryLight: "#4ADE80",
-  primaryDark: "#15803D",
-  secondary: "#34D399",
-  accent: "#166534",
-  primaryContent: "#052E16",
-
-  glowWhite: "#F0FDF4",
-  glowOuter: "#14532D",
-  glowOuterRgb: "20, 83, 45",
-
-  shadows: {
-    glow: "rgba(34, 197, 94, 0.4)",
-    glassCard: "rgba(34, 197, 94, 0.35)",
-    glassHover: "rgba(34, 197, 94, 0.45)",
-  },
-
-  // Night (Dark Slate-Clay Soft UI - exact parity with atomicos-mobile so dual neumo shadows read cleanly)
-  night: {
-    background: "#2F3642",
-    surface: "#2B323D",
-    card: "#2F3642",
-    border: "#3E4756",
-    divider: "#384150",
-    textPrimary: "#FFFFFF",
-    textSecondary: "#DCE4EE",
-    textMuted: "#9BA8B8",
-  },
-
-  // Glassmorphism & Slate Soft-UI tokens in the AtomicOS palette
-  glass: {
-    nav: "rgba(47, 54, 66, 0.88)",
-    card: "rgba(47, 54, 66, 0.78)",
-    cardHover: "rgba(55, 63, 77, 0.90)",
-    form: "rgba(43, 50, 61, 0.88)",
-    project: "rgba(38, 45, 56, 0.84)",
-    projectHover: "rgba(47, 54, 66, 0.94)",
-    border: "rgba(255, 255, 255, 0.08)",
-    borderHover: "rgba(34, 197, 94, 0.45)",
-    tag: "rgba(34, 197, 94, 0.65)",
-    tagBg: "rgba(34, 197, 94, 0.10)",
-    tagBgHover: "rgba(34, 197, 94, 0.24)",
-  },
-} as const;
-
 export const BrandColors = {
   PRIMARY: "primary",
   PRIMARY_LIGHT: "primaryLight",
@@ -173,5 +131,5 @@ export const BrandColors = {
 
 export type BrandColorKey = (typeof BrandColors)[keyof typeof BrandColors];
 export type SemanticColorKey = keyof typeof colors.semantic;
-export type GlassTokenKey = keyof typeof colors.glass;
+export type GlassTokenKey = keyof typeof colors.glass.night;
 export type EffectTokenKey = keyof typeof colors.effects;

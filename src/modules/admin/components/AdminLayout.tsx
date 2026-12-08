@@ -1,6 +1,6 @@
 // src/modules/admin/components/AdminLayout.tsx
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
 
 import AppRoutes from "../../../AppRoutes";
@@ -18,28 +18,6 @@ interface IAdminLayoutProps {
 
 export const AdminLayout: React.FC<IAdminLayoutProps> = ({ children }) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-
-  // Scope the AtomicOS brand tokens to the admin console (green on forest
-  // night surfaces instead of the app's default scarlet theme).
-  useEffect(() => {
-    const root = document.documentElement;
-    const prevTheme = root.getAttribute("data-theme");
-    const hadPage = root.hasAttribute("data-page");
-
-    root.setAttribute("data-page", "admin");
-    root.setAttribute("data-theme", "night");
-
-    return () => {
-      if (!hadPage) {
-        root.removeAttribute("data-page");
-      }
-      if (prevTheme) {
-        root.setAttribute("data-theme", prevTheme);
-      } else {
-        root.removeAttribute("data-theme");
-      }
-    };
-  }, []);
 
   const settingsLabel = t(AppLocales.Admin.Nav.Items.Settings);
 
