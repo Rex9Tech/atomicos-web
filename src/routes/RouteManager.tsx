@@ -14,6 +14,7 @@ import { AdminRootRoute } from "./AdminRootRoute";
 import { ProtectedRoute } from "./ProtectedRoute";
 import { PublicRoute } from "./PublicRoute";
 import { NotFoundPage, PageLayout, RootPage } from "../design/pages";
+import { UserPage } from "../modules/user";
 import { AnapanaRoute } from "../modules/anapana/pages";
 import { PrivacyPolicyPage, TermsPage } from "../modules/landing";
 import { SharedAtomPage } from "../modules/shared_atom";
@@ -156,6 +157,10 @@ const router = createBrowserRouter(
 
         {/* Protected Routes (Admin Dashboard + Checkout Return Pages) */}
         <Route element={<ProtectedRoute />}>
+          <Route
+            path={AppRoutes.client.protected.PROFILE}
+            element={<UserPage />}
+          />
           <Route
             path={AppRoutes.client.protected.SIGN_OUT}
             element={<SignOutPage />}
