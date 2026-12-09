@@ -17,11 +17,13 @@ import {
   Badge,
   BadgeSizes,
   BadgeVariants,
+  Button,
   Dropdown,
   DropdownSizes,
   getSeverityBadgeVariant,
   StatusBadge,
 } from "../../../../design";
+import { ButtonSizes, ButtonVariants } from "../../../../design/constants";
 import { DateTime, DateTimeFormats } from "../../../../design";
 import type { IAdminLog } from "../types";
 import {
@@ -49,6 +51,7 @@ import {
 } from "../constants";
 import { t, AppLocales } from "../../../../locales";
 import { Admin } from "../..";
+import { copyTextToClipboard, formatLogForAi } from "../utils/formatLogForAi";
 
 interface IAdminLogsPageProps {
   view?: TAdminViewMode;
@@ -86,6 +89,7 @@ export const AdminLogsPage: React.FC<IAdminLogsPageProps> = ({
 
   const [discardTarget, setDiscardTarget] = useState<IAdminLog | null>(null);
   const [destroyTarget, setDestroyTarget] = useState<IAdminLog | null>(null);
+  const [copiedLogId, setCopiedLogId] = useState<string | null>(null);
 
   const updateFilters = useCallback(
     (updates: {
@@ -169,6 +173,22 @@ export const AdminLogsPage: React.FC<IAdminLogsPageProps> = ({
       active = false;
     };
   }, [loadLogs, permissionsLoading]);
+
+  const handleCopyLog = useCallback(
+    async (log: IAdminLog) => {
+      const ok = await copyTextToClipboard(formatLogForAi(log));
+      if (ok) {
+        setCopiedLogId(log.id);
+        toast.success(t(AppLocales.Admin.Logs.Toasts.CopySuccess));
+        setTimeout(() => {
+          setCopiedLogId((current) => (current === log.id ? null : current));
+        }, 2000);
+      } else {
+        toast.error(t(AppLocales.Admin.Logs.Toasts.CopyFailed));
+      }
+    },
+    [toast],
+  );
 
   const handleUndiscard = async (log: IAdminLog) => {
     setLoading(true);
@@ -289,32 +309,56 @@ export const AdminLogsPage: React.FC<IAdminLogsPageProps> = ({
         header: "",
         className: "text-right",
         render: (log) => (
-          <AdminTableActions
-            resource={ADMIN_RESOURCES.CLIENT_LOGS}
-            actions={
-              view === ADMIN_VIEW_MODES.ACTIVE
-                ? [
-                    {
-                      type: ADMIN_ACTIONS.DISCARD,
-                      onClick: () => setDiscardTarget(log),
-                    },
-                  ]
-                : [
-                    {
-                      type: ADMIN_ACTIONS.UNDISCARD,
-                      onClick: () => void handleUndiscard(log),
-                    },
-                    {
-                      type: ADMIN_ACTIONS.DESTROY,
-                      onClick: () => setDestroyTarget(log),
-                    },
-                  ]
-            }
-          />
+          <div
+            className="flex items-center justify-end gap-1.5"
+            onClick={(e) => e.stopPropagation()}
+            data-row-click-ignore="true"
+          >
+            <Button
+              size={ButtonSizes.SM}
+              variant={ButtonVariants.TERTIARY}
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-base-300 bg-base-100 p-0 text-base-content/70 shadow-none transition-all duration-150 hover:border-primary hover:bg-base-200 hover:text-base-content active:bg-base-300"
+              aria-label={t(AppLocales.Admin.Logs.Detail.CopyForAi)}
+              title={t(AppLocales.Admin.Logs.Detail.CopyForAi)}
+              data-row-click-ignore="true"
+              onClick={(e) => {
+                e.stopPropagation();
+                void handleCopyLog(log);
+              }}
+            >
+              {copiedLogId === log.id ? (
+                <iconsLib.checkr className="h-4 w-4 shrink-0 text-success" />
+              ) : (
+                <iconsLib.copy className="h-4 w-4 shrink-0" />
+              )}
+            </Button>
+            <AdminTableActions
+              resource={ADMIN_RESOURCES.CLIENT_LOGS}
+              actions={
+                view === ADMIN_VIEW_MODES.ACTIVE
+                  ? [
+                      {
+                        type: ADMIN_ACTIONS.DISCARD,
+                        onClick: () => setDiscardTarget(log),
+                      },
+                    ]
+                  : [
+                      {
+                        type: ADMIN_ACTIONS.UNDISCARD,
+                        onClick: () => void handleUndiscard(log),
+                      },
+                      {
+                        type: ADMIN_ACTIONS.DESTROY,
+                        onClick: () => setDestroyTarget(log),
+                      },
+                    ]
+              }
+            />
+          </div>
         ),
       },
     ],
-    [view],
+    [copiedLogId, handleCopyLog, view],
   );
 
   return (
