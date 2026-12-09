@@ -118,7 +118,7 @@ export const TextArea: React.FC<ITextAreaProps> = ({
         rows={rows}
         onKeyDown={handleKeyDown}
         className={cn(
-          "w-full transition-all duration-200 ease-out focus:outline-none",
+          "w-full resize-none transition-all duration-200 ease-out focus:outline-none",
           isGlass
             ? "bg-transparent text-base-content border-0 border-b border-glass-border rounded-none px-0 py-3 text-base font-primary placeholder:text-base-content/50 focus:border-b-primary focus:ring-0 focus:shadow-[0_1px_0_0_var(--color-primary)]"
             : "rounded-md px-4 py-3 text-base border bg-base-100 text-base-content placeholder:text-base-content/40 focus:ring-2 focus:ring-primary focus:border-transparent",

@@ -28,7 +28,7 @@ export const GoogleButton: React.FC<IGoogleButtonProps> = ({
         "px-4 py-2 rounded-md",
         "font-medium text-body-m transition-all duration-200 ease-out",
         "bg-base-200 text-base-content border-2 border-base-300",
-        "focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary/40",
+        "focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-base-100 focus-visible:ring-primary/40",
         "flex items-center justify-center gap-3",
         "hover:bg-base-300 active:scale-95",
         (isLoading || disabled) && "opacity-50 cursor-not-allowed",

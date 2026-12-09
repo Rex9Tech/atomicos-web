@@ -1,18 +1,16 @@
 // src/design/elements/font.ts
 
 /**
- * RexOne Design System - Typography Tokens
+ * AtomicOS Design System - Typography Tokens
  *
- * Primary UI: Quicksand
- * Display: Clip
- * Handwritten: Storytime
+ * Primary & Display UI: Quicksand
  */
 
 export const font = {
   fontFamily: {
     primary: '"Quicksand", sans-serif',
-    display: '"Clip", cursive, sans-serif',
-    handwritten: '"Storytime", cursive',
+    display: '"Quicksand", sans-serif',
+    handwritten: '"Quicksand", sans-serif',
     mono: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
   },
 

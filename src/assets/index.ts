@@ -6,8 +6,6 @@
 
 // Images & Design Textures
 import banner from "./images/banner.png";
-import darkBrickWall from "./design/dark-brick-wall.png";
-import spotCursor from "./design/spot48.png";
 import loadingImg from "./images/loading.png";
 import errorImg from "./images/error.png";
 
@@ -111,12 +109,6 @@ import noteSound from "./sounds/note.mp3";
 
 export const images = {
   banner: { src: banner, alt: "AtomicOS Banner", title: "AtomicOS Banner" },
-  darkBrickWall: {
-    src: darkBrickWall,
-    alt: "Dark Brick Wall",
-    title: "Dark Brick Wall Texture",
-  },
-  spotCursor: { src: spotCursor, alt: "Spot Cursor", title: "Laser Cursor" },
   loading: { src: loadingImg, alt: "Loading...", title: "Loading Media" },
   error: {
     src: errorImg,

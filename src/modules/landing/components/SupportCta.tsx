@@ -169,7 +169,7 @@ export const SupportCta: React.FC<{ id?: string }> = ({ id = "Support" }) => {
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 placeholder="Share your experience with AtomicOS..."
-                className="al-neu-inset w-full rounded-xl px-4 py-3.5 text-sm sm:text-base text-base-content placeholder:text-base-content/45 focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all resize-y"
+                className="al-neu-inset w-full min-h-32 rounded-xl px-4 py-3.5 text-sm sm:text-base text-base-content placeholder:text-base-content/45 focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all resize-none"
               />
             </div>
 

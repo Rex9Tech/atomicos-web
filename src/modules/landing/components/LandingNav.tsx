@@ -101,7 +101,7 @@ export const LandingNav: React.FC<ILandingNavProps> = ({
                   className={`transition-colors duration-200 hover:no-underline ${
                     isActive
                       ? "text-primary! font-bold"
-                      : "text-base-content/70! hover:text-white!"
+                      : "text-base-content/70! hover:text-base-content!"
                   }`}
                 >
                   {item.label}
@@ -150,7 +150,7 @@ export const LandingNav: React.FC<ILandingNavProps> = ({
                   className={`py-2 transition-colors duration-200 hover:no-underline ${
                     isActive
                       ? "text-primary! font-bold"
-                      : "text-base-content/70! hover:text-white!"
+                      : "text-base-content/70! hover:text-base-content!"
                   }`}
                 >
                   {item.label}
