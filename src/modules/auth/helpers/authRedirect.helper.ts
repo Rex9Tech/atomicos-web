@@ -51,11 +51,11 @@ export const getSafeContinueUrl = (): string | null => {
 
 /**
  * Automatically redirects to the persisted continue URL after successful auth,
- * falling back to the admin dashboard if none was stored.
+ * falling back to the user profile page if none was stored.
  */
 export const navigateContinueURL = (
   navigate: (path: string, options?: { replace?: boolean }) => void,
-  defaultPath: string = AppRoutes.client.protected.admin.HOME,
+  defaultPath: string = AppRoutes.client.protected.PROFILE,
 ): void => {
   const target = getSafeContinueUrl() || defaultPath;
   navigate(target, { replace: true });

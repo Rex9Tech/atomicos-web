@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import AppRoutes from "../../../AppRoutes";
 import { iconsLib } from "../../../assets";
 import {
   AlertDialog,
@@ -23,9 +25,11 @@ import UserController from "../user.controller";
 const USERNAME_PATTERN = /^[a-z0-9_]+$/;
 
 export const UserPage: React.FC = () => {
+  const navigate = useNavigate();
   const { currentUser, setCurrentUser, signout } = useAuth();
   const { isLoading, setLoading } = useLoading();
   const toast = useToast();
+  const isAdmin = currentUser?.iam?.is_admin ?? false;
 
   const [name, setName] = useState(currentUser?.name ?? "");
   const [username, setUsername] = useState(currentUser?.username ?? "");
@@ -102,21 +106,18 @@ export const UserPage: React.FC = () => {
     setLoading(false, { overlay: false });
 
     if (!result.success || !result.user) {
-      setAlertMessage(
-        result.error || t(AppLocales.User.Errors.Update),
-      );
+      setAlertMessage(result.error || t(AppLocales.User.Errors.Update));
       return;
     }
 
     setCurrentUser({
       ...currentUser,
       ...result.user,
-      avatar_url: result.user.avatar_url || uploadedAvatarUrl || currentUser?.avatar_url,
+      avatar_url:
+        result.user.avatar_url || uploadedAvatarUrl || currentUser?.avatar_url,
     });
     setSelectedFile(null);
-    toast.success(
-      result.message || t(AppLocales.User.Toasts.UpdateSuccess),
-    );
+    toast.success(result.message || t(AppLocales.User.Toasts.UpdateSuccess));
   };
 
   const handleDiscardAccount = async () => {
@@ -147,44 +148,71 @@ export const UserPage: React.FC = () => {
       />
 
       <div className="space-y-6 rounded-2xl border border-base-300 bg-base-100/70 p-6 shadow-xl backdrop-blur-md">
-        <div className="flex items-center space-x-5">
-          <div className="relative w-fit shrink-0">
-            <ProfileAvatar
-              src={previewSrc}
-              alt={name || username || currentUser?.email}
-              size={ComponentSizes.XL}
-              onClick={() => undefined}
-            />
-            <div className="absolute -bottom-1 -right-1">
-              <FileInput
-                accept="image/*"
-                fullWidth={false}
-                disabled={isLoading}
-                onChange={setSelectedFile}
-                trigger={
-                  <Button
-                    type={ButtonTypes.BUTTON}
-                    variant={ButtonVariants.SECONDARY}
-                    size={ComponentSizes.SM}
-                    className="h-8 w-8 rounded-full p-0"
-                    aria-label={t(AppLocales.User.EditAvatar)}
-                    disabled={isLoading}
-                  >
-                    <iconsLib.pencilSquare className="h-4 w-4" />
-                  </Button>
-                }
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center space-x-5">
+            <div className="relative w-fit shrink-0">
+              <ProfileAvatar
+                src={previewSrc}
+                alt={name || username || currentUser?.email}
+                size={ComponentSizes.XL}
+                onClick={() => undefined}
               />
+              <div className="absolute -bottom-1 -right-1">
+                <FileInput
+                  accept="image/*"
+                  fullWidth={false}
+                  disabled={isLoading}
+                  onChange={setSelectedFile}
+                  trigger={
+                    <Button
+                      type={ButtonTypes.BUTTON}
+                      variant={ButtonVariants.SECONDARY}
+                      size={ComponentSizes.SM}
+                      className="h-8 w-8 rounded-full p-0"
+                      aria-label={t(AppLocales.User.EditAvatar)}
+                      disabled={isLoading}
+                    >
+                      <iconsLib.pencilSquare className="h-4 w-4" />
+                    </Button>
+                  }
+                />
+              </div>
+            </div>
+            <div>
+              <h1 className="font-primary text-2xl font-bold text-base-content">
+                {name || username || t(AppLocales.User.Profile)}
+              </h1>
+              <p className="text-body-m text-base-content/70">
+                {currentUser?.email}
+              </p>
             </div>
           </div>
-          <div>
-            <h1 className="font-primary text-2xl font-bold text-base-content">
-              {name ||
-                username ||
-                t(AppLocales.User.Profile)}
-            </h1>
-            <p className="text-body-m text-base-content/70">
-              {currentUser?.email}
-            </p>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {isAdmin && (
+              <Button
+                type={ButtonTypes.BUTTON}
+                variant={ButtonVariants.PRIMARY}
+                size={ComponentSizes.SM}
+                onClick={() => navigate(AppRoutes.client.protected.admin.HOME)}
+                disabled={isLoading}
+                className="inline-flex items-center gap-2"
+              >
+                <iconsLib.shieldCheck className="h-4 w-4" />
+                <span>{t(AppLocales.User.AdminDashboard)}</span>
+              </Button>
+            )}
+            <Button
+              type={ButtonTypes.BUTTON}
+              variant={ButtonVariants.SECONDARY}
+              size={ComponentSizes.SM}
+              onClick={() => navigate(AppRoutes.client.protected.SIGN_OUT)}
+              disabled={isLoading}
+              className="inline-flex items-center gap-2"
+            >
+              <iconsLib.logout className="h-4 w-4" />
+              <span>{t(AppLocales.Auth.SignOut)}</span>
+            </Button>
           </div>
         </div>
         <p className="text-body-s text-base-content/70">

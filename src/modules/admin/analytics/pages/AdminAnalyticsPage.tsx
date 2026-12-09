@@ -9,6 +9,8 @@ import { ANALYTICS_PERIODS, ANALYTICS_PERIOD_LABELS } from "../../constants";
 import { AdminKpiCard, AdminState, PageHeader } from "../../components";
 import {
   AnalyticsPeriodSelector,
+  AtomicBreakdownChart,
+  AtomicOperationsChart,
   CacheSourceBadge,
   ChatActivityChart,
   NotificationChannelsChart,
@@ -244,6 +246,64 @@ export const AdminAnalyticsPage: React.FC = () => {
         <UserGrowthChart data={time_series} grain={grain} />
         <ChatActivityChart data={time_series} grain={grain} />
         <NotificationChannelsChart breakdowns={breakdowns} />
+      </div>
+
+      {/* AtomicOS Operations Analytics */}
+      <div className="space-y-4 pt-2">
+        <div>
+          <h2 className="text-title-m font-semibold text-base-content">
+            {t(AppLocales.Admin.Analytics.AtomicOs.SectionTitle)}
+          </h2>
+          <p className="text-caption text-base-content opacity-60">
+            {t(AppLocales.Admin.Analytics.AtomicOs.SectionSubtitle)}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <AdminKpiCard
+            title={t(AppLocales.Admin.Analytics.AtomicOs.TotalAtoms)}
+            value={(kpis.total_atoms ?? 0).toLocaleString()}
+            deltaPct={kpis.atoms_delta_pct ?? 0}
+            icon={iconsLib.sparkles}
+            subtitle={`${kpis.period_atoms ?? 0} ${t(AppLocales.Admin.Analytics.AtomicOs.InPeriod)} · ${kpis.shared_atoms ?? 0} ${t(AppLocales.Admin.Analytics.AtomicOs.SharedLabel)}`}
+            onClick={() => navigate(AppRoutes.client.protected.admin.ATOMS)}
+          />
+
+          <AdminKpiCard
+            title={t(AppLocales.Admin.Analytics.AtomicOs.TotalRecordings)}
+            value={(kpis.total_recordings ?? 0).toLocaleString()}
+            deltaPct={kpis.recordings_delta_pct ?? 0}
+            icon={iconsLib.microphone}
+            subtitle={`${kpis.total_recording_minutes ?? 0} ${t(AppLocales.Admin.Analytics.AtomicOs.MinutesLabel)} · ${(kpis.total_transcript_chunks ?? 0).toLocaleString()} ${t(AppLocales.Admin.Analytics.AtomicOs.ChunksLabel)}`}
+            onClick={() =>
+              navigate(AppRoutes.client.protected.admin.RECORDINGS)
+            }
+          />
+
+          <AdminKpiCard
+            title={t(AppLocales.Admin.Analytics.AtomicOs.AiPipelineRuns)}
+            value={(kpis.period_ai_runs ?? 0).toLocaleString()}
+            deltaPct={kpis.ai_runs_delta_pct ?? 0}
+            icon={iconsLib.chartBar}
+            subtitle={`$${(kpis.period_ai_cost ?? 0).toFixed(4)} · ${kpis.failed_ai_runs ?? 0} ${t(AppLocales.Admin.Analytics.AtomicOs.FailedLabel)}`}
+            onClick={() => navigate(AppRoutes.client.protected.admin.AI_RUNS)}
+          />
+
+          <AdminKpiCard
+            title={t(AppLocales.Admin.Analytics.AtomicOs.CreditsFlow)}
+            value={(kpis.period_credits_spent ?? 0).toLocaleString()}
+            icon={iconsLib.banknotes}
+            subtitle={`${(kpis.period_credits_granted ?? 0).toLocaleString()} ${t(AppLocales.Admin.Analytics.AtomicOs.GrantedLabel)} · ${kpis.total_categories ?? 0} ${t(AppLocales.Admin.Analytics.AtomicOs.NeuronsLabel)}`}
+            onClick={() =>
+              navigate(AppRoutes.client.protected.admin.CATEGORIES)
+            }
+          />
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <AtomicOperationsChart data={time_series} grain={grain} />
+          <AtomicBreakdownChart breakdowns={breakdowns} />
+        </div>
       </div>
     </div>
   );

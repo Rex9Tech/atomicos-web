@@ -18,6 +18,7 @@
   },
   "user": {
     "profile": "User Profile",
+    "admin_dashboard": "Admin Dashboard",
     "account_info": "Account Information",
     "roles": "Roles",
     "permissions": "Permissions",
@@ -159,12 +160,6 @@
     }
   },
   "auth": {
-    "signed_in_notice": {
-      "title": "Already Signed In",
-      "description": "You are currently signed in as {{account}}. Sign out to switch to an administrator account.",
-      "switch_account": "Sign Out & Switch Account",
-      "back_home": "Back to Home"
-    },
     "sign_out": "Sign Out",
     "shared": {
       "email_label": "Email",
@@ -367,6 +362,7 @@
     "nav": {
       "sections": {
         "overview": "Overview",
+        "operations": "AtomicOS",
         "commerce": "Commerce",
         "communication": "Communication",
         "ai": "AI Control Panel",
@@ -378,6 +374,9 @@
       },
       "items": {
         "analytics": "Analytics",
+        "atoms": "Atoms",
+        "recordings": "Recordings",
+        "categories": "Neurons",
         "products": "Products",
         "purchases": "Purchases",
         "subscriptions": "Subscriptions",
@@ -1758,6 +1757,165 @@
       "cache": {
         "live_db": "Live DB",
         "solid_cache": "Solid Cache"
+      },
+      "atomic_os": {
+        "section_title": "AtomicOS Operations",
+        "section_subtitle": "Atoms, live recordings, transcription throughput, AI pipeline spend, and credit flows.",
+        "total_atoms": "Total Atoms",
+        "total_recordings": "Total Recordings",
+        "ai_pipeline_runs": "AI Pipeline Runs",
+        "credits_flow": "Credits Spent",
+        "in_period": "in period",
+        "shared_label": "shared",
+        "minutes_label": "min",
+        "chunks_label": "chunks",
+        "failed_label": "failed",
+        "granted_label": "granted",
+        "neurons_label": "neurons",
+        "operations_chart_title": "AtomicOS Activity Volume",
+        "operations_chart_subtitle": "Atoms created, recordings captured, and AI runs executed over time.",
+        "atoms_series": "Atoms",
+        "recordings_series": "Recordings",
+        "ai_runs_series": "AI Runs",
+        "ai_cost_label": "AI Cost",
+        "breakdown_chart_title": "AtomicOS Mix & Status",
+        "breakdown_chart_subtitle": "Distribution by atom source, processing status, or AI feature.",
+        "tab_by_source": "By Source",
+        "tab_by_status": "By Status",
+        "tab_by_ai_feature": "By AI Feature",
+        "no_data_label": "No Data"
+      }
+    },
+    "operations": {
+      "tabs": {
+        "active": "Active",
+        "recycle_bin": "Recycle Bin"
+      },
+      "filters": {
+        "all_status": "All Statuses"
+      },
+      "feedback": {
+        "created": "Created successfully",
+        "updated": "Updated successfully"
+      },
+      "status": {
+        "draft": "Draft",
+        "idle": "Idle",
+        "recording": "Recording",
+        "paused": "Paused",
+        "processing": "Processing",
+        "completed": "Completed",
+        "failed": "Failed"
+      },
+      "source": {
+        "meeting": "Meeting",
+        "note": "Note",
+        "asset": "Asset",
+        "url": "URL",
+        "share": "Share"
+      },
+      "atoms": {
+        "title": "Atoms",
+        "recycle_title": "Discarded Atoms",
+        "detail_title": "Atom Details",
+        "description": "Inspect user knowledge atoms, meeting summaries, transcripts, and linked assets.",
+        "search_placeholder": "Search atoms by title or owner...",
+        "untitled": "Untitled Atom",
+        "shared_badge": "Shared",
+        "all_sources": "All Sources",
+        "overview": "Atom Overview",
+        "recording_status": "Recording Status",
+        "participants": "Participants",
+        "neuron": "Neuron",
+        "share_token": "Share Token",
+        "meeting_started": "Meeting Started",
+        "meeting_ended": "Meeting Ended",
+        "keywords_and_entities": "Keywords & Entities",
+        "note": "Note Content",
+        "summary_blocks": "Summary Blocks",
+        "transcript_segments": "Transcript Segments",
+        "table": {
+          "title": "Atom",
+          "owner": "Owner",
+          "source": "Source",
+          "status": "Status",
+          "duration": "Duration",
+          "outputs": "S / T / A"
+        },
+        "form": {
+          "create_button": "New Atom",
+          "create_title": "Create Atom",
+          "edit_title": "Edit Atom",
+          "no_category_option": "Unassigned",
+          "keywords_label": "Keywords",
+          "keywords_placeholder": "roadmap, q4, planning",
+          "revoke_share_label": "Revoke Public Share Link",
+          "revoke_share_hint": "Disable public access immediately and clear the active share token."
+        }
+      },
+      "recordings": {
+        "title": "Recordings",
+        "recycle_title": "Discarded Recordings",
+        "detail_title": "Recording Details",
+        "description": "Monitor live meeting recording sessions, audio durations, and chunked transcripts.",
+        "search_placeholder": "Search recordings or owner...",
+        "untitled": "Untitled Recording",
+        "overview": "Recording Overview",
+        "linked_recording": "Linked Recording",
+        "linked_atom": "Linked Atom",
+        "chunks_count": "Transcript Chunks",
+        "chars_count": "Transcript Characters",
+        "started_at": "Started At",
+        "ended_at": "Ended At",
+        "transcript_chunks": "Ordered Transcript Chunks",
+        "no_transcripts": "No transcript chunks recorded for this session.",
+        "reprocess_button": "Reprocess Summary",
+        "reprocess_started": "Summary reprocessing started.",
+        "table": {
+          "title": "Recording",
+          "transcript": "Chunks / Chars"
+        },
+        "form": {
+          "edit_title": "Edit Recording"
+        }
+      },
+      "categories": {
+        "title": "Neurons",
+        "recycle_title": "Discarded Neurons",
+        "description": "Inspect and manage knowledge neurons (categories) and atom grouping counts.",
+        "search_placeholder": "Search neurons by name, slug, or owner...",
+        "create_button": "New Neuron",
+        "create_modal_title": "Create Neuron",
+        "edit_modal_title": "Edit Neuron",
+        "slug_placeholder": "auto-generated-from-name",
+        "description_field": "Description",
+        "global_scope": "Global / Unscoped",
+        "table": {
+          "name": "Neuron",
+          "slug": "Slug",
+          "atoms_count": "Atoms",
+          "position": "Position"
+        }
+      },
+      "errors": {
+        "load_atoms": "Failed to load atoms",
+        "load_atom": "Failed to load atom details",
+        "save_atom": "Failed to save atom",
+        "discard_atom": "Failed to discard atom",
+        "restore_atom": "Failed to restore atom",
+        "delete_atom": "Failed to delete atom",
+        "load_recordings": "Failed to load recordings",
+        "load_recording": "Failed to load recording details",
+        "save_recording": "Failed to save recording",
+        "reprocess_recording": "Failed to reprocess recording summary",
+        "discard_recording": "Failed to discard recording",
+        "restore_recording": "Failed to restore recording",
+        "delete_recording": "Failed to delete recording",
+        "load_categories": "Failed to load neurons",
+        "save_category": "Failed to save neuron",
+        "discard_category": "Failed to discard neuron",
+        "restore_category": "Failed to restore neuron",
+        "delete_category": "Failed to delete neuron"
       }
     },
     "assets": {

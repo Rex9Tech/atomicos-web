@@ -18,6 +18,7 @@
   },
   "user": {
     "profile": "ပရိုဖိုင်",
+    "admin_dashboard": "စီမံခန့်ခွဲမှု စင်တာ",
     "account_info": "အကောင့် အချက်အလက်",
     "roles": "ရာထူးများ",
     "permissions": "ခွင့်ပြုချက်များ",
@@ -159,12 +160,6 @@
     }
   },
   "auth": {
-    "signed_in_notice": {
-      "title": "အကောင့်ဝင်ရောက်ထားပြီးဖြစ်သည်",
-      "description": "လက်ရှိ {{account}} ဖြင့် ဝင်ရောက်ထားပါသည်။ အက်ဒမင်အကောင့်သို့ ပြောင်းဝင်ရန် အကောင့်မှ ထွက်ပါ။",
-      "switch_account": "အကောင့်ထွက်ပြီး အခြားအကောင့်သုံးမည်",
-      "back_home": "ပင်မစာမျက်နှာသို့"
-    },
     "sign_out": "ထွက်မည်",
     "shared": {
       "email_label": "အီးမေးလ်",
@@ -367,6 +362,7 @@
     "nav": {
       "sections": {
         "overview": "အနှစ်ချုပ်",
+        "operations": "AtomicOS",
         "commerce": "အရောင်း",
         "communication": "ဆက်သွယ်ရေး",
         "ai": "AI စီမံခန့်ခွဲမှု",
@@ -378,6 +374,9 @@
       },
       "items": {
         "analytics": "စာရင်းအင်း",
+        "atoms": "Atom များ",
+        "recordings": "အသံသွင်းချက်များ",
+        "categories": "Neuron များ",
         "products": "ထုတ်ကုန်များ",
         "purchases": "ဝယ်ယူမှုများ",
         "subscriptions": "စာရင်းသွင်းမှုများ",
@@ -1758,6 +1757,165 @@
       "cache": {
         "live_db": "Live DB",
         "solid_cache": "Solid Cache"
+      },
+      "atomic_os": {
+        "section_title": "AtomicOS လုပ်ငန်းစဉ် စာရင်းအင်း",
+        "section_subtitle": "Atom များ၊ တိုက်ရိုက်အသံသွင်းမှု၊ စာသားပြောင်းလဲမှု၊ AI ကုန်ကျစရိတ်နှင့် ခရက်ဒစ် စီးဆင်းမှု။",
+        "total_atoms": "စုစုပေါင်း Atom များ",
+        "total_recordings": "စုစုပေါင်း အသံသွင်းချက်များ",
+        "ai_pipeline_runs": "AI Pipeline လုပ်ဆောင်မှု",
+        "credits_flow": "သုံးစွဲထားသော ခရက်ဒစ်",
+        "in_period": "ကာလအတွင်း",
+        "shared_label": "မျှဝေထား",
+        "minutes_label": "မိနစ်",
+        "chunks_label": "ပိုင်း",
+        "failed_label": "မအောင်မြင်",
+        "granted_label": "ပေးအပ်ခဲ့",
+        "neurons_label": "Neuron များ",
+        "operations_chart_title": "AtomicOS လုပ်ဆောင်မှု ပမာဏ",
+        "operations_chart_subtitle": "အချိန်အလိုက် Atom ဖန်တီးမှု၊ အသံသွင်းမှုနှင့် AI လုပ်ဆောင်မှု အရေအတွက်။",
+        "atoms_series": "Atom များ",
+        "recordings_series": "အသံသွင်းချက်များ",
+        "ai_runs_series": "AI လုပ်ဆောင်မှု",
+        "ai_cost_label": "AI ကုန်ကျစရိတ်",
+        "breakdown_chart_title": "AtomicOS အမျိုးအစားနှင့် အခြေအနေ",
+        "breakdown_chart_subtitle": "Atom အရင်းအမြစ်၊ လုပ်ဆောင်မှု အခြေအနေ သို့မဟုတ် AI လုပ်ဆောင်ချက်အလိုက် ခွဲခြမ်းစိတ်ဖြာမှု။",
+        "tab_by_source": "အရင်းအမြစ်အလိုက်",
+        "tab_by_status": "အခြေအနေအလိုက်",
+        "tab_by_ai_feature": "AI လုပ်ဆောင်ချက်အလိုက်",
+        "no_data_label": "ဒေတာ မရှိသေးပါ"
+      }
+    },
+    "operations": {
+      "tabs": {
+        "active": "လက်ရှိ",
+        "recycle_bin": "အမှိုက်ပုံး"
+      },
+      "filters": {
+        "all_status": "အခြေအနေ အားလုံး"
+      },
+      "feedback": {
+        "created": "အောင်မြင်စွာ ဖန်တီးပြီးပါပြီ",
+        "updated": "အောင်မြင်စွာ ပြင်ဆင်ပြီးပါပြီ"
+      },
+      "status": {
+        "draft": "မူကြမ်း",
+        "idle": "အသင့်",
+        "recording": "အသံသွင်းနေ",
+        "paused": "ခေတ္တရပ်",
+        "processing": "လုပ်ဆောင်နေ",
+        "completed": "ပြီးစီး",
+        "failed": "မအောင်မြင်"
+      },
+      "source": {
+        "meeting": "အစည်းအဝေး",
+        "note": "မှတ်စု",
+        "asset": "ဖိုင်",
+        "url": "လင့်ခ်",
+        "share": "မျှဝေမှု"
+      },
+      "atoms": {
+        "title": "Atom များ",
+        "recycle_title": "ဖယ်ရှားထားသော Atom များ",
+        "detail_title": "Atom အသေးစိတ်",
+        "description": "အသုံးပြုသူ Atom များ၊ အနှစ်ချုပ်များ၊ စာသားမှတ်တမ်းများနှင့် တွဲဖက်ဖိုင်များကို စစ်ဆေးပါ။",
+        "search_placeholder": "ခေါင်းစဉ် သို့မဟုတ် ပိုင်ရှင်ဖြင့် ရှာမည်...",
+        "untitled": "ခေါင်းစဉ်မဲ့ Atom",
+        "shared_badge": "မျှဝေထား",
+        "all_sources": "အရင်းအမြစ် အားလုံး",
+        "overview": "Atom အနှစ်ချုပ်",
+        "recording_status": "အသံသွင်းမှု အခြေအနေ",
+        "participants": "ပါဝင်သူများ",
+        "neuron": "Neuron",
+        "share_token": "Share Token",
+        "meeting_started": "စတင်ချိန်",
+        "meeting_ended": "ပြီးဆုံးချိန်",
+        "keywords_and_entities": "သော့ချက်စကားလုံးနှင့် အကြောင်းအရာများ",
+        "note": "မှတ်စု အကြောင်းအရာ",
+        "summary_blocks": "အနှစ်ချုပ် အပိုင်းများ",
+        "transcript_segments": "စာသားမှတ်တမ်း အပိုင်းများ",
+        "table": {
+          "title": "Atom",
+          "owner": "ပိုင်ရှင်",
+          "source": "အရင်းအမြစ်",
+          "status": "အခြေအနေ",
+          "duration": "ကြာချိန်",
+          "outputs": "S / T / A"
+        },
+        "form": {
+          "create_button": "Atom အသစ်",
+          "create_title": "Atom အသစ် ဖန်တီးမည်",
+          "edit_title": "Atom ပြင်ဆင်မည်",
+          "no_category_option": "သတ်မှတ်မထား",
+          "keywords_label": "သော့ချက်စကားလုံးများ",
+          "keywords_placeholder": "roadmap, q4, planning",
+          "revoke_share_label": "အများသုံး မျှဝေမှုလင့်ခ် ပိတ်သိမ်းမည်",
+          "revoke_share_hint": "အများပြည်သူ ကြည့်ရှုခွင့်ကို ချက်ချင်းပိတ်သိမ်းပြီး Share Token ကို ဖယ်ရှားမည်။"
+        }
+      },
+      "recordings": {
+        "title": "အသံသွင်းချက်များ",
+        "recycle_title": "ဖယ်ရှားထားသော အသံသွင်းချက်များ",
+        "detail_title": "အသံသွင်းချက် အသေးစိတ်",
+        "description": "တိုက်ရိုက်အစည်းအဝေး အသံသွင်းမှုများ၊ ကြာချိန်နှင့် စာသားအပိုင်းများကို စောင့်ကြည့်ပါ။",
+        "search_placeholder": "အသံသွင်းချက် သို့မဟုတ် ပိုင်ရှင် ရှာမည်...",
+        "untitled": "ခေါင်းစဉ်မဲ့ အသံသွင်းချက်",
+        "overview": "အသံသွင်းချက် အနှစ်ချုပ်",
+        "linked_recording": "ချိတ်ဆက်ထားသော အသံသွင်းချက်",
+        "linked_atom": "ချိတ်ဆက်ထားသော Atom",
+        "chunks_count": "စာသားအပိုင်းများ",
+        "chars_count": "စာလုံးအရေအတွက်",
+        "started_at": "စတင်ချိန်",
+        "ended_at": "ပြီးဆုံးချိန်",
+        "transcript_chunks": "အစဉ်လိုက် စာသားအပိုင်းများ",
+        "no_transcripts": "ဤအသံသွင်းချက်အတွက် စာသားမှတ်တမ်း မရှိသေးပါ။",
+        "reprocess_button": "အနှစ်ချုပ် ပြန်လည်ထုတ်ယူမည်",
+        "reprocess_started": "အနှစ်ချုပ် ပြန်လည်လုပ်ဆောင်မှု စတင်ပါပြီ။",
+        "table": {
+          "title": "အသံသွင်းချက်",
+          "transcript": "အပိုင်း / စာလုံး"
+        },
+        "form": {
+          "edit_title": "အသံသွင်းချက် ပြင်ဆင်မည်"
+        }
+      },
+      "categories": {
+        "title": "Neuron များ",
+        "recycle_title": "ဖယ်ရှားထားသော Neuron များ",
+        "description": "Neuron (အမျိုးအစား) များနှင့် Atom အရေအတွက်များကို စီမံခန့်ခွဲပါ။",
+        "search_placeholder": "အမည်၊ Slug သို့မဟုတ် ပိုင်ရှင်ဖြင့် ရှာမည်...",
+        "create_button": "Neuron အသစ်",
+        "create_modal_title": "Neuron အသစ် ဖန်တီးမည်",
+        "edit_modal_title": "Neuron ပြင်ဆင်မည်",
+        "slug_placeholder": "အမည်မှ အလိုအလျောက် ဖန်တီးမည်",
+        "description_field": "ဖော်ပြချက်",
+        "global_scope": "စနစ်တစ်ခုလုံး",
+        "table": {
+          "name": "Neuron",
+          "slug": "Slug",
+          "atoms_count": "Atom များ",
+          "position": "အစီအစဉ်"
+        }
+      },
+      "errors": {
+        "load_atoms": "Atom များ ရယူခြင်း မအောင်မြင်ပါ",
+        "load_atom": "Atom အသေးစိတ် ရယူခြင်း မအောင်မြင်ပါ",
+        "save_atom": "Atom သိမ်းဆည်းခြင်း မအောင်မြင်ပါ",
+        "discard_atom": "Atom ဖယ်ရှားခြင်း မအောင်မြင်ပါ",
+        "restore_atom": "Atom ပြန်လည်ထားရှိခြင်း မအောင်မြင်ပါ",
+        "delete_atom": "Atom အပြီးတိုင်ဖျက်ခြင်း မအောင်မြင်ပါ",
+        "load_recordings": "အသံသွင်းချက်များ ရယူခြင်း မအောင်မြင်ပါ",
+        "load_recording": "အသံသွင်းချက် အသေးစိတ် ရယူခြင်း မအောင်မြင်ပါ",
+        "save_recording": "အသံသွင်းချက် သိမ်းဆည်းခြင်း မအောင်မြင်ပါ",
+        "reprocess_recording": "အနှစ်ချုပ် ပြန်လည်လုပ်ဆောင်ခြင်း မအောင်မြင်ပါ",
+        "discard_recording": "အသံသွင်းချက် ဖယ်ရှားခြင်း မအောင်မြင်ပါ",
+        "restore_recording": "အသံသွင်းချက် ပြန်လည်ထားရှိခြင်း မအောင်မြင်ပါ",
+        "delete_recording": "အသံသွင်းချက် ဖျက်ခြင်း မအောင်မြင်ပါ",
+        "load_categories": "Neuron များ ရယူခြင်း မအောင်မြင်ပါ",
+        "save_category": "Neuron သိမ်းဆည်းခြင်း မအောင်မြင်ပါ",
+        "discard_category": "Neuron ဖယ်ရှားခြင်း မအောင်မြင်ပါ",
+        "restore_category": "Neuron ပြန်လည်ထားရှိခြင်း မအောင်မြင်ပါ",
+        "delete_category": "Neuron ဖျက်ခြင်း မအောင်မြင်ပါ"
       }
     },
     "assets": {

@@ -1,0 +1,16 @@
+// src/modules/admin/operations/index.ts
+export { default as OperationsController } from "./operations.controller";
+export { default as OperationsService } from "./operations.service";
+export * from "./constants";
+export * from "./types";
+
+export { AdminAtomsPage } from "./pages/AdminAtomsPage";
+export { AdminAtomDetailPage } from "./pages/AdminAtomDetailPage";
+export { AdminAtomCreatePage } from "./pages/AdminAtomCreatePage";
+export { AdminAtomEditPage } from "./pages/AdminAtomEditPage";
+export { AdminRecordingsPage } from "./pages/AdminRecordingsPage";
+export { AdminRecordingDetailPage } from "./pages/AdminRecordingDetailPage";
+export { AdminRecordingEditPage } from "./pages/AdminRecordingEditPage";
+export { AdminCategoriesPage } from "./pages/AdminCategoriesPage";
+export { AdminCategoryCreatePage } from "./pages/AdminCategoryCreatePage";
+export { AdminCategoryEditPage } from "./pages/AdminCategoryEditPage";

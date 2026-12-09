@@ -12,6 +12,7 @@ import { AssetController, AssetService } from "./asset";
 import { VersionController, VersionService } from "./version";
 import { PaymentController, PaymentService } from "./payment";
 import { AiController, AiService } from "./ai";
+import { OperationsController, OperationsService } from "./operations";
 import { SettingsController, SettingsService } from "./settings";
 
 export * from "./analytics";
@@ -27,6 +28,7 @@ export * from "./asset";
 export * from "./version";
 export * from "./payment";
 export * from "./ai";
+export * from "./operations";
 export * from "./settings";
 export * from "./components";
 export * from "./helpers/admin.helper";
@@ -59,6 +61,8 @@ export const Admin = {
   PaymentService,
   AiController,
   AiService,
+  OperationsController,
+  OperationsService,
   SettingsController,
   SettingsService,
 };

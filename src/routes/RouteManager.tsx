@@ -94,8 +94,19 @@ import {
   AdminAiProfileEditPage,
   AdminAiRunsPage,
   AdminAiRunDetailPage,
+  AdminAtomsPage,
+  AdminAtomDetailPage,
+  AdminAtomCreatePage,
+  AdminAtomEditPage,
+  AdminRecordingsPage,
+  AdminRecordingDetailPage,
+  AdminRecordingEditPage,
+  AdminCategoriesPage,
+  AdminCategoryCreatePage,
+  AdminCategoryEditPage,
   AdminSettingsPage,
   ADMIN_VERSION_TABS,
+  ADMIN_VIEW_MODES,
   NOTIFICATION_ADMIN_TABS,
 } from "../modules/admin";
 import { AnalyticsPageView } from "./AnalyticsPageView";
@@ -804,6 +815,161 @@ const router = createBrowserRouter(
               <Route
                 path={AppRoutes.client.protected.admin.LOGS_RECYCLE_BIN}
                 element={<AdminDiscardedLogsPage />}
+              />
+            </Route>
+            <Route
+              element={
+                <AdminRootRoute
+                  action={ADMIN_ACTIONS.READ}
+                  resource={ADMIN_RESOURCES.ATOMS}
+                />
+              }
+            >
+              <Route
+                path={AppRoutes.client.protected.admin.ATOMS}
+                element={<AdminAtomsPage />}
+              />
+              <Route
+                path={AppRoutes.client.protected.admin.ATOM_DETAIL}
+                element={<AdminAtomDetailPage />}
+              />
+            </Route>
+            <Route
+              element={
+                <AdminRootRoute
+                  action={ADMIN_ACTIONS.CREATE}
+                  resource={ADMIN_RESOURCES.ATOMS}
+                />
+              }
+            >
+              <Route
+                path={AppRoutes.client.protected.admin.ATOM_CREATE}
+                element={<AdminAtomCreatePage />}
+              />
+            </Route>
+            <Route
+              element={
+                <AdminRootRoute
+                  action={ADMIN_ACTIONS.UPDATE}
+                  resource={ADMIN_RESOURCES.ATOMS}
+                />
+              }
+            >
+              <Route
+                path={AppRoutes.client.protected.admin.ATOM_EDIT}
+                element={<AdminAtomEditPage />}
+              />
+            </Route>
+            <Route
+              element={
+                <AdminRootRoute
+                  action={ADMIN_ACTIONS.DELETE}
+                  resource={ADMIN_RESOURCES.ATOMS}
+                />
+              }
+            >
+              <Route
+                path={AppRoutes.client.protected.admin.ATOMS_RECYCLE_BIN}
+                element={<AdminAtomsPage view={ADMIN_VIEW_MODES.DISCARDED} />}
+              />
+            </Route>
+            <Route
+              element={
+                <AdminRootRoute
+                  action={ADMIN_ACTIONS.READ}
+                  resource={ADMIN_RESOURCES.RECORDINGS}
+                />
+              }
+            >
+              <Route
+                path={AppRoutes.client.protected.admin.RECORDINGS}
+                element={<AdminRecordingsPage />}
+              />
+              <Route
+                path={AppRoutes.client.protected.admin.RECORDING_DETAIL}
+                element={<AdminRecordingDetailPage />}
+              />
+            </Route>
+            <Route
+              element={
+                <AdminRootRoute
+                  action={ADMIN_ACTIONS.UPDATE}
+                  resource={ADMIN_RESOURCES.RECORDINGS}
+                />
+              }
+            >
+              <Route
+                path={AppRoutes.client.protected.admin.RECORDING_EDIT}
+                element={<AdminRecordingEditPage />}
+              />
+            </Route>
+            <Route
+              element={
+                <AdminRootRoute
+                  action={ADMIN_ACTIONS.DELETE}
+                  resource={ADMIN_RESOURCES.RECORDINGS}
+                />
+              }
+            >
+              <Route
+                path={AppRoutes.client.protected.admin.RECORDINGS_RECYCLE_BIN}
+                element={
+                  <AdminRecordingsPage view={ADMIN_VIEW_MODES.DISCARDED} />
+                }
+              />
+            </Route>
+            <Route
+              element={
+                <AdminRootRoute
+                  action={ADMIN_ACTIONS.READ}
+                  resource={ADMIN_RESOURCES.CATEGORIES}
+                />
+              }
+            >
+              <Route
+                path={AppRoutes.client.protected.admin.CATEGORIES}
+                element={<AdminCategoriesPage />}
+              />
+            </Route>
+            <Route
+              element={
+                <AdminRootRoute
+                  action={ADMIN_ACTIONS.CREATE}
+                  resource={ADMIN_RESOURCES.CATEGORIES}
+                />
+              }
+            >
+              <Route
+                path={AppRoutes.client.protected.admin.CATEGORY_CREATE}
+                element={<AdminCategoryCreatePage />}
+              />
+            </Route>
+            <Route
+              element={
+                <AdminRootRoute
+                  action={ADMIN_ACTIONS.UPDATE}
+                  resource={ADMIN_RESOURCES.CATEGORIES}
+                />
+              }
+            >
+              <Route
+                path={AppRoutes.client.protected.admin.CATEGORY_EDIT}
+                element={<AdminCategoryEditPage />}
+              />
+            </Route>
+            <Route
+              element={
+                <AdminRootRoute
+                  action={ADMIN_ACTIONS.DELETE}
+                  resource={ADMIN_RESOURCES.CATEGORIES}
+                />
+              }
+            >
+              <Route
+                path={AppRoutes.client.protected.admin.CATEGORIES_RECYCLE_BIN}
+                element={
+                  <AdminCategoriesPage view={ADMIN_VIEW_MODES.DISCARDED} />
+                }
               />
             </Route>
             <Route

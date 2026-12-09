@@ -6,3 +6,5 @@ export { RevenueChart } from "./RevenueChart";
 export { UserGrowthChart } from "./UserGrowthChart";
 export { ChatActivityChart } from "./ChatActivityChart";
 export { NotificationChannelsChart } from "./NotificationChannelsChart";
+export { AtomicOperationsChart } from "./AtomicOperationsChart";
+export { AtomicBreakdownChart } from "./AtomicBreakdownChart";

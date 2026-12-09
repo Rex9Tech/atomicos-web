@@ -51,12 +51,7 @@ export const ProfileAvatar: React.FC<IProfileAvatarProps> = ({
     if (onClick) {
       onClick();
     } else {
-      const isAdmin = currentUser?.iam?.is_admin ?? false;
-      navigate(
-        isAdmin
-          ? AppRoutes.client.protected.admin.SETTINGS
-          : AppRoutes.client.public.SIGN_IN,
-      );
+      navigate(AppRoutes.client.protected.PROFILE);
     }
   };
 

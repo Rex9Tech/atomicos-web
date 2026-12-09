@@ -28,6 +28,28 @@ export interface IAnalyticsKpis {
   coupons_delta_pct?: number;
   period_discounts?: number;
   discounts_delta_pct?: number;
+
+  total_atoms?: number;
+  period_atoms?: number;
+  atoms_delta_pct?: number;
+  completed_atoms?: number;
+  failed_atoms?: number;
+  processing_atoms?: number;
+  shared_atoms?: number;
+
+  total_recordings?: number;
+  period_recordings?: number;
+  recordings_delta_pct?: number;
+  total_recording_minutes?: number;
+  total_transcript_chunks?: number;
+  total_categories?: number;
+
+  period_ai_runs?: number;
+  ai_runs_delta_pct?: number;
+  period_ai_cost?: number;
+  failed_ai_runs?: number;
+  period_credits_spent?: number;
+  period_credits_granted?: number;
 }
 
 export interface IAnalyticsTimeSeriesPoint {
@@ -39,6 +61,10 @@ export interface IAnalyticsTimeSeriesPoint {
   new_users: number;
   user_messages: number;
   ai_messages: number;
+  atoms?: number;
+  recordings?: number;
+  ai_runs?: number;
+  ai_cost?: number;
 }
 
 export interface IAnalyticsBreakdowns {
@@ -46,6 +72,11 @@ export interface IAnalyticsBreakdowns {
   feedback_ratings: Record<string, number>;
   errors_by_platform: Record<string, number>;
   coupons_by_type?: Record<string, number>;
+  atoms_by_source?: Record<string, number>;
+  atoms_by_status?: Record<string, number>;
+  recordings_by_status?: Record<string, number>;
+  ai_runs_by_feature?: Record<string, number>;
+  credits_by_kind?: Record<string, number>;
 }
 
 export interface IAnalyticsOverview {

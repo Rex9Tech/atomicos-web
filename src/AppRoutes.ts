@@ -84,6 +84,19 @@ class AppRoutes {
         ASSETS: AppRoutes.admin("/assets"),
         ASSET_DETAIL: AppRoutes.admin("/assets/:id"),
         ASSETS_RECYCLE_BIN: AppRoutes.admin("/assets/bin"),
+        ATOMS: AppRoutes.admin("/atoms"),
+        ATOM_CREATE: AppRoutes.admin("/atoms/new"),
+        ATOM_DETAIL: AppRoutes.admin("/atoms/:id"),
+        ATOM_EDIT: AppRoutes.admin("/atoms/:id/edit"),
+        ATOMS_RECYCLE_BIN: AppRoutes.admin("/atoms/bin"),
+        RECORDINGS: AppRoutes.admin("/recordings"),
+        RECORDING_DETAIL: AppRoutes.admin("/recordings/:id"),
+        RECORDING_EDIT: AppRoutes.admin("/recordings/:id/edit"),
+        RECORDINGS_RECYCLE_BIN: AppRoutes.admin("/recordings/bin"),
+        CATEGORIES: AppRoutes.admin("/categories"),
+        CATEGORY_CREATE: AppRoutes.admin("/categories/new"),
+        CATEGORY_EDIT: AppRoutes.admin("/categories/:id/edit"),
+        CATEGORIES_RECYCLE_BIN: AppRoutes.admin("/categories/bin"),
         ASSET_CREATE: AppRoutes.admin("/assets/create"),
         ASSET_EDIT: AppRoutes.admin("/assets/:id/edit"),
         ACCESSES: AppRoutes.admin("/accesses"),
@@ -347,6 +360,19 @@ class AppRoutes {
         LOG_RESOLVE: AppRoutes.api("/client/logs/:id/resolve"), // PUT
         LOG_UNRESOLVE: AppRoutes.api("/client/logs/:id/unresolve"), // PUT
         ANALYTICS_OVERVIEW: AppRoutes.adminApi("/analytics/overview"), // GET
+        ATOMS: AppRoutes.adminApi("/atoms"), // GET
+        ATOM_DETAIL: AppRoutes.adminApi("/atoms/:id"), // GET, DELETE
+        ATOM_DISCARD: AppRoutes.adminApi("/atoms/:id/discard"), // POST
+        ATOM_UNDISCARD: AppRoutes.adminApi("/atoms/:id/undiscard"), // POST
+        RECORDINGS: AppRoutes.adminApi("/recordings"), // GET
+        RECORDING_DETAIL: AppRoutes.adminApi("/recordings/:id"), // GET, PUT, DELETE
+        RECORDING_REPROCESS: AppRoutes.adminApi("/recordings/:id/reprocess"), // POST
+        RECORDING_DISCARD: AppRoutes.adminApi("/recordings/:id/discard"), // POST
+        RECORDING_UNDISCARD: AppRoutes.adminApi("/recordings/:id/undiscard"), // POST
+        CATEGORIES: AppRoutes.adminApi("/categories"), // GET, POST
+        CATEGORY_DETAIL: AppRoutes.adminApi("/categories/:id"), // GET, PATCH/PUT, DELETE
+        CATEGORY_DISCARD: AppRoutes.adminApi("/categories/:id/discard"), // POST
+        CATEGORY_UNDISCARD: AppRoutes.adminApi("/categories/:id/undiscard"), // POST
         APP_VERSIONS: AppRoutes.adminApi("/client/versions"), // GET, POST
         APP_VERSION_DETAIL: AppRoutes.adminApi("/client/versions/:id"), // GET, PUT
         APP_VERSION_DISCARD: AppRoutes.adminApi("/client/versions/:id/discard"), // POST

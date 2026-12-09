@@ -19,3 +19,18 @@ export const ANALYTICS_CARD_LABELS = {
   CLIENT_ERRORS: "Client Errors",
   FEEDBACKS: "Feedbacks",
 } as const;
+
+export const ATOMIC_OPERATIONS_SERIES_KEYS = {
+  ATOMS: "atoms",
+  RECORDINGS: "recordings",
+  AI_RUNS: "ai_runs",
+} as const;
+
+export const ATOMIC_BREAKDOWN_TABS = {
+  ATOM_SOURCE: "atoms_by_source",
+  ATOM_STATUS: "atoms_by_status",
+  AI_FEATURE: "ai_runs_by_feature",
+} as const;
+
+export type TAtomicBreakdownTab =
+  (typeof ATOMIC_BREAKDOWN_TABS)[keyof typeof ATOMIC_BREAKDOWN_TABS];

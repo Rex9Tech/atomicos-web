@@ -17,18 +17,14 @@ export const ProtectedRoute: React.FC = () => {
   const isAdmin = currentUser?.iam?.is_admin ?? false;
 
   if (!isAuthenticated) {
-    if (isAdminPath) {
-      const targetUrl = `${location.pathname}${location.search}`;
-      AtomService.set(StorageKeys.CONTINUE_URL, targetUrl);
-      return (
-        <Navigate
-          to={AppRoutes.buildDialogUrl(DialogAuthSteps.INITIAL)}
-          replace
-        />
-      );
-    }
-
-    return <Navigate to={AppRoutes.client.public.ROOT} replace />;
+    const targetUrl = `${location.pathname}${location.search}`;
+    AtomService.set(StorageKeys.CONTINUE_URL, targetUrl);
+    return (
+      <Navigate
+        to={AppRoutes.buildDialogUrl(DialogAuthSteps.INITIAL)}
+        replace
+      />
+    );
   }
 
   return (
