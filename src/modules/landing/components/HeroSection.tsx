@@ -8,6 +8,7 @@ import {
   ButtonVariants,
   ComponentSizes,
 } from "../../../design";
+import { formatCredits } from "../../../helpers";
 import { useOpenApp, usePublicSettings } from "../helpers";
 import { NeuralCortexCanvas } from "./NeuralCortexCanvas";
 
@@ -175,7 +176,7 @@ export const HeroSection: React.FC = () => {
             {hasFreeCreditsPromo && (
               <span className="al-chip text-primary-light!">
                 <span>
-                  Includes {freeCreditsAmount.toLocaleString()} free credits (~
+                  Includes {formatCredits(freeCreditsAmount)} free credits (~
                   {freeMinutesSummary} est.)
                 </span>
               </span>

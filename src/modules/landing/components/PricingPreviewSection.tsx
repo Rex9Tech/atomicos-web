@@ -3,6 +3,7 @@
 import React from "react";
 import { iconsLib } from "../../../assets";
 import { Button, ButtonVariants, ComponentSizes } from "../../../design";
+import { formatCredits } from "../../../helpers";
 import { useOpenApp, usePublicSettings } from "../helpers";
 
 interface IPlanTier {
@@ -170,7 +171,7 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
             <>
               New users start with{" "}
               <span className="text-primary font-bold">
-                {freeCreditsAmount.toLocaleString()} free credits (~
+                {formatCredits(freeCreditsAmount)} free credits (~
                 {freeMinutesSummary} est.)
               </span>{" "}
               on signup - no credit card required. Upgrade anytime with USD
@@ -196,7 +197,7 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-base sm:text-lg font-extrabold text-base-content tracking-tight">
-                  Get {freeCreditsAmount.toLocaleString()} Free Credits on Signup
+                  Get {formatCredits(freeCreditsAmount)} Free Credits on Signup
                 </span>
                 <span className="al-chip text-primary-light! py-0.5! px-2.5! text-xs!">
                   ~{freeMinutesSummary} est.
@@ -215,7 +216,7 @@ export const PricingPreviewSection: React.FC<{ id?: string }> = ({
             onClick={openApp}
             className="al-neu-btn-primary shrink-0 rounded-full! px-5! py-2.5!"
           >
-            Start with {freeCreditsAmount.toLocaleString()} credits
+            Start with {formatCredits(freeCreditsAmount)} credits
             <iconsLib.arrowRight className="w-4 h-4 ml-1.5" />
           </Button>
         </div>

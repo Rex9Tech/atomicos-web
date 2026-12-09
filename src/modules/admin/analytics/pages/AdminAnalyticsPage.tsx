@@ -21,6 +21,7 @@ import { ISelectedPeriodOption } from "../components/AnalyticsPeriodSelector";
 import { calculateUtcRangeForPreset } from "../helpers/analyticsDate.helper";
 import { useAnalytics } from "../hooks/useAnalytics";
 import { t, AppLocales } from "../../../../locales";
+import { formatCredits } from "../../../../helpers";
 
 export const AdminAnalyticsPage: React.FC = () => {
   const navigate = useNavigate();
@@ -291,9 +292,9 @@ export const AdminAnalyticsPage: React.FC = () => {
 
           <AdminKpiCard
             title={t(AppLocales.Admin.Analytics.AtomicOs.CreditsFlow)}
-            value={(kpis.period_credits_spent ?? 0).toLocaleString()}
+            value={formatCredits(kpis.period_credits_spent ?? 0)}
             icon={iconsLib.banknotes}
-            subtitle={`${(kpis.period_credits_granted ?? 0).toLocaleString()} ${t(AppLocales.Admin.Analytics.AtomicOs.GrantedLabel)} · ${kpis.total_categories ?? 0} ${t(AppLocales.Admin.Analytics.AtomicOs.NeuronsLabel)}`}
+            subtitle={`${formatCredits(kpis.period_credits_granted ?? 0)} ${t(AppLocales.Admin.Analytics.AtomicOs.GrantedLabel)} · ${kpis.total_categories ?? 0} ${t(AppLocales.Admin.Analytics.AtomicOs.NeuronsLabel)}`}
             onClick={() =>
               navigate(AppRoutes.client.protected.admin.CATEGORIES)
             }

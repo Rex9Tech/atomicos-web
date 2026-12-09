@@ -25,6 +25,7 @@ import {
   PageHeader,
   type IAdminTableColumn,
 } from "../../components";
+import { formatCredits } from "../../../../helpers";
 import PaymentController from "../payment.controller";
 import { ADMIN_CREDIT_TABLE_KEYS } from "../constants";
 import type { IAdminCreditTransaction, IAdminCreditSummary } from "../types";
@@ -217,7 +218,7 @@ export const AdminCreditsPage: React.FC = () => {
             }
           >
             {record.amount > 0 ? "+" : ""}
-            {record.amount.toLocaleString()}
+            {formatCredits(record.amount)}
           </span>
         ),
       },
@@ -257,7 +258,7 @@ export const AdminCreditsPage: React.FC = () => {
       {
         key: ADMIN_CREDIT_TABLE_KEYS.BALANCE,
         header: t(AppLocales.Admin.Credits.Table.Balance),
-        render: (record) => record.balance_after.toLocaleString(),
+        render: (record) => formatCredits(record.balance_after),
       },
       {
         key: ADMIN_CREDIT_TABLE_KEYS.DATE,
@@ -287,17 +288,17 @@ export const AdminCreditsPage: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <AdminKpiCard
           title={t(AppLocales.Admin.Credits.Stats.Granted)}
-          value={(totals?.granted ?? 0).toLocaleString()}
+          value={formatCredits(totals?.granted ?? 0)}
           icon={iconsLib.banknotes}
         />
         <AdminKpiCard
           title={t(AppLocales.Admin.Credits.Stats.Spent)}
-          value={(totals?.spent ?? 0).toLocaleString()}
+          value={formatCredits(totals?.spent ?? 0)}
           icon={iconsLib.sparkles}
         />
         <AdminKpiCard
           title={t(AppLocales.Admin.Credits.Stats.Outstanding)}
-          value={(totals?.outstanding ?? 0).toLocaleString()}
+          value={formatCredits(totals?.outstanding ?? 0)}
           icon={iconsLib.chartBar}
         />
         <AdminKpiCard
