@@ -388,6 +388,7 @@
         "chat_rooms": "Chat Rooms",
         "chat_messages": "Chat Messages",
         "ai_profiles": "AI Profiles",
+        "ai_prices": "AI Prices",
         "ai_runs": "AI Runs",
         "users": "Users",
         "roles": "Roles",
@@ -1309,7 +1310,13 @@
       },
       "toasts": {
         "profile_create_success": "AI profile created successfully",
-        "profile_update_success": "Profile updated successfully"
+        "profile_update_success": "Profile updated successfully",
+        "price_create_success": "AI model price created",
+        "price_update_success": "AI model price updated",
+        "price_discard_success": "AI model price moved to recycle bin",
+        "price_restore_success": "AI model price restored",
+        "price_destroy_success": "AI model price permanently deleted",
+        "prices_sync_success": "Synced {{count}} AI model prices"
       },
       "errors": {
         "load_profiles": "Failed to load AI profiles",
@@ -1317,7 +1324,53 @@
         "create_profile": "Failed to create AI profile",
         "update_profile": "Failed to update AI profile",
         "load_runs": "Failed to load AI runs",
-        "load_run": "Failed to load AI run"
+        "load_run": "Failed to load AI run",
+        "load_prices": "Failed to load AI prices",
+        "load_price": "Failed to load AI price",
+        "create_price": "Failed to create AI price",
+        "update_price": "Failed to update AI price",
+        "delete_price": "Failed to delete AI price",
+        "restore_price": "Failed to restore AI price",
+        "sync_prices": "Failed to sync AI model prices"
+      },
+      "prices_title": "AI Prices",
+      "prices_recycle_title": "AI Prices Recycle Bin",
+      "prices_description": "Manage per-million token rates per provider and sync from the upstream pricing registry.",
+      "prices_empty": "No AI model prices found",
+      "create_price": "Add Price",
+      "sync_prices": "Sync Prices",
+      "syncing_prices": "Syncing...",
+      "price_create_title": "Add AI Model Price",
+      "price_create_description": "Define input, cached input, and output USD rates per 1M tokens.",
+      "price_edit_title": "Edit AI Model Price",
+      "price_edit_description": "Update token cost rates for cost telemetry calculation.",
+      "search_prices": "Search by provider or model...",
+      "per_million_suffix": "per 1M tokens",
+      "prices_table": {
+        "provider": "Provider",
+        "model": "Model",
+        "currency": "Currency",
+        "input_cost": "Input / 1M",
+        "cached_cost": "Cached / 1M",
+        "output_cost": "Output / 1M",
+        "updated": "Updated",
+        "discarded": "Discarded"
+      },
+      "price_detail": {
+        "title": "AI Model Price Details",
+        "description": "Inspect token rates and audit metadata for this model.",
+        "overview": "Model Overview",
+        "rates": "Token Rates (Per 1M Tokens)"
+      },
+      "price_form": {
+        "provider_label": "Provider",
+        "provider_placeholder": "e.g. gemini, deepseek, openai",
+        "model_label": "Model Identifier",
+        "model_placeholder": "e.g. gemini-3.5-flash-lite",
+        "currency_label": "Currency",
+        "input_cost_label": "Input Cost (per 1M tokens)",
+        "cached_cost_label": "Cached Input Cost (per 1M tokens)",
+        "output_cost_label": "Output Cost (per 1M tokens)"
       }
     },
     "feedback": {

@@ -10,6 +10,18 @@ export const ADMIN_AI_PROFILE_SORT_KEYS = {
   ENABLED: "enabled",
 } as const;
 
+export const ADMIN_AI_PRICE_SORT_KEYS = {
+  CREATED_AT: "created_at",
+  UPDATED_AT: "updated_at",
+  PROVIDER: "provider",
+  MODEL: "model",
+  CURRENCY: "currency",
+  INPUT_COST: "input_cost_per_million",
+  CACHED_COST: "cached_cost_per_million",
+  OUTPUT_COST: "output_cost_per_million",
+  DISCARDED_AT: "discarded_at",
+} as const;
+
 export const ADMIN_AI_RUN_SORT_KEYS = {
   CREATED_AT: "created_at",
   LATENCY_MS: "latency_ms",

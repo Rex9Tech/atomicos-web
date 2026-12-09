@@ -125,6 +125,11 @@ class AppRoutes {
         AI_PROFILE_CREATE: AppRoutes.admin("/ai/profiles/create"),
         AI_PROFILE_DETAIL: AppRoutes.admin("/ai/profiles/:id"),
         AI_PROFILE_EDIT: AppRoutes.admin("/ai/profiles/:id/edit"),
+        AI_PRICES: AppRoutes.admin("/ai/prices"),
+        AI_PRICES_RECYCLE_BIN: AppRoutes.admin("/ai/prices/bin"),
+        AI_PRICE_CREATE: AppRoutes.admin("/ai/prices/create"),
+        AI_PRICE_DETAIL: AppRoutes.admin("/ai/prices/:id"),
+        AI_PRICE_EDIT: AppRoutes.admin("/ai/prices/:id/edit"),
         AI_RUNS: AppRoutes.admin("/ai/runs"),
         AI_RUN_DETAIL: AppRoutes.admin("/ai/runs/:id"),
         SETTINGS: AppRoutes.admin("/settings"),
@@ -347,6 +352,11 @@ class AppRoutes {
         ), // POST
         AI_PROFILES: AppRoutes.adminApi("/ai/profiles"), // GET
         AI_PROFILE_DETAIL: AppRoutes.adminApi("/ai/profiles/:id"), // GET, PUT
+        AI_PRICES: AppRoutes.adminApi("/ai/prices"), // GET, POST
+        AI_PRICE_DETAIL: AppRoutes.adminApi("/ai/prices/:id"), // GET, PUT, DELETE
+        AI_PRICE_DISCARD: AppRoutes.adminApi("/ai/prices/:id/discard"), // POST
+        AI_PRICE_UNDISCARD: AppRoutes.adminApi("/ai/prices/:id/undiscard"), // POST
+        AI_PRICE_SYNC: AppRoutes.adminApi("/ai/prices/sync"), // POST
         AI_RUNS: AppRoutes.adminApi("/ai/runs"), // GET
         AI_RUN_DETAIL: AppRoutes.adminApi("/ai/runs/:id"), // GET
         FEEDBACKS: AppRoutes.adminApi("/feedbacks"), // GET

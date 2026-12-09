@@ -63,6 +63,7 @@ export const ADMIN_RESOURCES = {
   CHAT_ROOMS: "chat_rooms",
   CHAT_MESSAGES: "chat_messages",
   AI_PROFILES: "ai_profiles",
+  AI_PRICES: "ai_prices",
   AI_RUNS: "ai_runs",
   CLIENT_LOGS: "client_logs",
   CLIENT_VERSIONS: "client_versions",
@@ -257,6 +258,12 @@ export const ADMIN_NAV_SECTIONS: IAdminNavSection[] = [
         to: AppRoutes.client.protected.admin.AI_PROFILES,
         resource: ADMIN_RESOURCES.AI_PROFILES,
         icon: iconsLib.sparkles,
+      },
+      {
+        labelKey: AppLocales.Admin.Nav.Items.AiPrices,
+        to: AppRoutes.client.protected.admin.AI_PRICES,
+        resource: ADMIN_RESOURCES.AI_PRICES,
+        icon: iconsLib.banknotes,
       },
       {
         labelKey: AppLocales.Admin.Nav.Items.AiRuns,
