@@ -10,7 +10,7 @@ import { iconsLib } from "../../../assets";
 export const ThemeToggle: FC = () => {
   const [theme, setTheme] = useAtom(atoms.themeAtom);
   const resolvedTheme =
-    theme === ThemeVariants.NIGHT ? ThemeVariants.NIGHT : ThemeVariants.DAY;
+    theme === ThemeVariants.DAY ? ThemeVariants.DAY : ThemeVariants.NIGHT;
 
   const toggleTheme = () => {
     const newTheme =

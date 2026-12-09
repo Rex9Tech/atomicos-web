@@ -28,7 +28,7 @@ export default {
           '--font-handwritten': font.fontFamily.handwritten,
           '--font-mono': font.fontFamily.mono,
         },
-        ':root, [data-theme="day"]': {
+        '[data-theme="day"]': {
           '--color-primary': colors.day.primary,
           '--color-primary-rgb': colors.day.primaryRgb,
           '--color-primary-light': colors.day.primaryLight,
@@ -73,7 +73,7 @@ export default {
           '--color-error': colors.semantic.error,
           '--color-error-content': colors.day.primaryContent,
         },
-        '[data-theme="night"]': {
+        ':root, [data-theme="night"]': {
           '--color-primary': colors.night.primary,
           '--color-primary-rgb': colors.night.primaryRgb,
           '--color-primary-light': colors.night.primaryLight,

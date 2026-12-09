@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="night">
   <head>
     <meta charset="UTF-8" />
     <!-- Set theme immediately -->
@@ -7,11 +7,11 @@
       (function() {
         try {
           const savedTheme = localStorage.getItem('theme');
-          const isLanding = window.location.pathname === '/';
-          const theme = savedTheme ? JSON.parse(savedTheme) : (isLanding ? 'night' : 'day');
+          const parsed = savedTheme ? JSON.parse(savedTheme) : null;
+          const theme = parsed === 'day' ? 'day' : 'night';
           document.documentElement.setAttribute('data-theme', theme);
         } catch (e) {
-          document.documentElement.setAttribute('data-theme', 'day');
+          document.documentElement.setAttribute('data-theme', 'night');
         }
       })();
     </script>

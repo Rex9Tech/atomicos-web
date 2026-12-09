@@ -8,7 +8,7 @@ class Atoms {
   // ===== THEME =====
   themeAtom = AtomService.getAtom<ThemeVariant>(
     StorageKeys.THEME,
-    ThemeVariants.DAY,
+    ThemeVariants.NIGHT,
   );
 
   // ===== LOCALE =====

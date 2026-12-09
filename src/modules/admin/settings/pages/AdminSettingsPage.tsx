@@ -50,7 +50,7 @@ export const AdminSettingsPage: React.FC = () => {
   const [locale, setLocale] = useAtom(atoms.localeAtom);
 
   const resolvedTheme: ThemeVariant =
-    theme === ThemeVariants.NIGHT ? ThemeVariants.NIGHT : ThemeVariants.DAY;
+    theme === ThemeVariants.DAY ? ThemeVariants.DAY : ThemeVariants.NIGHT;
 
   const displayName =
     currentUser?.name ||
