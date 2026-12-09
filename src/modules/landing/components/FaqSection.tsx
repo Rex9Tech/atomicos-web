@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import { iconsLib } from "../../../assets";
-import { Button, ButtonTypes, ButtonVariants } from "../../../design";
 
 export interface IFaqItem {
   question: string;
@@ -100,28 +99,28 @@ export const FaqSection: React.FC<IFaqSectionProps> = ({
         {GENERAL_FAQS.map((faq, i) => (
           <div
             key={i}
-            className="al-surface al-surface-hover rounded-2xl overflow-hidden transition-all duration-300"
+            className="al-surface al-surface-hover rounded-2xl transition-all duration-300"
           >
-            <Button
-              type={ButtonTypes.BUTTON}
-              variant={ButtonVariants.TERTIARY}
-              fullWidth
+            <button
+              type="button"
               onClick={() => setActiveFaq(activeFaq === i ? null : i)}
-              className="w-full! justify-between! border-0! bg-transparent! py-4! px-6! text-left! font-semibold! text-sm! sm:text-base! hover:text-primary-light!"
+              className={`w-full flex items-center justify-between gap-4 py-4 px-6 text-left font-semibold text-sm sm:text-base text-base-content hover:text-primary-light transition-colors duration-200 cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/40 ${
+                activeFaq === i ? "rounded-t-2xl" : "rounded-2xl"
+              }`}
               aria-expanded={activeFaq === i}
             >
-              <span className="flex-1 text-left">{faq.question}</span>
+              <span className="flex-1 min-w-0 text-left">{faq.question}</span>
               <iconsLib.chevronDown
-                className={`w-5 h-5 shrink-0 transition-transform duration-300 ${
+                className={`w-5 h-5 shrink-0 transition-transform duration-200 ${
                   activeFaq === i
                     ? "rotate-180 text-primary"
                     : "text-base-content/50"
                 }`}
               />
-            </Button>
+            </button>
             {activeFaq === i && (
-              <div className="px-6 pb-5 pt-1 text-sm text-base-content/80 leading-relaxed border-t border-glass-border/40 font-primary">
-                {faq.answer}
+              <div className="px-6 pb-5 pt-0 text-sm text-base-content/80 leading-relaxed font-primary">
+                <div className="border-t border-base-content/10 pt-3.5">{faq.answer}</div>
               </div>
             )}
           </div>

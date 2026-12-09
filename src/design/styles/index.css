@@ -19,6 +19,10 @@
     background-color: var(--color-base-100);
   }
 
+  textarea {
+    resize: none;
+  }
+
   /* Sleek Thin Scrollbar matching Rex9 */
   ::-webkit-scrollbar {
     width: 6px;

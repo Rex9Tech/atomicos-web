@@ -62,7 +62,7 @@ export const Button: React.FC<IButtonProps> = ({
   const buttonClasses = cn(
     "inline-flex items-center justify-center whitespace-nowrap select-none",
     "font-medium transition-all duration-200 ease-out",
-    "rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary/40",
+    "rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-base-100 focus-visible:ring-primary/40",
     variants[variant],
     sizes[size] || sizes[ComponentSizes.MD],
     fullWidth && "w-full",
