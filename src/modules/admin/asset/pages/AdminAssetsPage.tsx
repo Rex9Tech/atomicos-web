@@ -483,33 +483,38 @@ export const AdminAssetsPage: React.FC<IAdminAssetsPageProps> = ({
     ];
   }, [isActive]);
 
-  const handleCompress = async (asset: IAdminAsset) => {
-    setCompressingId(asset.id);
-    try {
-      const result = await Admin.AssetController.compressAsset(asset.id);
-      if (result.success) {
-        toast.info(result.message || "Compression enqueued successfully");
-        setAssets((prevAssets) =>
-          prevAssets.map((a) =>
-            a.id === asset.id ? { ...a, status: ASSET_STATUSES.PROCESSING } : a,
-          ),
-        );
-      } else if (result.isOptimal) {
-        toast.info(
-          result.error || t(AppLocales.Admin.Assets.Compression.AtMinSize),
-        );
-        setAssets((prevAssets) =>
-          prevAssets.map((a) =>
-            a.id === asset.id ? { ...a, status: ASSET_STATUSES.OPTIMAL } : a,
-          ),
-        );
-      } else {
-        toast.error(result.error || "Failed to trigger compression");
+  const handleCompress = useCallback(
+    async (asset: IAdminAsset) => {
+      setCompressingId(asset.id);
+      try {
+        const result = await Admin.AssetController.compressAsset(asset.id);
+        if (result.success) {
+          toast.info(result.message || "Compression enqueued successfully");
+          setAssets((prevAssets) =>
+            prevAssets.map((a) =>
+              a.id === asset.id
+                ? { ...a, status: ASSET_STATUSES.PROCESSING }
+                : a,
+            ),
+          );
+        } else if (result.isOptimal) {
+          toast.info(
+            result.error || t(AppLocales.Admin.Assets.Compression.AtMinSize),
+          );
+          setAssets((prevAssets) =>
+            prevAssets.map((a) =>
+              a.id === asset.id ? { ...a, status: ASSET_STATUSES.OPTIMAL } : a,
+            ),
+          );
+        } else {
+          toast.error(result.error || "Failed to trigger compression");
+        }
+      } finally {
+        setCompressingId(null);
       }
-    } finally {
-      setCompressingId(null);
-    }
-  };
+    },
+    [toast],
+  );
 
   const columns: IAdminTableColumn<IAdminAsset>[] = useMemo(() => {
     const base: IAdminTableColumn<IAdminAsset>[] = [
@@ -718,7 +723,7 @@ export const AdminAssetsPage: React.FC<IAdminAssetsPageProps> = ({
     }
 
     return base;
-  }, [isActive, navigate, canUpdate, compressingId]);
+  }, [isActive, navigate, canUpdate, compressingId, handleCompress]);
 
   return (
     <div className="space-y-6">

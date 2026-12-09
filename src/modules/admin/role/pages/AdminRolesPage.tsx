@@ -93,18 +93,21 @@ export const AdminRolesPage: React.FC<IAdminRolesPageProps> = ({
     };
   }, [fetchRoles]);
 
-  const handleUndiscard = async (role: IAdminRole) => {
-    setLoading(true);
-    const result = await RoleController.undiscardRole(role.id);
-    setLoading(false);
+  const handleUndiscard = useCallback(
+    async (role: IAdminRole) => {
+      setLoading(true);
+      const result = await RoleController.undiscardRole(role.id);
+      setLoading(false);
 
-    if (result.success) {
-      toast.success(t(AppLocales.Admin.Roles.Toasts.RestoreSuccess));
-      void fetchRoles();
-    } else {
-      toast.error(result.error || t(AppLocales.Admin.Roles.Errors.Update));
-    }
-  };
+      if (result.success) {
+        toast.success(t(AppLocales.Admin.Roles.Toasts.RestoreSuccess));
+        void fetchRoles();
+      } else {
+        toast.error(result.error || t(AppLocales.Admin.Roles.Errors.Update));
+      }
+    },
+    [fetchRoles, setLoading, toast],
+  );
 
   const columns = useMemo<IAdminTableColumn<IAdminRole>[]>(
     () => [
@@ -196,7 +199,7 @@ export const AdminRolesPage: React.FC<IAdminRolesPageProps> = ({
         ),
       },
     ],
-    [navigate, toast, view],
+    [handleUndiscard, navigate, view],
   );
 
   const handleDiscard = async () => {

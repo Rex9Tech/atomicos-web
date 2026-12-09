@@ -198,47 +198,64 @@ class AiController {
     }
 
     const response = await AiService.chat(request);
-    const envelope = response.data || {};
-    const { status, data, meta } = envelope as {
-      status?: IApiResponseStatus;
-      data?: any;
-      meta?: any;
-    };
+    const envelope = (response.data || {}) as Record<string, unknown>;
+    const status = envelope.status as IApiResponseStatus | undefined;
+    const data = envelope.data;
+    const meta =
+      envelope.meta && typeof envelope.meta === "object"
+        ? (envelope.meta as Record<string, unknown>)
+        : undefined;
 
     if (status?.success && data) {
-      const envelopeAny = envelope as Record<string, any>;
+      const dataRecord =
+        typeof data === "object" && !Array.isArray(data)
+          ? (data as Record<string, unknown>)
+          : undefined;
+      const dataMeta =
+        dataRecord?.meta && typeof dataRecord.meta === "object"
+          ? (dataRecord.meta as Record<string, unknown>)
+          : undefined;
       const rawList =
-        data.messages ||
+        dataRecord?.messages ||
         meta?.messages ||
-        data.meta?.messages ||
-        envelopeAny.messages;
+        dataMeta?.messages ||
+        envelope.messages;
       let parsedMessages: IMessage[] = [];
 
       if (Array.isArray(rawList) && rawList.length > 0) {
-        parsedMessages = rawList.map((m: any) => parseRecord<IMessage>(m));
+        parsedMessages = rawList.map((m) =>
+          parseRecord<IMessage>(m as IJsonApiResource<IMessage> | IMessage),
+        );
       } else if (Array.isArray(data)) {
-        parsedMessages = data.map((m: any) => parseRecord<IMessage>(m));
-      } else if (data.data) {
-        const single = parseRecord<IMessage>(data.data);
+        parsedMessages = data.map((m) =>
+          parseRecord<IMessage>(m as IJsonApiResource<IMessage> | IMessage),
+        );
+      } else if (dataRecord?.data) {
+        const single = parseRecord<IMessage>(
+          dataRecord.data as IJsonApiResource<IMessage> | IMessage,
+        );
         if (single) {
           parsedMessages = [single];
         }
       } else {
-        const single = parseRecord<IMessage>(data);
+        const single = parseRecord<IMessage>(
+          data as IJsonApiResource<IMessage> | IMessage,
+        );
         if (single) {
           parsedMessages = [single];
         }
       }
 
-      const resolvedRoomId =
+      const rawRoomId =
         meta?.room_id ||
-        data.meta?.room_id ||
-        data.room_id ||
-        envelopeAny.room_id ||
+        dataMeta?.room_id ||
+        dataRecord?.room_id ||
+        envelope.room_id ||
         parsedMessages[0]?.room_id ||
         roomId ||
         this.currentRoomId ||
         "";
+      const resolvedRoomId = typeof rawRoomId === "string" ? rawRoomId : "";
 
       if (resolvedRoomId) {
         this.currentRoomId = resolvedRoomId;

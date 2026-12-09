@@ -190,20 +190,23 @@ export const AdminLogsPage: React.FC<IAdminLogsPageProps> = ({
     [toast],
   );
 
-  const handleUndiscard = async (log: IAdminLog) => {
-    setLoading(true);
-    const result = await Admin.LogController.undiscardLog(log.id);
-    setLoading(false);
+  const handleUndiscard = useCallback(
+    async (log: IAdminLog) => {
+      setLoading(true);
+      const result = await Admin.LogController.undiscardLog(log.id);
+      setLoading(false);
 
-    if (result.success) {
-      toast.success(t(AppLocales.Admin.Logs.Toasts.RestoreSuccess));
-      void loadLogs();
-    } else {
-      toast.error(
-        result.error || t(AppLocales.Admin.Logs.Errors.RestoreFailed),
-      );
-    }
-  };
+      if (result.success) {
+        toast.success(t(AppLocales.Admin.Logs.Toasts.RestoreSuccess));
+        void loadLogs();
+      } else {
+        toast.error(
+          result.error || t(AppLocales.Admin.Logs.Errors.RestoreFailed),
+        );
+      }
+    },
+    [loadLogs, setLoading, toast],
+  );
 
   const handleDiscard = async () => {
     if (!discardTarget) return;
@@ -358,7 +361,7 @@ export const AdminLogsPage: React.FC<IAdminLogsPageProps> = ({
         ),
       },
     ],
-    [copiedLogId, handleCopyLog, view],
+    [copiedLogId, handleCopyLog, handleUndiscard, view],
   );
 
   return (

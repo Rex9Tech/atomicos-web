@@ -160,7 +160,7 @@ export const AdminCreditsPage: React.FC = () => {
   }, [loadCredits]);
 
   const sourceOptions = useMemo(() => {
-    const merged = new Set<string>([...KNOWN_SOURCES]);
+    const merged = new Set<string>(KNOWN_SOURCES);
     if (summary) {
       Object.keys(summary.spend_by_source).forEach((key) =>
         merged.add(key.startsWith("purchase") ? "purchase" : key),

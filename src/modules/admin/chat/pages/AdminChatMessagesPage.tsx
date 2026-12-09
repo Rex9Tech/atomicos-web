@@ -132,18 +132,21 @@ export const AdminChatMessagesPage: React.FC<IAdminChatMessagesPageProps> = ({
     };
   }, [loadMessages]);
 
-  const handleUndiscard = async (message: IAdminChatMessage) => {
-    setLoading(true);
-    const result = await ChatController.undiscardMessage(message.id);
-    setLoading(false);
+  const handleUndiscard = useCallback(
+    async (message: IAdminChatMessage) => {
+      setLoading(true);
+      const result = await ChatController.undiscardMessage(message.id);
+      setLoading(false);
 
-    if (result.success) {
-      toast.success(t(AppLocales.Admin.Chat.Toasts.MessageRestoreSuccess));
-      void loadMessages();
-    } else {
-      toast.error(result.error || t(AppLocales.Admin.Chat.Errors.UpdateMessage));
-    }
-  };
+      if (result.success) {
+        toast.success(t(AppLocales.Admin.Chat.Toasts.MessageRestoreSuccess));
+        void loadMessages();
+      } else {
+        toast.error(result.error || t(AppLocales.Admin.Chat.Errors.UpdateMessage));
+      }
+    },
+    [loadMessages, setLoading, toast],
+  );
 
   const columns = useMemo<IAdminTableColumn<IAdminChatMessage>[]>(
     () => [
@@ -223,7 +226,7 @@ export const AdminChatMessagesPage: React.FC<IAdminChatMessagesPageProps> = ({
         ),
       },
     ],
-    [navigate, view],
+    [handleUndiscard, navigate, view],
   );
 
   const handleDiscard = async () => {

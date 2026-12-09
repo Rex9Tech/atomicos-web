@@ -121,18 +121,21 @@ export const AdminChatRoomsPage: React.FC<IAdminChatRoomsPageProps> = ({
     };
   }, [loadRooms]);
 
-  const handleUndiscard = async (room: IAdminChatRoom) => {
-    setLoading(true);
-    const result = await ChatController.undiscardRoom(room.id);
-    setLoading(false);
+  const handleUndiscard = useCallback(
+    async (room: IAdminChatRoom) => {
+      setLoading(true);
+      const result = await ChatController.undiscardRoom(room.id);
+      setLoading(false);
 
-    if (result.success) {
-      toast.success(t(AppLocales.Admin.Chat.Toasts.RoomRestoreSuccess));
-      void loadRooms();
-    } else {
-      toast.error(result.error || t(AppLocales.Admin.Chat.Errors.UpdateRoom));
-    }
-  };
+      if (result.success) {
+        toast.success(t(AppLocales.Admin.Chat.Toasts.RoomRestoreSuccess));
+        void loadRooms();
+      } else {
+        toast.error(result.error || t(AppLocales.Admin.Chat.Errors.UpdateRoom));
+      }
+    },
+    [loadRooms, setLoading, toast],
+  );
 
   const columns = useMemo<IAdminTableColumn<IAdminChatRoom>[]>(
     () => [
@@ -210,7 +213,7 @@ export const AdminChatRoomsPage: React.FC<IAdminChatRoomsPageProps> = ({
         ),
       },
     ],
-    [navigate, view],
+    [handleUndiscard, navigate, view],
   );
 
   const handleDiscard = async () => {

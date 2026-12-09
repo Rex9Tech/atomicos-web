@@ -82,10 +82,9 @@ export const AdminCouponDetailPage: React.FC = () => {
       setError(couponRes.error || t(AppLocales.Admin.Coupons.Errors.LoadOne));
     }
     setLoading(false);
-  }, [id, setLoading]);
+  }, [id, setLoading, t]);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     void loadCouponData();
   }, [loadCouponData]);
 

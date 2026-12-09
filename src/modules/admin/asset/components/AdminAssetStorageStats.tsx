@@ -46,7 +46,6 @@ export const AdminAssetStorageStats: React.FC<IAdminAssetStorageStatsProps> = ({
 
   useEffect(() => {
     // Initial remote synchronization intentionally drives this component's loading state.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchStats();
   }, [fetchStats]);
 

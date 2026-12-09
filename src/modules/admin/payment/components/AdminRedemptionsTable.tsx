@@ -134,10 +134,9 @@ export const AdminRedemptionsTable: React.FC<IAdminRedemptionsTableProps> = ({
     }
 
     setLoading(false);
-  }, [couponId, page, paymentType, search, sortBy, sortOrder, permissionsLoading, can, setLoading]);
+  }, [couponId, page, paymentType, search, sortBy, sortOrder, permissionsLoading, can, setLoading, t]);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     void loadRedemptions();
   }, [loadRedemptions]);
 
@@ -259,7 +258,7 @@ export const AdminRedemptionsTable: React.FC<IAdminRedemptionsTableProps> = ({
         ),
       },
     ],
-    [hideCouponColumn, navigate],
+    [hideCouponColumn, navigate, t],
   );
 
   return (

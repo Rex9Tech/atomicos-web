@@ -149,8 +149,8 @@ export const CheckoutDialog: React.FC<ICheckoutDialogProps> = ({
 
   // Poll our backend (updated by the verified webhook) while the QR is pending
   useEffect(() => {
-    if (!mmpayQr || qrStatus !== "pending" || !isOpen) return;
-    const orderId = mmpayQr.orderId;
+    const orderId = mmpayQr?.orderId;
+    if (!orderId || qrStatus !== "pending" || !isOpen) return;
     const poll = async () => {
       const res = await PaymentController.getMmpayStatus(orderId);
       if (!res.success) return; // transient failure - try again next tick
@@ -166,8 +166,7 @@ export const CheckoutDialog: React.FC<ICheckoutDialogProps> = ({
     };
     const id = window.setInterval(poll, 4000);
     return () => window.clearInterval(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mmpayQr?.orderId, qrStatus, isOpen]);
+  }, [isOpen, mmpayQr?.orderId, onClose, onSuccess, qrStatus, success, t]);
 
   if (!product) return null;
 

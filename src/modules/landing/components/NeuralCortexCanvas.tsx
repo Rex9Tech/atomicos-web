@@ -184,6 +184,8 @@ function buildGraph(): { nodes: INodeItem[]; edges: IEdgeItem[] } {
   return { nodes, edges };
 }
 
+const NEURAL_GRAPH = buildGraph();
+
 function drawJaggedBolt(
   ctx: CanvasRenderingContext2D,
   x1: number,
@@ -234,10 +236,6 @@ export const NeuralCortexCanvas: React.FC<INeuralCortexCanvasProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const graphRef = useRef<{ nodes: INodeItem[]; edges: IEdgeItem[] } | null>(null);
-  if (!graphRef.current) {
-    graphRef.current = buildGraph();
-  }
 
   const [viewMode, setViewMode] = useState<NeuralViewMode>("sphere");
   const [orbitEnabled, setOrbitEnabled] = useState(true);
@@ -325,7 +323,7 @@ export const NeuralCortexCanvas: React.FC<INeuralCortexCanvasProps> = ({
         color: spec.color,
         seed: pulseTrigger + Math.random(),
       });
-      const edges = graphRef.current?.edges ?? [];
+      const edges = NEURAL_GRAPH.edges;
       for (let i = 0; i < edges.length; i++) {
         const edge = edges[i];
         if (edge.a === targetNodeIdx || edge.b === targetNodeIdx) {
@@ -354,12 +352,12 @@ export const NeuralCortexCanvas: React.FC<INeuralCortexCanvasProps> = ({
 
   // Seed initial ambient impulses once
   useEffect(() => {
-    const edges = graphRef.current?.edges ?? [];
+    const edges = NEURAL_GRAPH.edges;
     if (edges.length === 0 || stateRef.current.pulses.length > 0) return;
     const rand = createDeterministicRng(77);
     for (let i = 0; i < 18; i++) {
       const edgeIdx = Math.floor(rand() * edges.length);
-      const node = graphRef.current!.nodes[edges[edgeIdx].b];
+      const node = NEURAL_GRAPH.nodes[edges[edgeIdx].b];
       const color =
         node && node.clusterIndex >= 0
           ? CLUSTERS[node.clusterIndex].color
@@ -419,7 +417,7 @@ export const NeuralCortexCanvas: React.FC<INeuralCortexCanvasProps> = ({
       lastTime = now;
 
       const ctx = canvas.getContext("2d");
-      if (!ctx || !graphRef.current) return;
+      if (!ctx) return;
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const width = canvas.width / dpr;
@@ -497,9 +495,8 @@ export const NeuralCortexCanvas: React.FC<INeuralCortexCanvasProps> = ({
       ctx.stroke();
       ctx.restore();
 
-      const { nodes, edges } = graphRef.current;
-      const projected: Array<{ x: number; y: number; scale: number; z: number }> =
-        new Array(nodes.length);
+      const { nodes, edges } = NEURAL_GRAPH;
+      const projected: Array<{ x: number; y: number; scale: number; z: number }> = [];
 
       for (let i = 0; i < nodes.length; i++) {
         const node = nodes[i];
