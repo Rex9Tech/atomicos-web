@@ -24,6 +24,7 @@ import {
 import {
   AI_PROVIDER_OPTIONS,
   AI_PROVIDER_MODELS,
+  DEFAULT_AI_PROVIDER,
 } from "../constants";
 import { t, AppLocales } from "../../../../locales";
 
@@ -40,7 +41,7 @@ export const AdminAiProfileEditPage: React.FC = () => {
   const [alertMessage, setAlertMessage] = useState("");
 
   const [name, setName] = useState("");
-  const [provider, setProvider] = useState<string>("deepseek");
+  const [provider, setProvider] = useState<string>(DEFAULT_AI_PROVIDER);
   const [enabled, setEnabled] = useState(true);
   const [model, setModel] = useState("");
   const [isCustomModel, setIsCustomModel] = useState(false);
@@ -92,7 +93,7 @@ export const AdminAiProfileEditPage: React.FC = () => {
         const p = result.profile;
         setProfile(p);
         setName(p.name || "");
-        const prov = p.provider || "deepseek";
+        const prov = p.provider || DEFAULT_AI_PROVIDER;
         setProvider(prov);
         setEnabled(p.enabled);
         setModel(p.model || "");
@@ -135,7 +136,7 @@ export const AdminAiProfileEditPage: React.FC = () => {
     }
 
     const values: IAdminAiProfileFormValues = {
-      provider: provider.trim() || "deepseek",
+      provider: provider.trim() || DEFAULT_AI_PROVIDER,
       name: name.trim(),
       enabled,
       model: model.trim(),

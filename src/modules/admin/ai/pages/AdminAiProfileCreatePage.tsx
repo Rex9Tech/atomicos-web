@@ -21,6 +21,8 @@ import {
   AI_PROVIDER_OPTIONS,
   AI_PROVIDER_MODELS,
   AI_PROFILE_KEY_PRESETS,
+  DEFAULT_AI_MODEL,
+  DEFAULT_AI_PROVIDER,
 } from "../constants";
 import { t, AppLocales } from "../../../../locales";
 
@@ -35,9 +37,9 @@ export const AdminAiProfileCreatePage: React.FC = () => {
 
   const [key, setKey] = useState("");
   const [name, setName] = useState("");
-  const [provider, setProvider] = useState<string>("deepseek");
+  const [provider, setProvider] = useState<string>(DEFAULT_AI_PROVIDER);
   const [enabled, setEnabled] = useState(true);
-  const [model, setModel] = useState<string>("deepseek-chat");
+  const [model, setModel] = useState<string>(DEFAULT_AI_MODEL);
   const [isCustomModel, setIsCustomModel] = useState(false);
   const [temperature, setTemperature] = useState<string>("0.7");
   const [maxOutputTokens, setMaxOutputTokens] = useState<string>("2000");
@@ -94,7 +96,7 @@ export const AdminAiProfileCreatePage: React.FC = () => {
 
     const values: IAdminAiProfileFormValues = {
       key: normalizedKey,
-      provider: provider.trim() || "deepseek",
+      provider: provider.trim() || DEFAULT_AI_PROVIDER,
       name: name.trim(),
       enabled,
       model: model.trim(),

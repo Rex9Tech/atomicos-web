@@ -40,30 +40,38 @@ export type TAdminAiRunStatus =
   (typeof ADMIN_AI_RUN_STATUS)[keyof typeof ADMIN_AI_RUN_STATUS];
 
 export const AI_PROVIDERS = {
-  DEEPSEEK: "deepseek",
   GEMINI: "gemini",
+  DEEPSEEK: "deepseek",
 } as const;
 
+export const DEFAULT_AI_PROVIDER = AI_PROVIDERS.GEMINI;
+export const DEFAULT_AI_MODEL = "gemini-3.5-flash";
+
 export const AI_PROVIDER_OPTIONS = [
-  { value: "deepseek", label: "DeepSeek" },
   { value: "gemini", label: "Google Gemini" },
+  { value: "deepseek", label: "DeepSeek" },
 ] as const;
 
 export const AI_PROVIDER_MODELS: Record<
   string,
   { value: string; label: string }[]
 > = {
+  gemini: [
+    { value: "gemini-3.5-flash", label: "Gemini 3.5 Flash" },
+    { value: "gemini-3.8-flash", label: "Gemini 3.8 Flash" },
+    { value: "gemini-3.6-flash", label: "Gemini 3.6 Flash" },
+    { value: "gemini-3.5-flash-lite", label: "Gemini 3.5 Flash-Lite" },
+    { value: "gemini-3.1-pro-preview", label: "Gemini 3.1 Pro (Preview)" },
+    { value: "gemini-3.1-flash-lite", label: "Gemini 3.1 Flash-Lite" },
+    { value: "gemini-3-flash-preview", label: "Gemini 3 Flash (Preview)" },
+    { value: "gemini-2.5-flash", label: "Gemini 2.5 Flash" },
+    { value: "gemini-2.5-flash-lite", label: "Gemini 2.5 Flash-Lite" },
+    { value: "gemini-2.5-pro", label: "Gemini 2.5 Pro" },
+  ],
   deepseek: [
     { value: "deepseek-chat", label: "DeepSeek Chat (V3)" },
     { value: "deepseek-reasoner", label: "DeepSeek Reasoner (R1)" },
     { value: "deepseek-v4-flash", label: "DeepSeek V4 Flash" },
-  ],
-  gemini: [
-    { value: "gemini-2.5-flash", label: "Gemini 2.5 Flash" },
-    { value: "gemini-2.5-pro", label: "Gemini 2.5 Pro" },
-    { value: "gemini-2.0-flash", label: "Gemini 2.0 Flash" },
-    { value: "gemini-1.5-flash", label: "Gemini 1.5 Flash" },
-    { value: "gemini-1.5-pro", label: "Gemini 1.5 Pro" },
   ],
 };
 
