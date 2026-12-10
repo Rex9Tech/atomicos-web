@@ -282,6 +282,16 @@ export const AdminAssetsPage: React.FC<IAdminAssetsPageProps> = ({
     updateSearchParams({ page: newPage.toString() });
   };
 
+  const removeAssetsLocal = useCallback((ids: string[]) => {
+    const idSet = new Set(ids);
+    setAssets((prev) => prev.filter((item) => !idSet.has(item.id)));
+    setPagination((prev) =>
+      prev
+        ? { ...prev, total_count: Math.max(0, prev.total_count - ids.length) }
+        : prev,
+    );
+  }, []);
+
   // Active view actions
   const handleDiscard = async () => {
     if (!assetToDiscard) return;
@@ -292,12 +302,13 @@ export const AdminAssetsPage: React.FC<IAdminAssetsPageProps> = ({
         assetToDiscard.id,
       );
       if (result.success) {
+        const removedId = assetToDiscard.id;
         toast.success(
           result.message || t(AppLocales.Admin.Assets.Toasts.DiscardSuccess),
         );
         setIsDiscardOpen(false);
         setAssetToDiscard(null);
-        fetchAssets();
+        removeAssetsLocal([removedId]);
       } else {
         toast.error(
           result.error || t(AppLocales.Admin.Assets.Errors.DiscardFailed),
@@ -318,12 +329,13 @@ export const AdminAssetsPage: React.FC<IAdminAssetsPageProps> = ({
         assetToUndiscard.id,
       );
       if (result.success) {
+        const removedId = assetToUndiscard.id;
         toast.success(
           result.message || t(AppLocales.Admin.Assets.Toasts.RestoreSuccess),
         );
         setIsUndiscardOpen(false);
         setAssetToUndiscard(null);
-        fetchAssets();
+        removeAssetsLocal([removedId]);
       } else {
         toast.error(
           result.error || t(AppLocales.Admin.Assets.Errors.RestoreFailed),
@@ -343,12 +355,13 @@ export const AdminAssetsPage: React.FC<IAdminAssetsPageProps> = ({
         assetToDestroy.id,
       );
       if (result.success) {
+        const removedId = assetToDestroy.id;
         toast.success(
           result.message || t(AppLocales.Admin.Assets.Toasts.DestroySuccess),
         );
         setIsDestroyOpen(false);
         setAssetToDestroy(null);
-        fetchAssets();
+        removeAssetsLocal([removedId]);
       } else {
         toast.error(
           result.error || t(AppLocales.Admin.Assets.Errors.DestroyFailed),
@@ -369,6 +382,7 @@ export const AdminAssetsPage: React.FC<IAdminAssetsPageProps> = ({
     try {
       const result = await Admin.AssetController.discardBatch(selectedIds);
       if (result.success) {
+        const removedIds = [...selectedIds];
         toast.success(
           result.message ||
             t(AppLocales.Admin.Assets.Toasts.BatchDiscardSuccess, {
@@ -377,7 +391,7 @@ export const AdminAssetsPage: React.FC<IAdminAssetsPageProps> = ({
         );
         setIsBatchDiscardOpen(false);
         setSelectedIds([]);
-        fetchAssets();
+        removeAssetsLocal(removedIds);
       } else {
         toast.error(
           result.error || t(AppLocales.Admin.Assets.Errors.DiscardFailed),
@@ -394,6 +408,7 @@ export const AdminAssetsPage: React.FC<IAdminAssetsPageProps> = ({
     try {
       const result = await Admin.AssetController.undiscardBatch(selectedIds);
       if (result.success) {
+        const removedIds = [...selectedIds];
         toast.success(
           result.message ||
             t(AppLocales.Admin.Assets.Toasts.BatchRestoreSuccess, {
@@ -402,7 +417,7 @@ export const AdminAssetsPage: React.FC<IAdminAssetsPageProps> = ({
         );
         setIsBatchUndiscardOpen(false);
         setSelectedIds([]);
-        fetchAssets();
+        removeAssetsLocal(removedIds);
       } else {
         toast.error(
           result.error || t(AppLocales.Admin.Assets.Errors.RestoreFailed),
@@ -419,6 +434,7 @@ export const AdminAssetsPage: React.FC<IAdminAssetsPageProps> = ({
     try {
       const result = await Admin.AssetController.destroyBatch(selectedIds);
       if (result.success) {
+        const removedIds = [...selectedIds];
         toast.success(
           result.message ||
             t(AppLocales.Admin.Assets.Toasts.BatchDestroySuccess, {
@@ -427,7 +443,7 @@ export const AdminAssetsPage: React.FC<IAdminAssetsPageProps> = ({
         );
         setIsBatchDestroyOpen(false);
         setSelectedIds([]);
-        fetchAssets();
+        removeAssetsLocal(removedIds);
       } else {
         toast.error(
           result.error || t(AppLocales.Admin.Assets.Errors.DestroyFailed),
@@ -445,7 +461,10 @@ export const AdminAssetsPage: React.FC<IAdminAssetsPageProps> = ({
         result.message || t(AppLocales.Admin.Assets.Toasts.RecycleBinEmptied),
       );
       setSelectedIds([]);
-      fetchAssets();
+      setAssets([]);
+      setPagination((prev) =>
+        prev ? { ...prev, total_count: 0, total_pages: 0 } : prev,
+      );
     } else {
       toast.error(
         result.error || t(AppLocales.Admin.Assets.Errors.DestroyFailed),

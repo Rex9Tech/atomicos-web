@@ -195,6 +195,16 @@ export const AdminUserNotificationsPage: React.FC<
     void fetchNotifications();
   }, [fetchNotifications]);
 
+  const removeNotificationsLocal = useCallback((ids: string[]) => {
+    const idSet = new Set(ids);
+    setNotifications((prev) => prev.filter((item) => !idSet.has(item.id)));
+    setPagination((prev) =>
+      prev
+        ? { ...prev, total_count: Math.max(0, prev.total_count - ids.length) }
+        : prev,
+    );
+  }, []);
+
   // Handle single actions
   const handleDiscard = async () => {
     if (!discardTarget) return;
@@ -204,6 +214,7 @@ export const AdminUserNotificationsPage: React.FC<
         discardTarget.id,
       );
       if (res.success) {
+        const removedId = discardTarget.id;
         toast.success(
           t(
             AppLocales.Admin.Notifications.UserNotifications.Toasts
@@ -211,8 +222,8 @@ export const AdminUserNotificationsPage: React.FC<
           ),
         );
         setDiscardTarget(null);
-        setSelectedIds((prev) => prev.filter((id) => id !== discardTarget.id));
-        void fetchNotifications();
+        setSelectedIds((prev) => prev.filter((id) => id !== removedId));
+        removeNotificationsLocal([removedId]);
       } else {
         toast.error(res.error || "Failed to discard notification");
       }
@@ -229,6 +240,7 @@ export const AdminUserNotificationsPage: React.FC<
         undiscardTarget.id,
       );
       if (res.success) {
+        const removedId = undiscardTarget.id;
         toast.success(
           t(
             AppLocales.Admin.Notifications.UserNotifications.Toasts
@@ -236,10 +248,8 @@ export const AdminUserNotificationsPage: React.FC<
           ),
         );
         setUndiscardTarget(null);
-        setSelectedIds((prev) =>
-          prev.filter((id) => id !== undiscardTarget.id),
-        );
-        void fetchNotifications();
+        setSelectedIds((prev) => prev.filter((id) => id !== removedId));
+        removeNotificationsLocal([removedId]);
       } else {
         toast.error(res.error || "Failed to restore notification");
       }
@@ -256,6 +266,7 @@ export const AdminUserNotificationsPage: React.FC<
         destroyTarget.id,
       );
       if (res.success) {
+        const removedId = destroyTarget.id;
         toast.success(
           t(
             AppLocales.Admin.Notifications.UserNotifications.Toasts
@@ -263,8 +274,8 @@ export const AdminUserNotificationsPage: React.FC<
           ),
         );
         setDestroyTarget(null);
-        setSelectedIds((prev) => prev.filter((id) => id !== destroyTarget.id));
-        void fetchNotifications();
+        setSelectedIds((prev) => prev.filter((id) => id !== removedId));
+        removeNotificationsLocal([removedId]);
       } else {
         toast.error(res.error || "Failed to permanently delete notification");
       }
@@ -281,6 +292,7 @@ export const AdminUserNotificationsPage: React.FC<
       const res =
         await NotificationController.batchDiscardUserNotifications(selectedIds);
       if (res.success) {
+        const removedIds = [...selectedIds];
         toast.success(
           t(
             AppLocales.Admin.Notifications.UserNotifications.Toasts
@@ -290,7 +302,7 @@ export const AdminUserNotificationsPage: React.FC<
         );
         setIsBatchDiscardOpen(false);
         setSelectedIds([]);
-        void fetchNotifications();
+        removeNotificationsLocal(removedIds);
       } else {
         toast.error(res.error || "Failed to batch discard notifications");
       }
@@ -308,6 +320,7 @@ export const AdminUserNotificationsPage: React.FC<
           selectedIds,
         );
       if (res.success) {
+        const removedIds = [...selectedIds];
         toast.success(
           t(
             AppLocales.Admin.Notifications.UserNotifications.Toasts
@@ -317,7 +330,7 @@ export const AdminUserNotificationsPage: React.FC<
         );
         setIsBatchUndiscardOpen(false);
         setSelectedIds([]);
-        void fetchNotifications();
+        removeNotificationsLocal(removedIds);
       } else {
         toast.error(res.error || "Failed to batch restore notifications");
       }
@@ -333,6 +346,7 @@ export const AdminUserNotificationsPage: React.FC<
       const res =
         await NotificationController.batchDestroyUserNotifications(selectedIds);
       if (res.success) {
+        const removedIds = [...selectedIds];
         toast.success(
           t(
             AppLocales.Admin.Notifications.UserNotifications.Toasts
@@ -342,7 +356,7 @@ export const AdminUserNotificationsPage: React.FC<
         );
         setIsBatchDestroyOpen(false);
         setSelectedIds([]);
-        void fetchNotifications();
+        removeNotificationsLocal(removedIds);
       } else {
         toast.error(res.error || "Failed to batch delete notifications");
       }
@@ -363,7 +377,10 @@ export const AdminUserNotificationsPage: React.FC<
           ),
         );
         setSelectedIds([]);
-        void fetchNotifications();
+        setNotifications([]);
+        setPagination((prev) =>
+          prev ? { ...prev, total_count: 0, total_pages: 0 } : prev,
+        );
       } else {
         toast.error(res.error || "Failed to empty recycle bin");
       }

@@ -101,12 +101,12 @@ export const AdminRolesPage: React.FC<IAdminRolesPageProps> = ({
 
       if (result.success) {
         toast.success(t(AppLocales.Admin.Roles.Toasts.RestoreSuccess));
-        void fetchRoles();
+        setRoles((prev) => prev.filter((item) => item.id !== role.id));
       } else {
         toast.error(result.error || t(AppLocales.Admin.Roles.Errors.Update));
       }
     },
-    [fetchRoles, setLoading, toast],
+    [setLoading, toast],
   );
 
   const columns = useMemo<IAdminTableColumn<IAdminRole>[]>(
@@ -211,9 +211,10 @@ export const AdminRolesPage: React.FC<IAdminRolesPageProps> = ({
     setLoading(false);
 
     if (result.success) {
+      const removedId = discardTarget.id;
       toast.success(t(AppLocales.Admin.Roles.Toasts.DiscardSuccess));
       setDiscardTarget(null);
-      void fetchRoles();
+      setRoles((prev) => prev.filter((item) => item.id !== removedId));
     } else {
       toast.error(result.error || t(AppLocales.Admin.Roles.Errors.Delete));
     }

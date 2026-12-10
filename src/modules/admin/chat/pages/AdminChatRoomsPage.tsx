@@ -121,6 +121,15 @@ export const AdminChatRoomsPage: React.FC<IAdminChatRoomsPageProps> = ({
     };
   }, [loadRooms]);
 
+  const removeRoomLocal = useCallback((id: string) => {
+    setRooms((prev) => prev.filter((item) => item.id !== id));
+    setPagination((prev) =>
+      prev
+        ? { ...prev, total_count: Math.max(0, prev.total_count - 1) }
+        : prev,
+    );
+  }, []);
+
   const handleUndiscard = useCallback(
     async (room: IAdminChatRoom) => {
       setLoading(true);
@@ -129,12 +138,12 @@ export const AdminChatRoomsPage: React.FC<IAdminChatRoomsPageProps> = ({
 
       if (result.success) {
         toast.success(t(AppLocales.Admin.Chat.Toasts.RoomRestoreSuccess));
-        void loadRooms();
+        removeRoomLocal(room.id);
       } else {
         toast.error(result.error || t(AppLocales.Admin.Chat.Errors.UpdateRoom));
       }
     },
-    [loadRooms, setLoading, toast],
+    [removeRoomLocal, setLoading, toast],
   );
 
   const columns = useMemo<IAdminTableColumn<IAdminChatRoom>[]>(
@@ -225,9 +234,10 @@ export const AdminChatRoomsPage: React.FC<IAdminChatRoomsPageProps> = ({
     setLoading(false);
 
     if (result.success) {
+      const removedId = discardTarget.id;
       toast.success(t(AppLocales.Admin.Chat.Toasts.RoomDiscardSuccess));
       setDiscardTarget(null);
-      void loadRooms();
+      removeRoomLocal(removedId);
     } else {
       toast.error(result.error || t(AppLocales.Admin.Chat.Errors.DeleteRoom));
     }
@@ -241,9 +251,10 @@ export const AdminChatRoomsPage: React.FC<IAdminChatRoomsPageProps> = ({
     setLoading(false);
 
     if (result.success) {
+      const removedId = destroyTarget.id;
       toast.success(t(AppLocales.Admin.Chat.Toasts.RoomDestroySuccess));
       setDestroyTarget(null);
-      void loadRooms();
+      removeRoomLocal(removedId);
     } else {
       toast.error(result.error || t(AppLocales.Admin.Chat.Errors.DeleteRoom));
     }

@@ -132,6 +132,15 @@ export const AdminChatMessagesPage: React.FC<IAdminChatMessagesPageProps> = ({
     };
   }, [loadMessages]);
 
+  const removeMessageLocal = useCallback((id: string) => {
+    setMessages((prev) => prev.filter((item) => item.id !== id));
+    setPagination((prev) =>
+      prev
+        ? { ...prev, total_count: Math.max(0, prev.total_count - 1) }
+        : prev,
+    );
+  }, []);
+
   const handleUndiscard = useCallback(
     async (message: IAdminChatMessage) => {
       setLoading(true);
@@ -140,12 +149,12 @@ export const AdminChatMessagesPage: React.FC<IAdminChatMessagesPageProps> = ({
 
       if (result.success) {
         toast.success(t(AppLocales.Admin.Chat.Toasts.MessageRestoreSuccess));
-        void loadMessages();
+        removeMessageLocal(message.id);
       } else {
         toast.error(result.error || t(AppLocales.Admin.Chat.Errors.UpdateMessage));
       }
     },
-    [loadMessages, setLoading, toast],
+    [removeMessageLocal, setLoading, toast],
   );
 
   const columns = useMemo<IAdminTableColumn<IAdminChatMessage>[]>(
@@ -238,9 +247,10 @@ export const AdminChatMessagesPage: React.FC<IAdminChatMessagesPageProps> = ({
     setLoading(false);
 
     if (result.success) {
+      const removedId = discardTarget.id;
       toast.success(t(AppLocales.Admin.Chat.Toasts.MessageDiscardSuccess));
       setDiscardTarget(null);
-      void loadMessages();
+      removeMessageLocal(removedId);
     } else {
       toast.error(result.error || t(AppLocales.Admin.Chat.Errors.DeleteMessage));
     }
@@ -255,9 +265,10 @@ export const AdminChatMessagesPage: React.FC<IAdminChatMessagesPageProps> = ({
     setLoading(false);
 
     if (result.success) {
+      const removedId = destroyTarget.id;
       toast.success(t(AppLocales.Admin.Chat.Toasts.MessageDestroySuccess));
       setDestroyTarget(null);
-      void loadMessages();
+      removeMessageLocal(removedId);
     } else {
       toast.error(result.error || t(AppLocales.Admin.Chat.Errors.DeleteMessage));
     }

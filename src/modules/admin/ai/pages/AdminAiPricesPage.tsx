@@ -215,13 +215,19 @@ export const AdminAiPricesPage: React.FC<IAdminAiPricesPageProps> = ({
       successMessage = t(AppLocales.Admin.Ai.Toasts.PriceDestroySuccess);
     }
 
+    const removedId = actionTarget.id;
     setIsSubmitting(false);
     setActionTarget(null);
     setLifecycleAction(null);
 
     if (result.success) {
       toast.success(successMessage);
-      void loadPrices();
+      setPrices((prev) => prev.filter((item) => item.id !== removedId));
+      setPagination((prev) =>
+        prev
+          ? { ...prev, total_count: Math.max(0, prev.total_count - 1) }
+          : prev,
+      );
     } else {
       toast.error(result.error || t(AppLocales.Admin.Ai.Errors.DeletePrice));
     }

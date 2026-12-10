@@ -206,10 +206,16 @@ export const AdminAtomsPage: React.FC<IAdminAtomsPageProps> = ({
     setIsSubmitting(false);
 
     if (res.success) {
+      const removedId = actionTarget.id;
       toast.success(t(AppLocales.Admin.Operations.Feedback.Updated));
       setActionTarget(null);
       setLifecycleAction(null);
-      await loadAtoms();
+      setAtoms((prev) => prev.filter((item) => item.id !== removedId));
+      setPagination((prev) =>
+        prev
+          ? { ...prev, total_count: Math.max(0, prev.total_count - 1) }
+          : prev,
+      );
     } else if (res.error) {
       toast.error(res.error);
     }
