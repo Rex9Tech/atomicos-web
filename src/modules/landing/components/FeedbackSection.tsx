@@ -4,11 +4,7 @@ import React, { useEffect, useState } from "react";
 import { iconsLib } from "../../../assets";
 import { useAuth } from "../../../contexts";
 import { formatLocalDate } from "../../../helpers/date.helper";
-import {
-  Button,
-  ButtonVariants,
-  ComponentSizes,
-} from "../../../design";
+import { Button, ButtonVariants, ComponentSizes } from "../../../design";
 import {
   FeedbackController,
   FeedbackDialog,
@@ -24,9 +20,7 @@ function getAuthorInitials(name?: string | null): string {
 
 function formatCategoryLabel(category?: string): string {
   if (!category) return "Feedback";
-  return category
-    .replace(/_/g, " ")
-    .replace(/\b\w/g, (ch) => ch.toUpperCase());
+  return category.replace(/_/g, " ").replace(/\b\w/g, (ch) => ch.toUpperCase());
 }
 
 export const FeedbackSection: React.FC = () => {
@@ -75,10 +69,7 @@ export const FeedbackSection: React.FC = () => {
   };
 
   return (
-    <section
-      id="Feedback"
-      className="py-14 sm:py-20 scroll-mt-24"
-    >
+    <section id="Feedback" className="py-14 sm:py-20 scroll-mt-24">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
         <div className="max-w-2xl">
           <div className="al-chip inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide uppercase text-primary mb-4">
@@ -95,7 +86,7 @@ export const FeedbackSection: React.FC = () => {
           </p>
         </div>
 
-        <div className="shrink-0">
+        {/* <div className="shrink-0">
           <Button
             variant={ButtonVariants.PRIMARY}
             size={ComponentSizes.MD}
@@ -105,7 +96,7 @@ export const FeedbackSection: React.FC = () => {
             <iconsLib.feedback className="w-4 h-4" />
             <span>Write feedback</span>
           </Button>
-        </div>
+        </div> */}
       </div>
 
       {isLoading ? (
@@ -188,8 +179,8 @@ export const FeedbackSection: React.FC = () => {
             Be the first to share your experience
           </h3>
           <p className="text-sm sm:text-base text-base-content/70 max-w-md mx-auto">
-            Using AtomicOS for your meetings and voice notes? Tell us what
-            works best and what you&apos;d like to see next.
+            Using AtomicOS for your meetings and voice notes? Tell us what works
+            best and what you&apos;d like to see next.
           </p>
           <div className="pt-1">
             <Button
