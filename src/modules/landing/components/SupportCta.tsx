@@ -11,6 +11,8 @@ import {
 } from "../../../design";
 import { api } from "../../../services/api.service";
 import { FEEDBACK_RATINGS } from "../../feedback/constants";
+import { BROWSER_NAMES, OS_NAMES } from "../../log/constants";
+import LogController from "../../log/log.controller";
 import { LANDING_DATA } from "../constants";
 
 interface IFeedbackSubmitResponse {
@@ -52,19 +54,24 @@ export const SupportCta: React.FC<{ id?: string }> = ({ id = "Support" }) => {
     setSuccessMessage("");
 
     try {
+      const telemetry = LogController.getBrowserTelemetry();
       const response = await api.post<IFeedbackSubmitResponse>(
-        AppRoutes.server.protected.FEEDBACKS,
+        AppRoutes.server.public.FEEDBACK,
         {
           feedback: {
             email: trimmedEmail,
             content: trimmedContent,
             rating,
-            page:
-              typeof window !== "undefined" ? window.location.pathname : "/",
-            browser:
-              typeof navigator !== "undefined" ? navigator.userAgent : "",
+            page: telemetry.page || "/",
+            browser: telemetry.browser?.name ?? BROWSER_NAMES.UNKNOWN,
+            os: telemetry.os?.name ?? OS_NAMES.UNKNOWN,
+            device: telemetry.screenResolution,
             metadata: {
-              source: "landing_feedback_cta",
+              locale: telemetry.locale,
+              ...(telemetry.userAgent
+                ? { user_agent: telemetry.userAgent }
+                : {}),
+              ...(telemetry.viewport ? { viewport: telemetry.viewport } : {}),
             },
           },
         },

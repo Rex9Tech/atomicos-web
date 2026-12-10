@@ -38,6 +38,7 @@ export interface IFeedback {
 export interface ICreateFeedbackRequest {
   content: string;
   rating?: number;
+  email?: string;
   category?: TFeedbackCategory;
   priority?: TFeedbackPriority;
   app_version?: string;
@@ -45,7 +46,7 @@ export interface ICreateFeedbackRequest {
   device?: string;
   browser?: string;
   page?: string;
-  metadata?: Record<string, unknown>;
+  metadata?: IFeedbackMetadata;
 }
 
 export interface IUpdateAdminFeedbackRequest {

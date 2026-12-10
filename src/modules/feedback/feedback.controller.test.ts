@@ -2,12 +2,14 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import FeedbackController from "./feedback.controller";
 import { feedbackService } from "./feedback.service";
 
-vi.mock("./feedback.service", () => ({
-  feedbackService: {
+vi.mock("./feedback.service", () => {
+  const feedbackService = {
     submitFeedback: vi.fn(),
+    getFeaturedFeedbacks: vi.fn(),
     getAdminFeedbacks: vi.fn(),
-  },
-}));
+  };
+  return { feedbackService, default: feedbackService };
+});
 
 describe("FeedbackController", () => {
   beforeEach(() => {
@@ -15,7 +17,7 @@ describe("FeedbackController", () => {
   });
 
   describe("submitFeedback", () => {
-    it("submits feedback with telemetry and returns flattened item", async () => {
+    it("submits feedback with strictly typed Feedback::Metadata telemetry and returns flattened item", async () => {
       vi.mocked(feedbackService.submitFeedback).mockResolvedValue({
         data: {
           status: { code: 201, success: true, message: "Feedback submitted" },
@@ -42,8 +44,22 @@ describe("FeedbackController", () => {
         expect.objectContaining({
           content: "Great app!",
           rating: 5,
+          page: expect.any(String),
+          metadata: expect.objectContaining({
+            locale: expect.any(String),
+          }),
         }),
       );
+
+      const submittedPayload = vi.mocked(feedbackService.submitFeedback).mock
+        .calls[0][0];
+      expect(submittedPayload.metadata).not.toHaveProperty("source");
+      expect(submittedPayload.metadata).not.toHaveProperty("screen");
+      expect(submittedPayload.metadata).not.toHaveProperty("route");
+      expect(submittedPayload.metadata).not.toHaveProperty("pathname");
+      expect(submittedPayload.metadata).not.toHaveProperty("referrer");
+      expect(submittedPayload.metadata).not.toHaveProperty("language");
+
       expect(result.id).toBe("fb-1");
       expect(result.content).toBe("Great app!");
     });
@@ -51,7 +67,12 @@ describe("FeedbackController", () => {
     it("throws error when submission fails", async () => {
       vi.mocked(feedbackService.submitFeedback).mockResolvedValue({
         data: {
-          status: { code: 422, success: false, message: "Validation error", error: "Content too short" },
+          status: {
+            code: 422,
+            success: false,
+            message: "Validation error",
+            error: "Content too short",
+          },
           data: null as any,
         },
       });
@@ -79,13 +100,24 @@ describe("FeedbackController", () => {
             },
           ] as any,
           meta: {
-            pagination: { current_page: 1, total_pages: 1, total_count: 1, limit: 10 },
+            pagination: {
+              current_page: 1,
+              total_pages: 1,
+              total_count: 1,
+              limit: 10,
+            },
           } as any,
         },
       });
 
-      const result = await FeedbackController.getAdminFeedbacks({ page: 1, limit: 10 });
-      expect(feedbackService.getAdminFeedbacks).toHaveBeenCalledWith({ page: 1, limit: 10 });
+      const result = await FeedbackController.getAdminFeedbacks({
+        page: 1,
+        limit: 10,
+      });
+      expect(feedbackService.getAdminFeedbacks).toHaveBeenCalledWith({
+        page: 1,
+        limit: 10,
+      });
       expect(result.records.length).toBe(1);
     });
   });

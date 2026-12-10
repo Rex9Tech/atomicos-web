@@ -178,7 +178,53 @@ class LogController {
   }
 
   /**
-   * Centralized logging method – auto-captures storage snapshot.
+   * Centralized browser & viewport telemetry snapshot shared across
+   * client logging and user feedback submissions.
+   */
+  getBrowserTelemetry() {
+    const userAgent =
+      typeof navigator !== "undefined" ? navigator.userAgent : "";
+    const locale =
+      typeof navigator !== "undefined" ? navigator.language : "en";
+    const hasWindow = typeof window !== "undefined";
+    const url = hasWindow ? window.location.href : "http://localhost";
+    const page = hasWindow
+      ? window.location.pathname + window.location.search
+      : "";
+    const screenResolution =
+      hasWindow && window.screen
+        ? `${window.screen.width}x${window.screen.height}`
+        : DEVICE_FALLBACK_NAMES.UNKNOWN;
+    const viewport =
+      hasWindow &&
+      typeof window.innerWidth === "number" &&
+      typeof window.innerHeight === "number" &&
+      window.innerWidth > 0 &&
+      window.innerHeight > 0
+        ? `${window.innerWidth}x${window.innerHeight}`
+        : undefined;
+
+    const browser = this.parseBrowser(userAgent);
+    const os = this.parseOS(userAgent);
+    const device = this.parseDevice(userAgent);
+    const platform = this.detectPlatform(userAgent);
+
+    return {
+      userAgent,
+      locale,
+      url,
+      page,
+      screenResolution,
+      viewport,
+      browser,
+      os,
+      device,
+      platform,
+    };
+  }
+
+  /**
+   * Centralized logging method - auto-captures storage snapshot.
    */
   async logError(
     error: Error | string,
@@ -193,12 +239,8 @@ class LogController {
     const message = typeof error === "string" ? error : error.message;
     const stack = error instanceof Error ? error.stack?.split("\n") : [];
 
-    const userAgent =
-      typeof navigator !== "undefined" ? navigator.userAgent : "";
-    const browser = this.parseBrowser(userAgent);
-    const os = this.parseOS(userAgent);
-    const device = this.parseDevice(userAgent);
-    const platform = this.detectPlatform(userAgent);
+    const { userAgent, url, browser, os, device, platform } =
+      this.getBrowserTelemetry();
 
     const storageSnapshot = this.getStorageSnapshot();
 
@@ -211,10 +253,7 @@ class LogController {
       ...options,
       platform: platform || undefined,
       environment: AppConfig.NODE_ENV || undefined,
-      url:
-        typeof window !== "undefined"
-          ? window.location.href
-          : "http://localhost",
+      url,
       method: HTTP_METHODS.GET,
       user_agent: userAgent,
     };
