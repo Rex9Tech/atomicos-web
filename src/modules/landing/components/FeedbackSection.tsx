@@ -18,10 +18,10 @@ function getAuthorInitials(name?: string | null): string {
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
 
-function formatCategoryLabel(category?: string): string {
-  if (!category) return "Feedback";
-  return category.replace(/_/g, " ").replace(/\b\w/g, (ch) => ch.toUpperCase());
-}
+// function formatCategoryLabel(category?: string): string {
+//   if (!category) return "Feedback";
+//   return category.replace(/_/g, " ").replace(/\b\w/g, (ch) => ch.toUpperCase());
+// }
 
 export const FeedbackSection: React.FC = () => {
   const { isAuthenticated } = useAuth();
@@ -141,9 +141,9 @@ export const FeedbackSection: React.FC = () => {
                       <span />
                     )}
 
-                    <span className="al-neu-inset rounded-full px-2.5 py-0.5 text-[11px] font-medium text-base-content/70">
+                    {/* <span className="al-neu-inset rounded-full px-2.5 py-0.5 text-[11px] font-medium text-base-content/70">
                       {formatCategoryLabel(item.category)}
-                    </span>
+                    </span> */}
                   </div>
 
                   <p className="text-sm sm:text-[15px] leading-relaxed text-base-content/90 whitespace-pre-line">
