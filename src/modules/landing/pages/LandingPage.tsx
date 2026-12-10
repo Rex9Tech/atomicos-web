@@ -13,7 +13,7 @@ import {
   PricingPreviewSection,
   FeedbackSection,
   FaqSection,
-  SupportCta,
+  // SupportCta,
   LandingFooter,
 } from "../components";
 import "../styles/landing.css";
@@ -119,7 +119,7 @@ export const LandingPage: React.FC<ILandingPageProps> = ({ hideEnter }) => {
           <PlatformsSection />
           <FeedbackSection />
           <FaqSection className="my-8" />
-          <SupportCta />
+          {/* <SupportCta /> */}
           <LandingFooter activePage="home" />
         </main>
       </div>
