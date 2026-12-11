@@ -377,6 +377,8 @@
         "atoms": "Atoms",
         "recordings": "Recordings",
         "categories": "Neurons",
+        "contacts": "Contacts",
+        "atom_contacts": "Meeting Contacts",
         "products": "Products",
         "purchases": "Purchases",
         "subscriptions": "Subscriptions",
@@ -1953,6 +1955,66 @@
           "position": "Position"
         }
       },
+      "contacts": {
+        "title": "Contacts",
+        "recycle_title": "Discarded Contacts",
+        "description": "Inspect and manage workspace contacts synced from calendars and meetings.",
+        "search_placeholder": "Search contacts by email, name, or owner...",
+        "create_button": "New Contact",
+        "create_modal_title": "Create Contact",
+        "edit_modal_title": "Edit Contact",
+        "email_placeholder": "colleague@example.com",
+        "display_name_placeholder": "Full name",
+        "user_id_label": "Owner User ID",
+        "user_id_placeholder": "Leave blank to assign to current admin",
+        "linked_user_id_label": "Linked User ID",
+        "linked_user_id_placeholder": "Optional confirmed user UUID",
+        "filter_all_linked": "All accounts",
+        "filter_linked": "Linked",
+        "filter_unlinked": "External",
+        "linked_badge": "Linked",
+        "external_badge": "External",
+        "table": {
+          "contact": "Contact",
+          "linked_account": "Account Link",
+          "atoms_count": "Meetings",
+          "last_met_at": "Last Met"
+        }
+      },
+      "atom_contacts": {
+        "title": "Meeting Contacts",
+        "recycle_title": "Discarded Meeting Contacts",
+        "description": "Manage contact associations, RSVP states, and speaker labels per atom.",
+        "search_placeholder": "Search by atom title, contact email, or speaker...",
+        "create_button": "Link Contact",
+        "create_modal_title": "Link Contact to Atom",
+        "edit_modal_title": "Edit Meeting Contact",
+        "atom_id_label": "Atom",
+        "contact_id_label": "Contact",
+        "select_atom_placeholder": "Select an atom",
+        "select_contact_placeholder": "Select a contact",
+        "filter_all_sources": "All sources",
+        "filter_all_rsvp": "All RSVPs",
+        "rsvp_none": "None",
+        "sources": {
+          "calendar": "Calendar",
+          "transcript": "Transcript",
+          "manual": "Manual"
+        },
+        "rsvp_statuses": {
+          "accepted": "Accepted",
+          "tentative": "Tentative",
+          "declined": "Declined",
+          "needs_action": "Needs Action"
+        },
+        "table": {
+          "atom": "Atom",
+          "contact": "Contact",
+          "source": "Source",
+          "rsvp_status": "RSVP",
+          "speaker_label": "Speaker Label"
+        }
+      },
       "errors": {
         "load_atoms": "Failed to load atoms",
         "load_atom": "Failed to load atom details",
@@ -1971,7 +2033,17 @@
         "save_category": "Failed to save neuron",
         "discard_category": "Failed to discard neuron",
         "restore_category": "Failed to restore neuron",
-        "delete_category": "Failed to delete neuron"
+        "delete_category": "Failed to delete neuron",
+        "load_contacts": "Failed to load contacts",
+        "save_contact": "Failed to save contact",
+        "discard_contact": "Failed to discard contact",
+        "restore_contact": "Failed to restore contact",
+        "delete_contact": "Failed to delete contact",
+        "load_atom_contacts": "Failed to load meeting contacts",
+        "save_atom_contact": "Failed to save meeting contact",
+        "discard_atom_contact": "Failed to discard meeting contact",
+        "restore_atom_contact": "Failed to restore meeting contact",
+        "delete_atom_contact": "Failed to delete meeting contact"
       }
     },
     "assets": {

@@ -7,12 +7,19 @@ import type {
 } from "../../../models";
 import { api } from "../../../services";
 import type {
+  IAdminAtomContact,
+  IAdminAtomContactCreatePayload,
+  IAdminAtomContactListParams,
+  IAdminAtomContactUpdatePayload,
   IAdminAtomDetail,
   IAdminAtomListParams,
   IAdminAtomPayload,
   IAdminCategory,
   IAdminCategoryListParams,
   IAdminCategoryPayload,
+  IAdminContact,
+  IAdminContactListParams,
+  IAdminContactPayload,
   IAdminRecordingDetail,
   IAdminRecordingListParams,
   IAdminRecordingPayload,
@@ -210,6 +217,141 @@ const OperationsService = {
   async deleteCategory(id: string): Promise<IApiResponse<IApiEnvelope<null>>> {
     return api.delete<null>(
       AppRoutes.withId(AppRoutes.server.protected.admin.CATEGORY_DETAIL, id),
+    );
+  },
+
+  // Contacts
+  async getContacts(
+    params?: IAdminContactListParams,
+  ): Promise<IApiResponse<IApiEnvelope<IJsonApiResource<IAdminContact>[]>>> {
+    return api.get<IJsonApiResource<IAdminContact>[]>(
+      AppRoutes.server.protected.admin.CONTACTS,
+      params as Record<string, unknown>,
+    );
+  },
+
+  async getContact(
+    id: string,
+  ): Promise<IApiResponse<IApiEnvelope<IJsonApiResource<IAdminContact>>>> {
+    return api.get<IJsonApiResource<IAdminContact>>(
+      AppRoutes.withId(AppRoutes.server.protected.admin.CONTACT_DETAIL, id),
+    );
+  },
+
+  async createContact(
+    payload: IAdminContactPayload,
+  ): Promise<IApiResponse<IApiEnvelope<IJsonApiResource<IAdminContact>>>> {
+    return api.post<IJsonApiResource<IAdminContact>>(
+      AppRoutes.server.protected.admin.CONTACTS,
+      { contact: payload },
+    );
+  },
+
+  async updateContact(
+    id: string,
+    payload: IAdminContactPayload,
+  ): Promise<IApiResponse<IApiEnvelope<IJsonApiResource<IAdminContact>>>> {
+    return api.put<IJsonApiResource<IAdminContact>>(
+      AppRoutes.withId(AppRoutes.server.protected.admin.CONTACT_DETAIL, id),
+      { contact: payload },
+    );
+  },
+
+  async discardContact(
+    id: string,
+  ): Promise<IApiResponse<IApiEnvelope<IJsonApiResource<IAdminContact>>>> {
+    return api.post<IJsonApiResource<IAdminContact>>(
+      AppRoutes.withId(AppRoutes.server.protected.admin.CONTACT_DISCARD, id),
+    );
+  },
+
+  async undiscardContact(
+    id: string,
+  ): Promise<IApiResponse<IApiEnvelope<IJsonApiResource<IAdminContact>>>> {
+    return api.post<IJsonApiResource<IAdminContact>>(
+      AppRoutes.withId(AppRoutes.server.protected.admin.CONTACT_UNDISCARD, id),
+    );
+  },
+
+  async deleteContact(id: string): Promise<IApiResponse<IApiEnvelope<null>>> {
+    return api.delete<null>(
+      AppRoutes.withId(AppRoutes.server.protected.admin.CONTACT_DETAIL, id),
+    );
+  },
+
+  // Atom Contacts
+  async getAtomContacts(
+    params?: IAdminAtomContactListParams,
+  ): Promise<IApiResponse<IApiEnvelope<IJsonApiResource<IAdminAtomContact>[]>>> {
+    return api.get<IJsonApiResource<IAdminAtomContact>[]>(
+      AppRoutes.server.protected.admin.ATOM_CONTACTS,
+      params as Record<string, unknown>,
+    );
+  },
+
+  async getAtomContact(
+    id: string,
+  ): Promise<IApiResponse<IApiEnvelope<IJsonApiResource<IAdminAtomContact>>>> {
+    return api.get<IJsonApiResource<IAdminAtomContact>>(
+      AppRoutes.withId(
+        AppRoutes.server.protected.admin.ATOM_CONTACT_DETAIL,
+        id,
+      ),
+    );
+  },
+
+  async createAtomContact(
+    payload: IAdminAtomContactCreatePayload,
+  ): Promise<IApiResponse<IApiEnvelope<IJsonApiResource<IAdminAtomContact>>>> {
+    return api.post<IJsonApiResource<IAdminAtomContact>>(
+      AppRoutes.server.protected.admin.ATOM_CONTACTS,
+      { atom_contact: payload },
+    );
+  },
+
+  async updateAtomContact(
+    id: string,
+    payload: IAdminAtomContactUpdatePayload,
+  ): Promise<IApiResponse<IApiEnvelope<IJsonApiResource<IAdminAtomContact>>>> {
+    return api.put<IJsonApiResource<IAdminAtomContact>>(
+      AppRoutes.withId(
+        AppRoutes.server.protected.admin.ATOM_CONTACT_DETAIL,
+        id,
+      ),
+      { atom_contact: payload },
+    );
+  },
+
+  async discardAtomContact(
+    id: string,
+  ): Promise<IApiResponse<IApiEnvelope<IJsonApiResource<IAdminAtomContact>>>> {
+    return api.post<IJsonApiResource<IAdminAtomContact>>(
+      AppRoutes.withId(
+        AppRoutes.server.protected.admin.ATOM_CONTACT_DISCARD,
+        id,
+      ),
+    );
+  },
+
+  async undiscardAtomContact(
+    id: string,
+  ): Promise<IApiResponse<IApiEnvelope<IJsonApiResource<IAdminAtomContact>>>> {
+    return api.post<IJsonApiResource<IAdminAtomContact>>(
+      AppRoutes.withId(
+        AppRoutes.server.protected.admin.ATOM_CONTACT_UNDISCARD,
+        id,
+      ),
+    );
+  },
+
+  async deleteAtomContact(
+    id: string,
+  ): Promise<IApiResponse<IApiEnvelope<null>>> {
+    return api.delete<null>(
+      AppRoutes.withId(
+        AppRoutes.server.protected.admin.ATOM_CONTACT_DETAIL,
+        id,
+      ),
     );
   },
 };

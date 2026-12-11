@@ -377,6 +377,8 @@
         "atoms": "Atom များ",
         "recordings": "အသံသွင်းချက်များ",
         "categories": "Neuron များ",
+        "contacts": "အဆက်အသွယ်များ",
+        "atom_contacts": "အစည်းအဝေး အဆက်အသွယ်များ",
         "products": "ထုတ်ကုန်များ",
         "purchases": "ဝယ်ယူမှုများ",
         "subscriptions": "စာရင်းသွင်းမှုများ",
@@ -1953,6 +1955,66 @@
           "position": "အစီအစဉ်"
         }
       },
+      "contacts": {
+        "title": "အဆက်အသွယ်များ",
+        "recycle_title": "ဖယ်ရှားထားသော အဆက်အသွယ်များ",
+        "description": "ပြက္ခဒိန်နှင့် အစည်းအဝေးများမှ ချိတ်ဆက်ထားသော အဆက်အသွယ်များကို စီမံခန့်ခွဲပါ။",
+        "search_placeholder": "အီးမေးလ်၊ အမည် သို့မဟုတ် ပိုင်ရှင်ဖြင့် ရှာမည်...",
+        "create_button": "အဆက်အသွယ် အသစ်",
+        "create_modal_title": "အဆက်အသွယ် အသစ် ဖန်တီးမည်",
+        "edit_modal_title": "အဆက်အသွယ် ပြင်ဆင်မည်",
+        "email_placeholder": "colleague@example.com",
+        "display_name_placeholder": "အမည်အပြည့်အစုံ",
+        "user_id_label": "ပိုင်ရှင် User ID",
+        "user_id_placeholder": "လက်ရှိ အက်ဒမင်ထံ သတ်မှတ်ရန် ဗလာထားပါ",
+        "linked_user_id_label": "ချိတ်ဆက်ထားသော User ID",
+        "linked_user_id_placeholder": "အတည်ပြုပြီးသား အသုံးပြုသူ UUID (ထည့်နိုင်သည်)",
+        "filter_all_linked": "အကောင့်အားလုံး",
+        "filter_linked": "ချိတ်ဆက်ပြီး",
+        "filter_unlinked": "ပြင်ပ",
+        "linked_badge": "ချိတ်ဆက်ပြီး",
+        "external_badge": "ပြင်ပ",
+        "table": {
+          "contact": "အဆက်အသွယ်",
+          "linked_account": "အကောင့် ချိတ်ဆက်မှု",
+          "atoms_count": "အစည်းအဝေးများ",
+          "last_met_at": "နောက်ဆုံးတွေ့ဆုံချိန်"
+        }
+      },
+      "atom_contacts": {
+        "title": "အစည်းအဝေး အဆက်အသွယ်များ",
+        "recycle_title": "ဖယ်ရှားထားသော အစည်းအဝေး အဆက်အသွယ်များ",
+        "description": "Atom တစ်ခုစီ၏ အဆက်အသွယ် ချိတ်ဆက်မှု၊ RSVP အခြေအနေနှင့် ပြောသူအမည်များကို စီမံပါ။",
+        "search_placeholder": "Atom ခေါင်းစဉ်၊ အီးမေးလ် သို့မဟုတ် ပြောသူဖြင့် ရှာမည်...",
+        "create_button": "အဆက်အသွယ် ချိတ်ဆက်မည်",
+        "create_modal_title": "Atom နှင့် အဆက်အသွယ် ချိတ်ဆက်မည်",
+        "edit_modal_title": "အစည်းအဝေး အဆက်အသွယ် ပြင်ဆင်မည်",
+        "atom_id_label": "Atom",
+        "contact_id_label": "အဆက်အသွယ်",
+        "select_atom_placeholder": "Atom တစ်ခု ရွေးပါ",
+        "select_contact_placeholder": "အဆက်အသွယ် တစ်ခု ရွေးပါ",
+        "filter_all_sources": "ရင်းမြစ်အားလုံး",
+        "filter_all_rsvp": "RSVP အားလုံး",
+        "rsvp_none": "မရှိပါ",
+        "sources": {
+          "calendar": "ပြက္ခဒိန်",
+          "transcript": "စာသားမှတ်တမ်း",
+          "manual": "ကိုယ်တိုင်"
+        },
+        "rsvp_statuses": {
+          "accepted": "လက်ခံသည်",
+          "tentative": "မသေချာသေးပါ",
+          "declined": "ငြင်းပယ်သည်",
+          "needs_action": "တုံ့ပြန်ရန်လိုသည်"
+        },
+        "table": {
+          "atom": "Atom",
+          "contact": "အဆက်အသွယ်",
+          "source": "ရင်းမြစ်",
+          "rsvp_status": "RSVP",
+          "speaker_label": "ပြောသူ အမည်"
+        }
+      },
       "errors": {
         "load_atoms": "Atom များ ရယူခြင်း မအောင်မြင်ပါ",
         "load_atom": "Atom အသေးစိတ် ရယူခြင်း မအောင်မြင်ပါ",
@@ -1971,7 +2033,17 @@
         "save_category": "Neuron သိမ်းဆည်းခြင်း မအောင်မြင်ပါ",
         "discard_category": "Neuron ဖယ်ရှားခြင်း မအောင်မြင်ပါ",
         "restore_category": "Neuron ပြန်လည်ထားရှိခြင်း မအောင်မြင်ပါ",
-        "delete_category": "Neuron ဖျက်ခြင်း မအောင်မြင်ပါ"
+        "delete_category": "Neuron ဖျက်ခြင်း မအောင်မြင်ပါ",
+        "load_contacts": "အဆက်အသွယ်များ ရယူခြင်း မအောင်မြင်ပါ",
+        "save_contact": "အဆက်အသွယ် သိမ်းဆည်းခြင်း မအောင်မြင်ပါ",
+        "discard_contact": "အဆက်အသွယ် ဖယ်ရှားခြင်း မအောင်မြင်ပါ",
+        "restore_contact": "အဆက်အသွယ် ပြန်လည်ထားရှိခြင်း မအောင်မြင်ပါ",
+        "delete_contact": "အဆက်အသွယ် ဖျက်ခြင်း မအောင်မြင်ပါ",
+        "load_atom_contacts": "အစည်းအဝေး အဆက်အသွယ်များ ရယူခြင်း မအောင်မြင်ပါ",
+        "save_atom_contact": "အစည်းအဝေး အဆက်အသွယ် သိမ်းဆည်းခြင်း မအောင်မြင်ပါ",
+        "discard_atom_contact": "အစည်းအဝေး အဆက်အသွယ် ဖယ်ရှားခြင်း မအောင်မြင်ပါ",
+        "restore_atom_contact": "အစည်းအဝေး အဆက်အသွယ် ပြန်လည်ထားရှိခြင်း မအောင်မြင်ပါ",
+        "delete_atom_contact": "အစည်းအဝေး အဆက်အသွယ် ဖျက်ခြင်း မအောင်မြင်ပါ"
       }
     },
     "assets": {

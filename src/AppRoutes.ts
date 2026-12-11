@@ -97,6 +97,14 @@ class AppRoutes {
         CATEGORY_CREATE: AppRoutes.admin("/categories/new"),
         CATEGORY_EDIT: AppRoutes.admin("/categories/:id/edit"),
         CATEGORIES_RECYCLE_BIN: AppRoutes.admin("/categories/bin"),
+        CONTACTS: AppRoutes.admin("/contacts"),
+        CONTACT_CREATE: AppRoutes.admin("/contacts/new"),
+        CONTACT_EDIT: AppRoutes.admin("/contacts/:id/edit"),
+        CONTACTS_RECYCLE_BIN: AppRoutes.admin("/contacts/bin"),
+        ATOM_CONTACTS: AppRoutes.admin("/atom-contacts"),
+        ATOM_CONTACT_CREATE: AppRoutes.admin("/atom-contacts/new"),
+        ATOM_CONTACT_EDIT: AppRoutes.admin("/atom-contacts/:id/edit"),
+        ATOM_CONTACTS_RECYCLE_BIN: AppRoutes.admin("/atom-contacts/bin"),
         ASSET_CREATE: AppRoutes.admin("/assets/create"),
         ASSET_EDIT: AppRoutes.admin("/assets/:id/edit"),
         ACCESSES: AppRoutes.admin("/accesses"),
@@ -383,6 +391,14 @@ class AppRoutes {
         CATEGORY_DETAIL: AppRoutes.adminApi("/categories/:id"), // GET, PATCH/PUT, DELETE
         CATEGORY_DISCARD: AppRoutes.adminApi("/categories/:id/discard"), // POST
         CATEGORY_UNDISCARD: AppRoutes.adminApi("/categories/:id/undiscard"), // POST
+        CONTACTS: AppRoutes.adminApi("/contacts"), // GET, POST
+        CONTACT_DETAIL: AppRoutes.adminApi("/contacts/:id"), // GET, PATCH/PUT, DELETE
+        CONTACT_DISCARD: AppRoutes.adminApi("/contacts/:id/discard"), // POST
+        CONTACT_UNDISCARD: AppRoutes.adminApi("/contacts/:id/undiscard"), // POST
+        ATOM_CONTACTS: AppRoutes.adminApi("/atom_contacts"), // GET, POST
+        ATOM_CONTACT_DETAIL: AppRoutes.adminApi("/atom_contacts/:id"), // GET, PATCH/PUT, DELETE
+        ATOM_CONTACT_DISCARD: AppRoutes.adminApi("/atom_contacts/:id/discard"), // POST
+        ATOM_CONTACT_UNDISCARD: AppRoutes.adminApi("/atom_contacts/:id/undiscard"), // POST
         APP_VERSIONS: AppRoutes.adminApi("/client/versions"), // GET, POST
         APP_VERSION_DETAIL: AppRoutes.adminApi("/client/versions/:id"), // GET, PUT
         APP_VERSION_DISCARD: AppRoutes.adminApi("/client/versions/:id/discard"), // POST

@@ -139,3 +139,74 @@ export interface IAdminCategoryListParams extends IAdminBaseListParams {
   user_id?: string;
   discarded?: string;
 }
+
+export interface IAdminContact {
+  id: string;
+  email: string;
+  display_name: string | null;
+  resolved_display_name: string;
+  user_id: string;
+  user_email: string | null;
+  user_name: string | null;
+  linked_user_id: string | null;
+  linked_user_email: string | null;
+  linked_user_name: string | null;
+  linked: boolean;
+  atoms_count: number;
+  last_met_at: string | null;
+  discarded_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface IAdminContactPayload {
+  user_id?: string;
+  email: string;
+  display_name?: string;
+  linked_user_id?: string | null;
+}
+
+export interface IAdminContactListParams extends IAdminBaseListParams {
+  user_id?: string;
+  linked?: string;
+  discarded?: string;
+}
+
+export interface IAdminAtomContact {
+  id: string;
+  atom_id: string;
+  atom_title: string | null;
+  contact_id: string;
+  contact_email: string | null;
+  contact_display_name: string | null;
+  user_id: string | null;
+  user_email: string | null;
+  source: string;
+  rsvp_status: string | null;
+  speaker_label: string | null;
+  discarded_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface IAdminAtomContactCreatePayload {
+  atom_id: string;
+  contact_id: string;
+  source?: string;
+  rsvp_status?: string | null;
+  speaker_label?: string | null;
+}
+
+export interface IAdminAtomContactUpdatePayload {
+  source?: string;
+  rsvp_status?: string | null;
+  speaker_label?: string | null;
+}
+
+export interface IAdminAtomContactListParams extends IAdminBaseListParams {
+  atom_id?: string;
+  contact_id?: string;
+  source?: string;
+  rsvp_status?: string;
+  discarded?: string;
+}

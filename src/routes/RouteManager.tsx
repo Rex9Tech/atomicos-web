@@ -108,6 +108,12 @@ import {
   AdminCategoriesPage,
   AdminCategoryCreatePage,
   AdminCategoryEditPage,
+  AdminContactsPage,
+  AdminContactCreatePage,
+  AdminContactEditPage,
+  AdminAtomContactsPage,
+  AdminAtomContactCreatePage,
+  AdminAtomContactEditPage,
   AdminSettingsPage,
   ADMIN_VERSION_TABS,
   ADMIN_VIEW_MODES,
@@ -1029,6 +1035,114 @@ const router = createBrowserRouter(
                 path={AppRoutes.client.protected.admin.CATEGORIES_RECYCLE_BIN}
                 element={
                   <AdminCategoriesPage view={ADMIN_VIEW_MODES.DISCARDED} />
+                }
+              />
+            </Route>
+            <Route
+              element={
+                <AdminRootRoute
+                  action={ADMIN_ACTIONS.READ}
+                  resource={ADMIN_RESOURCES.CONTACTS}
+                />
+              }
+            >
+              <Route
+                path={AppRoutes.client.protected.admin.CONTACTS}
+                element={<AdminContactsPage />}
+              />
+            </Route>
+            <Route
+              element={
+                <AdminRootRoute
+                  action={ADMIN_ACTIONS.CREATE}
+                  resource={ADMIN_RESOURCES.CONTACTS}
+                />
+              }
+            >
+              <Route
+                path={AppRoutes.client.protected.admin.CONTACT_CREATE}
+                element={<AdminContactCreatePage />}
+              />
+            </Route>
+            <Route
+              element={
+                <AdminRootRoute
+                  action={ADMIN_ACTIONS.UPDATE}
+                  resource={ADMIN_RESOURCES.CONTACTS}
+                />
+              }
+            >
+              <Route
+                path={AppRoutes.client.protected.admin.CONTACT_EDIT}
+                element={<AdminContactEditPage />}
+              />
+            </Route>
+            <Route
+              element={
+                <AdminRootRoute
+                  action={ADMIN_ACTIONS.DELETE}
+                  resource={ADMIN_RESOURCES.CONTACTS}
+                />
+              }
+            >
+              <Route
+                path={AppRoutes.client.protected.admin.CONTACTS_RECYCLE_BIN}
+                element={
+                  <AdminContactsPage view={ADMIN_VIEW_MODES.DISCARDED} />
+                }
+              />
+            </Route>
+            <Route
+              element={
+                <AdminRootRoute
+                  action={ADMIN_ACTIONS.READ}
+                  resource={ADMIN_RESOURCES.ATOM_CONTACTS}
+                />
+              }
+            >
+              <Route
+                path={AppRoutes.client.protected.admin.ATOM_CONTACTS}
+                element={<AdminAtomContactsPage />}
+              />
+            </Route>
+            <Route
+              element={
+                <AdminRootRoute
+                  action={ADMIN_ACTIONS.CREATE}
+                  resource={ADMIN_RESOURCES.ATOM_CONTACTS}
+                />
+              }
+            >
+              <Route
+                path={AppRoutes.client.protected.admin.ATOM_CONTACT_CREATE}
+                element={<AdminAtomContactCreatePage />}
+              />
+            </Route>
+            <Route
+              element={
+                <AdminRootRoute
+                  action={ADMIN_ACTIONS.UPDATE}
+                  resource={ADMIN_RESOURCES.ATOM_CONTACTS}
+                />
+              }
+            >
+              <Route
+                path={AppRoutes.client.protected.admin.ATOM_CONTACT_EDIT}
+                element={<AdminAtomContactEditPage />}
+              />
+            </Route>
+            <Route
+              element={
+                <AdminRootRoute
+                  action={ADMIN_ACTIONS.DELETE}
+                  resource={ADMIN_RESOURCES.ATOM_CONTACTS}
+                />
+              }
+            >
+              <Route
+                path={AppRoutes.client.protected.admin.ATOM_CONTACTS_RECYCLE_BIN}
+                element={
+                  <AdminAtomContactsPage view={ADMIN_VIEW_MODES.DISCARDED} />
                 }
               />
             </Route>

@@ -26,6 +26,20 @@ vi.mock("./operations.service", () => ({
     discardCategory: vi.fn(),
     undiscardCategory: vi.fn(),
     deleteCategory: vi.fn(),
+    getContacts: vi.fn(),
+    getContact: vi.fn(),
+    createContact: vi.fn(),
+    updateContact: vi.fn(),
+    discardContact: vi.fn(),
+    undiscardContact: vi.fn(),
+    deleteContact: vi.fn(),
+    getAtomContacts: vi.fn(),
+    getAtomContact: vi.fn(),
+    createAtomContact: vi.fn(),
+    updateAtomContact: vi.fn(),
+    discardAtomContact: vi.fn(),
+    undiscardAtomContact: vi.fn(),
+    deleteAtomContact: vi.fn(),
   },
 }));
 
@@ -208,5 +222,193 @@ describe("OperationsController", () => {
 
     const reprocessed = await OperationsController.reprocessRecording("rec_1");
     expect(reprocessed.success).toBe(true);
+  });
+
+  it("lists, creates, updates, discards, undiscards, and deletes contacts", async () => {
+    vi.mocked(OperationsService.getContacts).mockResolvedValue({
+      data: {
+        status: { code: 200, success: true, message: "OK" },
+        data: [
+          {
+            id: "contact_1",
+            type: "contact",
+            attributes: {
+              id: "contact_1",
+              email: "guts@example.com",
+              display_name: "Guts",
+              resolved_display_name: "Guts",
+              linked: true,
+              atoms_count: 2,
+            },
+          },
+        ],
+        meta: {
+          pagination: { page: 1, limit: 20, total_count: 1, total_pages: 1 },
+        },
+      },
+    } as never);
+
+    const listed = await OperationsController.getContacts({ page: 1 });
+    expect(listed.success).toBe(true);
+    expect(listed.contacts[0].email).toBe("guts@example.com");
+
+    vi.mocked(OperationsService.createContact).mockResolvedValue({
+      data: {
+        status: { code: 201, success: true, message: "Created" },
+        data: {
+          id: "contact_2",
+          type: "contact",
+          attributes: {
+            id: "contact_2",
+            email: "casca@example.com",
+            resolved_display_name: "Casca",
+            linked: false,
+            atoms_count: 0,
+          },
+        },
+      },
+    } as never);
+
+    const created = await OperationsController.createContact({
+      email: "casca@example.com",
+      display_name: "Casca",
+    });
+    expect(created.success).toBe(true);
+    expect(created.contact?.resolved_display_name).toBe("Casca");
+
+    vi.mocked(OperationsService.updateContact).mockResolvedValue({
+      data: {
+        status: { code: 200, success: true, message: "Updated" },
+        data: {
+          id: "contact_2",
+          type: "contact",
+          attributes: {
+            id: "contact_2",
+            email: "casca@example.com",
+            resolved_display_name: "Casca Updated",
+          },
+        },
+      },
+    } as never);
+
+    const updated = await OperationsController.updateContact("contact_2", {
+      email: "casca@example.com",
+      display_name: "Casca Updated",
+    });
+    expect(updated.success).toBe(true);
+    expect(updated.contact?.resolved_display_name).toBe("Casca Updated");
+
+    vi.mocked(OperationsService.discardContact).mockResolvedValue({
+      data: {
+        status: { code: 200, success: true, message: "Discarded" },
+        data: { id: "contact_2", type: "contact", attributes: { id: "contact_2" } },
+      },
+    } as never);
+    expect((await OperationsController.discardContact("contact_2")).success).toBe(true);
+
+    vi.mocked(OperationsService.undiscardContact).mockResolvedValue({
+      data: {
+        status: { code: 200, success: true, message: "Restored" },
+        data: { id: "contact_2", type: "contact", attributes: { id: "contact_2" } },
+      },
+    } as never);
+    expect((await OperationsController.undiscardContact("contact_2")).success).toBe(true);
+
+    vi.mocked(OperationsService.deleteContact).mockResolvedValue({
+      data: { status: { code: 200, success: true, message: "Deleted" }, data: null },
+    } as never);
+    expect((await OperationsController.deleteContact("contact_2")).success).toBe(true);
+  });
+
+  it("lists, creates, updates, discards, undiscards, and deletes atom contacts", async () => {
+    vi.mocked(OperationsService.getAtomContacts).mockResolvedValue({
+      data: {
+        status: { code: 200, success: true, message: "OK" },
+        data: [
+          {
+            id: "ac_1",
+            type: "atom_contact",
+            attributes: {
+              id: "ac_1",
+              atom_id: "atom_1",
+              atom_title: "Board Alignment",
+              contact_id: "contact_1",
+              contact_email: "guts@example.com",
+              source: "calendar",
+              rsvp_status: "accepted",
+            },
+          },
+        ],
+        meta: {
+          pagination: { page: 1, limit: 20, total_count: 1, total_pages: 1 },
+        },
+      },
+    } as never);
+
+    const listed = await OperationsController.getAtomContacts({ page: 1 });
+    expect(listed.success).toBe(true);
+    expect(listed.atomContacts[0].atom_title).toBe("Board Alignment");
+
+    vi.mocked(OperationsService.createAtomContact).mockResolvedValue({
+      data: {
+        status: { code: 201, success: true, message: "Created" },
+        data: {
+          id: "ac_2",
+          type: "atom_contact",
+          attributes: {
+            id: "ac_2",
+            atom_id: "atom_1",
+            contact_id: "contact_2",
+            source: "manual",
+          },
+        },
+      },
+    } as never);
+
+    const created = await OperationsController.createAtomContact({
+      atom_id: "atom_1",
+      contact_id: "contact_2",
+      source: "manual",
+    });
+    expect(created.success).toBe(true);
+    expect(created.atomContact?.source).toBe("manual");
+
+    vi.mocked(OperationsService.updateAtomContact).mockResolvedValue({
+      data: {
+        status: { code: 200, success: true, message: "Updated" },
+        data: {
+          id: "ac_2",
+          type: "atom_contact",
+          attributes: { id: "ac_2", speaker_label: "Speaker 2" },
+        },
+      },
+    } as never);
+
+    const updated = await OperationsController.updateAtomContact("ac_2", {
+      speaker_label: "Speaker 2",
+    });
+    expect(updated.success).toBe(true);
+    expect(updated.atomContact?.speaker_label).toBe("Speaker 2");
+
+    vi.mocked(OperationsService.discardAtomContact).mockResolvedValue({
+      data: {
+        status: { code: 200, success: true, message: "Discarded" },
+        data: { id: "ac_2", type: "atom_contact", attributes: { id: "ac_2" } },
+      },
+    } as never);
+    expect((await OperationsController.discardAtomContact("ac_2")).success).toBe(true);
+
+    vi.mocked(OperationsService.undiscardAtomContact).mockResolvedValue({
+      data: {
+        status: { code: 200, success: true, message: "Restored" },
+        data: { id: "ac_2", type: "atom_contact", attributes: { id: "ac_2" } },
+      },
+    } as never);
+    expect((await OperationsController.undiscardAtomContact("ac_2")).success).toBe(true);
+
+    vi.mocked(OperationsService.deleteAtomContact).mockResolvedValue({
+      data: { status: { code: 200, success: true, message: "Deleted" }, data: null },
+    } as never);
+    expect((await OperationsController.deleteAtomContact("ac_2")).success).toBe(true);
   });
 });

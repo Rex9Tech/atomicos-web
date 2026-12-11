@@ -9,12 +9,19 @@ import {
 import OperationsService from "./operations.service";
 import type {
   IAdminAtom,
+  IAdminAtomContact,
+  IAdminAtomContactCreatePayload,
+  IAdminAtomContactListParams,
+  IAdminAtomContactUpdatePayload,
   IAdminAtomDetail,
   IAdminAtomListParams,
   IAdminAtomPayload,
   IAdminCategory,
   IAdminCategoryListParams,
   IAdminCategoryPayload,
+  IAdminContact,
+  IAdminContactListParams,
+  IAdminContactPayload,
   IAdminRecording,
   IAdminRecordingDetail,
   IAdminRecordingListParams,
@@ -542,6 +549,352 @@ class OperationsController {
       error: getApiError(
         response,
         t(AppLocales.Admin.Operations.Errors.DeleteCategory),
+      ),
+    };
+  }
+
+  // Contacts
+  async getContacts(params?: IAdminContactListParams): Promise<{
+    success: boolean;
+    contacts: IAdminContact[];
+    pagination: IApiPagination | null;
+    error?: string;
+  }> {
+    const response = await OperationsService.getContacts(params);
+    const { status, data } = response.data || {};
+
+    if (status?.success && data) {
+      const { records, pagination } = parsePagyList<IAdminContact>(response);
+      return { success: true, contacts: records, pagination };
+    }
+
+    return {
+      success: false,
+      contacts: [],
+      pagination: null,
+      error: getApiError(
+        response,
+        t(AppLocales.Admin.Operations.Errors.LoadContacts),
+      ),
+    };
+  }
+
+  async getContact(id: string): Promise<{
+    success: boolean;
+    contact?: IAdminContact;
+    error?: string;
+  }> {
+    const response = await OperationsService.getContact(id);
+    const { status, data } = response.data || {};
+
+    if (status?.success && data) {
+      return {
+        success: true,
+        contact: parseRecord<IAdminContact>(
+          data as IJsonApiResource<IAdminContact> | IAdminContact,
+        ),
+      };
+    }
+
+    return {
+      success: false,
+      error: getApiError(
+        response,
+        t(AppLocales.Admin.Operations.Errors.LoadContacts),
+      ),
+    };
+  }
+
+  async createContact(
+    payload: IAdminContactPayload,
+  ): Promise<{ success: boolean; contact?: IAdminContact; error?: string }> {
+    const response = await OperationsService.createContact(payload);
+    const { status, data } = response.data || {};
+
+    if (status?.success && data) {
+      return {
+        success: true,
+        contact: parseRecord<IAdminContact>(
+          data as IJsonApiResource<IAdminContact> | IAdminContact,
+        ),
+      };
+    }
+
+    return {
+      success: false,
+      error: getApiError(
+        response,
+        t(AppLocales.Admin.Operations.Errors.SaveContact),
+      ),
+    };
+  }
+
+  async updateContact(
+    id: string,
+    payload: IAdminContactPayload,
+  ): Promise<{ success: boolean; contact?: IAdminContact; error?: string }> {
+    const response = await OperationsService.updateContact(id, payload);
+    const { status, data } = response.data || {};
+
+    if (status?.success && data) {
+      return {
+        success: true,
+        contact: parseRecord<IAdminContact>(
+          data as IJsonApiResource<IAdminContact> | IAdminContact,
+        ),
+      };
+    }
+
+    return {
+      success: false,
+      error: getApiError(
+        response,
+        t(AppLocales.Admin.Operations.Errors.SaveContact),
+      ),
+    };
+  }
+
+  async discardContact(
+    id: string,
+  ): Promise<{ success: boolean; contact?: IAdminContact; error?: string }> {
+    const response = await OperationsService.discardContact(id);
+    const { status, data } = response.data || {};
+
+    if (status?.success && data) {
+      return {
+        success: true,
+        contact: parseRecord<IAdminContact>(
+          data as IJsonApiResource<IAdminContact> | IAdminContact,
+        ),
+      };
+    }
+
+    return {
+      success: false,
+      error: getApiError(
+        response,
+        t(AppLocales.Admin.Operations.Errors.DiscardContact),
+      ),
+    };
+  }
+
+  async undiscardContact(
+    id: string,
+  ): Promise<{ success: boolean; contact?: IAdminContact; error?: string }> {
+    const response = await OperationsService.undiscardContact(id);
+    const { status, data } = response.data || {};
+
+    if (status?.success && data) {
+      return {
+        success: true,
+        contact: parseRecord<IAdminContact>(
+          data as IJsonApiResource<IAdminContact> | IAdminContact,
+        ),
+      };
+    }
+
+    return {
+      success: false,
+      error: getApiError(
+        response,
+        t(AppLocales.Admin.Operations.Errors.RestoreContact),
+      ),
+    };
+  }
+
+  async deleteContact(
+    id: string,
+  ): Promise<{ success: boolean; error?: string }> {
+    const response = await OperationsService.deleteContact(id);
+    const { status } = response.data || {};
+
+    if (status?.success) {
+      return { success: true };
+    }
+
+    return {
+      success: false,
+      error: getApiError(
+        response,
+        t(AppLocales.Admin.Operations.Errors.DeleteContact),
+      ),
+    };
+  }
+
+  // Atom Contacts
+  async getAtomContacts(params?: IAdminAtomContactListParams): Promise<{
+    success: boolean;
+    atomContacts: IAdminAtomContact[];
+    pagination: IApiPagination | null;
+    error?: string;
+  }> {
+    const response = await OperationsService.getAtomContacts(params);
+    const { status, data } = response.data || {};
+
+    if (status?.success && data) {
+      const { records, pagination } = parsePagyList<IAdminAtomContact>(response);
+      return { success: true, atomContacts: records, pagination };
+    }
+
+    return {
+      success: false,
+      atomContacts: [],
+      pagination: null,
+      error: getApiError(
+        response,
+        t(AppLocales.Admin.Operations.Errors.LoadAtomContacts),
+      ),
+    };
+  }
+
+  async getAtomContact(id: string): Promise<{
+    success: boolean;
+    atomContact?: IAdminAtomContact;
+    error?: string;
+  }> {
+    const response = await OperationsService.getAtomContact(id);
+    const { status, data } = response.data || {};
+
+    if (status?.success && data) {
+      return {
+        success: true,
+        atomContact: parseRecord<IAdminAtomContact>(
+          data as IJsonApiResource<IAdminAtomContact> | IAdminAtomContact,
+        ),
+      };
+    }
+
+    return {
+      success: false,
+      error: getApiError(
+        response,
+        t(AppLocales.Admin.Operations.Errors.LoadAtomContacts),
+      ),
+    };
+  }
+
+  async createAtomContact(payload: IAdminAtomContactCreatePayload): Promise<{
+    success: boolean;
+    atomContact?: IAdminAtomContact;
+    error?: string;
+  }> {
+    const response = await OperationsService.createAtomContact(payload);
+    const { status, data } = response.data || {};
+
+    if (status?.success && data) {
+      return {
+        success: true,
+        atomContact: parseRecord<IAdminAtomContact>(
+          data as IJsonApiResource<IAdminAtomContact> | IAdminAtomContact,
+        ),
+      };
+    }
+
+    return {
+      success: false,
+      error: getApiError(
+        response,
+        t(AppLocales.Admin.Operations.Errors.SaveAtomContact),
+      ),
+    };
+  }
+
+  async updateAtomContact(
+    id: string,
+    payload: IAdminAtomContactUpdatePayload,
+  ): Promise<{
+    success: boolean;
+    atomContact?: IAdminAtomContact;
+    error?: string;
+  }> {
+    const response = await OperationsService.updateAtomContact(id, payload);
+    const { status, data } = response.data || {};
+
+    if (status?.success && data) {
+      return {
+        success: true,
+        atomContact: parseRecord<IAdminAtomContact>(
+          data as IJsonApiResource<IAdminAtomContact> | IAdminAtomContact,
+        ),
+      };
+    }
+
+    return {
+      success: false,
+      error: getApiError(
+        response,
+        t(AppLocales.Admin.Operations.Errors.SaveAtomContact),
+      ),
+    };
+  }
+
+  async discardAtomContact(id: string): Promise<{
+    success: boolean;
+    atomContact?: IAdminAtomContact;
+    error?: string;
+  }> {
+    const response = await OperationsService.discardAtomContact(id);
+    const { status, data } = response.data || {};
+
+    if (status?.success && data) {
+      return {
+        success: true,
+        atomContact: parseRecord<IAdminAtomContact>(
+          data as IJsonApiResource<IAdminAtomContact> | IAdminAtomContact,
+        ),
+      };
+    }
+
+    return {
+      success: false,
+      error: getApiError(
+        response,
+        t(AppLocales.Admin.Operations.Errors.DiscardAtomContact),
+      ),
+    };
+  }
+
+  async undiscardAtomContact(id: string): Promise<{
+    success: boolean;
+    atomContact?: IAdminAtomContact;
+    error?: string;
+  }> {
+    const response = await OperationsService.undiscardAtomContact(id);
+    const { status, data } = response.data || {};
+
+    if (status?.success && data) {
+      return {
+        success: true,
+        atomContact: parseRecord<IAdminAtomContact>(
+          data as IJsonApiResource<IAdminAtomContact> | IAdminAtomContact,
+        ),
+      };
+    }
+
+    return {
+      success: false,
+      error: getApiError(
+        response,
+        t(AppLocales.Admin.Operations.Errors.RestoreAtomContact),
+      ),
+    };
+  }
+
+  async deleteAtomContact(
+    id: string,
+  ): Promise<{ success: boolean; error?: string }> {
+    const response = await OperationsService.deleteAtomContact(id);
+    const { status } = response.data || {};
+
+    if (status?.success) {
+      return { success: true };
+    }
+
+    return {
+      success: false,
+      error: getApiError(
+        response,
+        t(AppLocales.Admin.Operations.Errors.DeleteAtomContact),
       ),
     };
   }

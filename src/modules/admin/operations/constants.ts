@@ -5,6 +5,8 @@ export const ADMIN_OPERATIONS_FILTERS = {
   SEARCH: "search",
   STATUS: "status",
   SOURCE: "source",
+  LINKED: "linked",
+  RSVP_STATUS: "rsvp_status",
   DISCARDED: "discarded",
 } as const;
 
@@ -100,4 +102,60 @@ export const ADMIN_CATEGORY_SORT_KEYS = {
   POSITION: ADMIN_CATEGORY_COLUMNS.POSITION,
   CREATED_AT: ADMIN_CATEGORY_COLUMNS.CREATED_AT,
   DISCARDED_AT: ADMIN_CATEGORY_COLUMNS.DISCARDED_AT,
+} as const;
+
+export const CONTACT_SOURCES = {
+  CALENDAR: "calendar",
+  TRANSCRIPT: "transcript",
+  MANUAL: "manual",
+} as const;
+
+export const CONTACT_RSVP_STATUSES = {
+  ACCEPTED: "accepted",
+  TENTATIVE: "tentative",
+  DECLINED: "declined",
+  NEEDS_ACTION: "needs_action",
+} as const;
+
+export const CONTACT_LINKED_FILTERS = {
+  LINKED: "true",
+  UNLINKED: "false",
+} as const;
+
+export const ADMIN_CONTACT_COLUMNS = {
+  CONTACT: "contact",
+  OWNER: "owner",
+  LINKED_USER: "linked_user",
+  ATOMS_COUNT: "atoms_count",
+  LAST_MET_AT: "last_met_at",
+  CREATED_AT: "created_at",
+  DISCARDED_AT: "discarded_at",
+  ACTIONS: "actions",
+} as const;
+
+export const ADMIN_CONTACT_SORT_KEYS = {
+  EMAIL: "email",
+  DISPLAY_NAME: "display_name",
+  LAST_MET_AT: ADMIN_CONTACT_COLUMNS.LAST_MET_AT,
+  CREATED_AT: ADMIN_CONTACT_COLUMNS.CREATED_AT,
+  DISCARDED_AT: ADMIN_CONTACT_COLUMNS.DISCARDED_AT,
+} as const;
+
+export const ADMIN_ATOM_CONTACT_COLUMNS = {
+  ATOM: "atom",
+  CONTACT: "contact",
+  SOURCE: "source",
+  RSVP_STATUS: "rsvp_status",
+  SPEAKER_LABEL: "speaker_label",
+  CREATED_AT: "created_at",
+  DISCARDED_AT: "discarded_at",
+  ACTIONS: "actions",
+} as const;
+
+export const ADMIN_ATOM_CONTACT_SORT_KEYS = {
+  SOURCE: ADMIN_ATOM_CONTACT_COLUMNS.SOURCE,
+  RSVP_STATUS: ADMIN_ATOM_CONTACT_COLUMNS.RSVP_STATUS,
+  SPEAKER_LABEL: ADMIN_ATOM_CONTACT_COLUMNS.SPEAKER_LABEL,
+  CREATED_AT: ADMIN_ATOM_CONTACT_COLUMNS.CREATED_AT,
+  DISCARDED_AT: ADMIN_ATOM_CONTACT_COLUMNS.DISCARDED_AT,
 } as const;
