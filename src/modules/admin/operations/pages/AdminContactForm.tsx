@@ -27,13 +27,13 @@ export const AdminContactForm: React.FC<IAdminContactFormProps> = ({
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!email.trim()) return;
+    if (!email.trim() && !displayName.trim()) return;
 
     onSubmit({
       ...(mode === ADMIN_ACTIONS.CREATE && userId.trim()
         ? { user_id: userId.trim() }
         : {}),
-      email: email.trim().toLowerCase(),
+      email: email.trim().toLowerCase() || null,
       display_name: displayName.trim() || undefined,
       linked_user_id: linkedUserId.trim() || null,
     });
@@ -48,7 +48,7 @@ export const AdminContactForm: React.FC<IAdminContactFormProps> = ({
           value={email}
           placeholder={t(AppLocales.Admin.Operations.Contacts.EmailPlaceholder)}
           onChange={(e) => setEmail(e.target.value)}
-          required
+          required={!displayName.trim()}
         />
 
         <TextInput
@@ -58,6 +58,7 @@ export const AdminContactForm: React.FC<IAdminContactFormProps> = ({
             AppLocales.Admin.Operations.Contacts.DisplayNamePlaceholder,
           )}
           onChange={(e) => setDisplayName(e.target.value)}
+          required={!email.trim()}
         />
 
         {mode === ADMIN_ACTIONS.CREATE && (

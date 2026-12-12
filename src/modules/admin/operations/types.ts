@@ -142,7 +142,7 @@ export interface IAdminCategoryListParams extends IAdminBaseListParams {
 
 export interface IAdminContact {
   id: string;
-  email: string;
+  email: string | null;
   display_name: string | null;
   resolved_display_name: string;
   user_id: string;
@@ -152,6 +152,7 @@ export interface IAdminContact {
   linked_user_email: string | null;
   linked_user_name: string | null;
   linked: boolean;
+  has_voice_profile?: boolean;
   atoms_count: number;
   last_met_at: string | null;
   discarded_at: string | null;
@@ -161,7 +162,7 @@ export interface IAdminContact {
 
 export interface IAdminContactPayload {
   user_id?: string;
-  email: string;
+  email?: string | null;
   display_name?: string;
   linked_user_id?: string | null;
 }

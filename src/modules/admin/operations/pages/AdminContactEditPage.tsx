@@ -70,7 +70,9 @@ export const AdminContactEditPage: React.FC = () => {
       <PageHeader
         title={t(AppLocales.Admin.Operations.Contacts.EditModalTitle)}
         description={
-          contact?.email || t(AppLocales.Admin.Operations.Contacts.Description)
+          contact?.email ||
+          contact?.resolved_display_name ||
+          t(AppLocales.Admin.Operations.Contacts.Description)
         }
       />
       {error && !contact ? (

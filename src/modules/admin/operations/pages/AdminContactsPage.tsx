@@ -241,7 +241,7 @@ export const AdminContactsPage: React.FC<IAdminContactsPageProps> = ({
             {contact.resolved_display_name}
           </div>
           <div className="truncate text-caption text-base-content opacity-60">
-            {contact.email}
+            {contact.email || "-"}
           </div>
         </div>
       ),
