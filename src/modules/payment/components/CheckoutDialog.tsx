@@ -248,6 +248,7 @@ export const CheckoutDialog: React.FC<ICheckoutDialogProps> = ({
   const handleCheckout = async () => {
     const cleanCode = couponCode.trim().toUpperCase();
     let appliedCode: string | undefined;
+    let effectiveValidation = validationResult;
 
     // If a coupon code is entered, validate before proceeding
     if (cleanCode) {
@@ -268,6 +269,7 @@ export const CheckoutDialog: React.FC<ICheckoutDialogProps> = ({
 
         if (valResult.success && valResult.data) {
           setValidationResult(valResult.data);
+          effectiveValidation = valResult.data;
           setRemainingAttempts(3);
           cooldown.clear();
           appliedCode = valResult.data.coupon?.code || cleanCode;
@@ -278,11 +280,16 @@ export const CheckoutDialog: React.FC<ICheckoutDialogProps> = ({
       }
     }
 
+    const effectiveZeroDueToday =
+      product.free ||
+      Boolean(effectiveValidation?.valid && effectiveValidation.final_amount === 0);
+    const checkoutProvider =
+      effectiveZeroDueToday && product.recurring ? "stripe" : selectedProvider;
     setIsSubmitting(true);
     const result = await PaymentController.createCheckout(
       product.id,
       appliedCode,
-      selectedProvider,
+      checkoutProvider,
     );
     setIsSubmitting(false);
 
@@ -317,9 +324,13 @@ export const CheckoutDialog: React.FC<ICheckoutDialogProps> = ({
     toastError(result.error || t(AppLocales.Payment.Errors.CreateCheckout));
   };
 
-  const isFreeGrant =
+  const isZeroDueToday =
     product.free ||
-    (validationResult?.valid && validationResult.final_amount === 0);
+    Boolean(validationResult?.valid && validationResult.final_amount === 0);
+  const isDirectFreeGrant =
+    product.free ||
+    (!product.recurring &&
+      Boolean(validationResult?.valid && validationResult.final_amount === 0));
 
   const canPayStripe = Boolean(
     product.stripe_price_id || product.supported_providers?.includes("stripe"),
@@ -577,7 +588,7 @@ export const CheckoutDialog: React.FC<ICheckoutDialogProps> = ({
         </div>
 
         {/* Payment Method Selector (Stripe USD vs MMQR MMK) */}
-        {!isFreeGrant && canPayStripe && canPayMmpay && (
+        {!isZeroDueToday && canPayStripe && canPayMmpay && (
           <div className="space-y-2">
             <label className="text-body-s font-semibold text-base-content block">
               Payment Method
@@ -664,10 +675,10 @@ export const CheckoutDialog: React.FC<ICheckoutDialogProps> = ({
             <div className="text-right">
               <span
                 className={`text-2xl font-extrabold ${
-                  isFreeGrant ? "text-success" : "text-primary"
+                  isZeroDueToday ? "text-success" : "text-primary"
                 }`}
               >
-                {isFreeGrant
+                {isZeroDueToday
                   ? `${t(AppLocales.Payment.CheckoutDialog.Free)} (${formatMoney(0, validationResult?.currency || product.currency)})`
                   : finalPriceDisplay}
               </span>
@@ -695,7 +706,7 @@ export const CheckoutDialog: React.FC<ICheckoutDialogProps> = ({
           >
             {isSubmitting
               ? t(AppLocales.Payment.CheckoutDialog.Processing)
-              : isFreeGrant
+              : isDirectFreeGrant
               ? t(AppLocales.Payment.CheckoutDialog.ClaimFree)
               : t(AppLocales.Payment.CheckoutDialog.Proceed)}
           </Button>
