@@ -24,6 +24,11 @@ import { Dropdown, DropdownSizes } from "../form/Dropdown";
 import { ButtonTypes, ButtonVariants, ComponentSizes } from "../../constants";
 import { cn } from "../../helpers";
 import { getUtcNowIso } from "../../../helpers/date.helper";
+import {
+  isIntermediateAiChatEvent,
+  isViewedInActiveAiRoom,
+} from "../../../helpers/socket.helpers";
+import { AiController } from "../../../modules/ai";
 import { DateTime } from "./DateTime";
 import type { IApiPagination } from "../../../models";
 import { AnalyticsService } from "../../../services";
@@ -167,9 +172,16 @@ export const NotificationCenter: React.FC<INotificationCenterProps> = ({
       const notificationId = envelope.id;
       const title = envelope.title || msg.message;
 
+      if (isIntermediateAiChatEvent(envelope)) return;
+
       if (notificationId && title) {
         const metadata: INotificationMetadata =
           (envelope.data as INotificationMetadata) || {};
+        const viewedInPlace = isViewedInActiveAiRoom(envelope, {
+          isViewingAiChat: AiController.isActive(),
+          activeRoomId: AiController.getCurrentRoomId(),
+        });
+        const nowIso = viewedInPlace ? getUtcNowIso() : null;
         const newNotification: IUserNotification = {
           id: notificationId,
           title: title,
@@ -183,8 +195,8 @@ export const NotificationCenter: React.FC<INotificationCenterProps> = ({
           operation_id: envelope.operation_id ?? null,
           operation_type: envelope.operation_type ?? null,
           operation_status: envelope.operation_status ?? null,
-          read: false,
-          read_at: null,
+          read: viewedInPlace,
+          read_at: nowIso,
           notification_id: envelope.notification_id ?? null,
           created_at: envelope.created_at || getUtcNowIso(),
         };
@@ -195,7 +207,8 @@ export const NotificationCenter: React.FC<INotificationCenterProps> = ({
             notification.id === newNotification.id ||
             (operationId && notification.operation_id === operationId),
         );
-        if (!existing) setUnreadCount((prev) => prev + 1);
+        if (!existing && !viewedInPlace) setUnreadCount((prev) => prev + 1);
+        if (viewedInPlace) void NotificationController.markAsRead(notificationId);
 
         setNotifications((prev) => {
           const existingIndex = prev.findIndex(

@@ -43,6 +43,12 @@ class SettingsService {
       AppRoutes.withId(AppRoutes.server.protected.admin.SETTING_RESET, id),
     );
   }
+
+  syncSettings(): Promise<
+    IApiResponse<IApiEnvelope<IJsonApiResource<IAdminSetting>[]>>
+  > {
+    return api.post(AppRoutes.server.protected.admin.SETTING_SYNC);
+  }
 }
 
 export default new SettingsService();

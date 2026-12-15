@@ -327,6 +327,7 @@ class AppRoutes {
         SETTINGS: AppRoutes.adminApi("/settings"), // GET
         SETTING_DETAIL: AppRoutes.adminApi("/settings/:id"), // GET, PUT
         SETTING_RESET: AppRoutes.adminApi("/settings/:id/reset"), // POST
+        SETTING_SYNC: AppRoutes.adminApi("/settings/sync"), // POST
         ASSETS: AppRoutes.adminApi("/assets"), // GET
         ASSET_DETAIL: AppRoutes.adminApi("/assets/:id"), // GET, PUT, DELETE
         ASSET_UPLOAD: AppRoutes.adminApi("/assets/upload"), // POST

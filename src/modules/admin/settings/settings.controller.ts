@@ -80,6 +80,45 @@ class SettingsController {
           error: getApiError(response, "Failed to reset setting"),
         };
   }
+
+  async syncSettings() {
+    const response = await SettingsService.syncSettings();
+    const meta = response.data?.meta as
+      | {
+          synced_count?: number;
+          categories?: string[];
+          integrations?: IAdminSettingIntegrationStatus[];
+        }
+      | undefined;
+
+    if (response.data?.status?.success) {
+      const rawList = Array.isArray(response.data?.data)
+        ? response.data.data
+        : [];
+      const settings = rawList.map((record) =>
+        parseRecord<IAdminSetting>(record),
+      );
+      return {
+        success: true as const,
+        settings,
+        categories: meta?.categories ?? [],
+        integrations: meta?.integrations ?? [],
+        syncedCount:
+          typeof meta?.synced_count === "number"
+            ? meta.synced_count
+            : settings.length,
+      };
+    }
+
+    return {
+      success: false as const,
+      settings: [] as IAdminSetting[],
+      categories: [] as string[],
+      integrations: [] as IAdminSettingIntegrationStatus[],
+      syncedCount: 0,
+      error: getApiError(response, "Failed to sync default settings"),
+    };
+  }
 }
 
 export default new SettingsController();
