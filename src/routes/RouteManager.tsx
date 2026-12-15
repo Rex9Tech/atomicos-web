@@ -27,6 +27,7 @@ import {
 } from "../modules/auth";
 import {
   PaymentCancelPage,
+  PaymentMobileReturnPage,
   PaymentSuccessPage,
 } from "../modules/payment/pages";
 import {
@@ -152,6 +153,10 @@ const router = createBrowserRouter(
         <Route
           path={AppRoutes.client.public.SHARED_ATOM}
           element={<SharedAtomPage />}
+        />
+        <Route
+          path={AppRoutes.client.public.PAYMENT_MOBILE_RETURN}
+          element={<PaymentMobileReturnPage />}
         />
 
         {/* Public Auth Routes (Admin Sign-In) */}

@@ -4,7 +4,6 @@ import { useToast } from "../contexts/ToastContext";
 import { getSocketToast, SOCKET_MESSAGE_TYPES } from "../helpers/socket.helpers";
 import { getUtcNowIso } from "../helpers";
 import SocketService, { ISocketMessage } from "../services/socket.service";
-import { AiController } from "../modules/ai";
 import { NOTIFICATION_SOCKET_TYPES } from "../modules/notification";
 import { ToastTypes } from "../constants";
 
@@ -53,10 +52,7 @@ export const useSocket = () => {
         void refreshCurrentUser();
       }
 
-      const toast = getSocketToast(data, {
-        isViewingAiChat: AiController.isActive(),
-        activeRoomId: AiController.getCurrentRoomId(),
-      });
+      const toast = getSocketToast(data);
       if (!toast) {
         return;
       }

@@ -28,7 +28,6 @@ import {
   isIntermediateAiChatEvent,
   isViewedInActiveAiRoom,
 } from "../../../helpers/socket.helpers";
-import { AiController } from "../../../modules/ai";
 import { DateTime } from "./DateTime";
 import type { IApiPagination } from "../../../models";
 import { AnalyticsService } from "../../../services";
@@ -177,10 +176,7 @@ export const NotificationCenter: React.FC<INotificationCenterProps> = ({
       if (notificationId && title) {
         const metadata: INotificationMetadata =
           (envelope.data as INotificationMetadata) || {};
-        const viewedInPlace = isViewedInActiveAiRoom(envelope, {
-          isViewingAiChat: AiController.isActive(),
-          activeRoomId: AiController.getCurrentRoomId(),
-        });
+        const viewedInPlace = isViewedInActiveAiRoom(envelope);
         const nowIso = viewedInPlace ? getUtcNowIso() : null;
         const newNotification: IUserNotification = {
           id: notificationId,

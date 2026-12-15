@@ -16,6 +16,7 @@ import {
 } from "../../models";
 import { AppLocales, t } from "../../locales";
 import { AI_MESSAGE_STATUS, AI_SOCKET_EVENTS } from "./constants";
+import { setActiveAiRoomContext } from "../../helpers/aiRoomContext.helper";
 import { ASYNC_OPERATION_STATUSES } from "../notification";
 import { SpeechController } from "../speech";
 
@@ -35,8 +36,16 @@ class AiController {
   private currentRoomId: string | null = null;
   private active = false;
 
+  private syncRoomContext() {
+    setActiveAiRoomContext({
+      isViewingAiChat: this.active,
+      activeRoomId: this.currentRoomId,
+    });
+  }
+
   setRoomId(id: string) {
     this.currentRoomId = id;
+    this.syncRoomContext();
   }
 
   getCurrentRoomId(): string | null {
@@ -45,6 +54,7 @@ class AiController {
 
   setActive(active: boolean) {
     this.active = active;
+    this.syncRoomContext();
   }
 
   isActive(): boolean {
@@ -150,6 +160,7 @@ class AiController {
         roomRaw as IJsonApiResource<IRoom> | IRoom,
       );
       this.currentRoomId = parsedRoom.id;
+      this.syncRoomContext();
       return {
         success: true,
         room: parsedRoom,
@@ -186,6 +197,7 @@ class AiController {
         AI_PROCESSING_MESSAGE_STATUSES.includes(m.metadata?.status ?? ""),
       );
       this.currentRoomId = rId || null;
+      this.syncRoomContext();
       return {
         success: true,
         messages,
@@ -277,6 +289,7 @@ class AiController {
 
       if (resolvedRoomId) {
         this.currentRoomId = resolvedRoomId;
+        this.syncRoomContext();
       }
 
       if (parsedMessages.length > 0) {
@@ -360,6 +373,7 @@ class AiController {
     if (status?.success) {
       if (this.currentRoomId === roomId) {
         this.currentRoomId = null;
+        this.syncRoomContext();
       }
       return { success: true };
     }

@@ -111,6 +111,11 @@
     "success_desc": "Your payment has been processed and your features are active.",
     "cancel_title": "Payment Canceled",
     "cancel_desc": "Your payment was canceled. No charges were made.",
+    "mobile_return_success_title": "Payment Complete",
+    "mobile_return_success_desc": "Returning to {{appName}}. Tap below if the app does not open automatically.",
+    "mobile_return_cancel_title": "Payment Canceled",
+    "mobile_return_cancel_desc": "Checkout was canceled. Returning to {{appName}}, or tap below to go back.",
+    "mobile_return_cta": "Return to {{appName}}",
     "errors": {
       "unexpected": "An error occurred. Please try again.",
       "load_products": "Failed to fetch products",

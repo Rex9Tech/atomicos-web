@@ -2295,6 +2295,11 @@ export const AppLocales = {
     SuccessDesc: "payment.success_desc",
     CancelTitle: "payment.cancel_title",
     CancelDesc: "payment.cancel_desc",
+    MobileReturnSuccessTitle: "payment.mobile_return_success_title",
+    MobileReturnSuccessDesc: "payment.mobile_return_success_desc",
+    MobileReturnCancelTitle: "payment.mobile_return_cancel_title",
+    MobileReturnCancelDesc: "payment.mobile_return_cancel_desc",
+    MobileReturnCta: "payment.mobile_return_cta",
     Errors: {
       Unexpected: "payment.errors.unexpected",
       LoadProducts: "payment.errors.load_products",

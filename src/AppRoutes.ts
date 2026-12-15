@@ -30,6 +30,7 @@ class AppRoutes {
       PRIVACY_POLICY: "/privacy",
       TERMS_AND_CONDITIONS: "/terms",
       SHARED_ATOM: "/shared/:token",
+      PAYMENT_MOBILE_RETURN: "/payment/mobile-return",
       ROOT: "/",
     },
 

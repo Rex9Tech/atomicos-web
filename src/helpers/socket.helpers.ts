@@ -1,5 +1,9 @@
 import { ToastTypes, type TToastTypes } from "../design";
 import {
+  getActiveAiRoomContext,
+  type IAiRoomContext,
+} from "./aiRoomContext.helper";
+import {
   ASYNC_OPERATION_STATUSES,
   ASYNC_OPERATION_TYPES,
   NOTIFICATION_SOCKET_TYPES,
@@ -23,10 +27,7 @@ export type ISocketMessage = {
   channel?: string;
 };
 
-export interface ISocketToastContext {
-  isViewingAiChat?: boolean;
-  activeRoomId?: string | null;
-}
+export type ISocketToastContext = IAiRoomContext;
 
 export const SOCKET_MESSAGE_TYPES = {
   NOTIFICATION: "notification",
@@ -122,9 +123,9 @@ export function isIntermediateAiChatEvent(data: ISocketMessage): boolean {
 
 export function isViewedInActiveAiRoom(
   data: ISocketMessage,
-  context?: ISocketToastContext,
+  context: ISocketToastContext = getActiveAiRoomContext(),
 ): boolean {
-  if (!context?.isViewingAiChat) {
+  if (!context.isViewingAiChat) {
     return false;
   }
 
