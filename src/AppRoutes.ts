@@ -191,6 +191,10 @@ class AppRoutes {
 
       // Media
       UPLOAD_ASSET: AppRoutes.api("/assets/upload"), // POST
+      UPLOAD_ASSET_INIT: AppRoutes.api("/assets/uploads/init"), // POST
+      UPLOAD_ASSET_PARTS: AppRoutes.api("/assets/uploads/:id/parts"), // POST
+      UPLOAD_ASSET_COMPLETE: AppRoutes.api("/assets/uploads/:id/complete"), // POST
+      UPLOAD_ASSET_ABORT: AppRoutes.api("/assets/uploads/:id"), // DELETE
       ASSET_PLAYBACK: AppRoutes.api("/assets/:id/playback"), // GET
 
       // Accesses
@@ -332,6 +336,14 @@ class AppRoutes {
         ASSETS: AppRoutes.adminApi("/assets"), // GET
         ASSET_DETAIL: AppRoutes.adminApi("/assets/:id"), // GET, PUT, DELETE
         ASSET_UPLOAD: AppRoutes.adminApi("/assets/upload"), // POST
+        ASSET_UPLOAD_INIT: AppRoutes.adminApi("/assets/uploads/init"), // POST
+        ASSET_UPLOAD_PARTS: AppRoutes.adminApi(
+          "/assets/uploads/:id/parts",
+        ), // POST
+        ASSET_UPLOAD_COMPLETE: AppRoutes.adminApi(
+          "/assets/uploads/:id/complete",
+        ), // POST
+        ASSET_UPLOAD_ABORT: AppRoutes.adminApi("/assets/uploads/:id"), // DELETE
         ASSET_DISCARD: AppRoutes.adminApi("/assets/:id/discard"), // POST
         ASSET_UNDISCARD: AppRoutes.adminApi("/assets/:id/undiscard"), // POST
         ASSET_COMPRESS: AppRoutes.adminApi("/assets/:id/compress"), // POST
