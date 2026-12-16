@@ -39,6 +39,10 @@ interface IPulseItem {
   speed: number;
   reverse: boolean;
   color: string;
+  delay: number;
+  oneShot: boolean;
+  hopsLeft: number;
+  tailLength: number;
 }
 
 interface IBoltItem {
@@ -96,7 +100,11 @@ function createDeterministicRng(seedInit: number): () => number {
   };
 }
 
-function buildGraph(): { nodes: INodeItem[]; edges: IEdgeItem[] } {
+function buildGraph(): {
+  nodes: INodeItem[];
+  edges: IEdgeItem[];
+  adjacency: number[][];
+} {
   const rand = createDeterministicRng(20261207);
   const nodes: INodeItem[] = [];
   const edges: IEdgeItem[] = [];
@@ -181,10 +189,43 @@ function buildGraph(): { nodes: INodeItem[]; edges: IEdgeItem[] } {
     }
   }
 
-  return { nodes, edges };
+  const adjacency: number[][] = nodes.map(() => []);
+  edges.forEach((edge, idx) => {
+    adjacency[edge.a].push(idx);
+    adjacency[edge.b].push(idx);
+  });
+
+  return { nodes, edges, adjacency };
 }
 
 const NEURAL_GRAPH = buildGraph();
+
+function nodeClusterColor(nodeIdx: number): string {
+  const node = NEURAL_GRAPH.nodes[nodeIdx];
+  if (node && node.clusterIndex >= 0) {
+    return CLUSTERS[node.clusterIndex].color;
+  }
+  return "#22C55E";
+}
+
+function pickNextEdge(
+  arrivedNodeIdx: number,
+  currentEdgeIdx: number,
+): { edgeIdx: number; reverse: boolean } | null {
+  const incident = NEURAL_GRAPH.adjacency[arrivedNodeIdx];
+  if (!incident || incident.length === 0) return null;
+  const candidates =
+    incident.length > 1
+      ? incident.filter((idx) => idx !== currentEdgeIdx)
+      : incident;
+  const nextEdgeIdx = candidates[Math.floor(Math.random() * candidates.length)];
+  const edge = NEURAL_GRAPH.edges[nextEdgeIdx];
+  if (!edge) return null;
+  return {
+    edgeIdx: nextEdgeIdx,
+    reverse: edge.b === arrivedNodeIdx,
+  };
+}
 
 function drawJaggedBolt(
   ctx: CanvasRenderingContext2D,
@@ -323,21 +364,40 @@ export const NeuralCortexCanvas: React.FC<INeuralCortexCanvasProps> = ({
         color: spec.color,
         seed: pulseTrigger + Math.random(),
       });
-      const edges = NEURAL_GRAPH.edges;
-      for (let i = 0; i < edges.length; i++) {
-        const edge = edges[i];
-        if (edge.a === targetNodeIdx || edge.b === targetNodeIdx) {
-          s.pulses.push({
-            edgeIdx: i,
-            t: 0,
-            speed: 1.5,
-            reverse: edge.b === targetNodeIdx,
-            color: spec.color,
-          });
-        }
+      const incident = [...(NEURAL_GRAPH.adjacency[targetNodeIdx] ?? [])];
+      for (let i = incident.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [incident[i], incident[j]] = [incident[j], incident[i]];
       }
-      if (s.pulses.length > 42) {
-        s.pulses.splice(0, s.pulses.length - 42);
+
+      const edges = NEURAL_GRAPH.edges;
+      const count = Math.min(incident.length, 6 + Math.floor(Math.random() * 4));
+      for (let i = 0; i < count; i++) {
+        const edgeIdx = incident[i];
+        const edge = edges[edgeIdx];
+        if (!edge) continue;
+        s.pulses.push({
+          edgeIdx,
+          t: 0,
+          speed: 0.72 + Math.random() * 0.85,
+          reverse: edge.b === targetNodeIdx,
+          color: spec.color,
+          delay: 0.04 + Math.random() * 0.55,
+          oneShot: true,
+          hopsLeft: Math.random() < 0.4 ? 1 : 0,
+          tailLength: 0.1 + Math.random() * 0.08,
+        });
+      }
+
+      const maxOneShotPulses = 18;
+      let oneShotCount = s.pulses.reduce((acc, p) => acc + (p.oneShot ? 1 : 0), 0);
+      for (let i = 0; i < s.pulses.length && oneShotCount > maxOneShotPulses; ) {
+        if (s.pulses[i].oneShot) {
+          s.pulses.splice(i, 1);
+          oneShotCount -= 1;
+        } else {
+          i += 1;
+        }
       }
     }
 
@@ -355,19 +415,18 @@ export const NeuralCortexCanvas: React.FC<INeuralCortexCanvasProps> = ({
     const edges = NEURAL_GRAPH.edges;
     if (edges.length === 0 || stateRef.current.pulses.length > 0) return;
     const rand = createDeterministicRng(77);
-    for (let i = 0; i < 18; i++) {
+    for (let i = 0; i < 16; i++) {
       const edgeIdx = Math.floor(rand() * edges.length);
-      const node = NEURAL_GRAPH.nodes[edges[edgeIdx].b];
-      const color =
-        node && node.clusterIndex >= 0
-          ? CLUSTERS[node.clusterIndex].color
-          : "#22C55E";
       stateRef.current.pulses.push({
         edgeIdx,
         t: rand(),
-        speed: 0.45 + rand() * 0.6,
+        speed: 0.36 + rand() * 0.54,
         reverse: rand() > 0.5,
-        color,
+        color: nodeClusterColor(edges[edgeIdx].b),
+        delay: rand() * 0.35,
+        oneShot: false,
+        hopsLeft: 0,
+        tailLength: 0.09 + rand() * 0.07,
       });
     }
   }, []);
@@ -435,11 +494,55 @@ export const NeuralCortexCanvas: React.FC<INeuralCortexCanvasProps> = ({
           s.rotY += dt * 0.28;
         }
         if (s.flow) {
-          for (const pulse of s.pulses) {
+          const edges = NEURAL_GRAPH.edges;
+          for (let i = s.pulses.length - 1; i >= 0; i--) {
+            const pulse = s.pulses[i];
+            if (pulse.delay > 0) {
+              pulse.delay -= dt;
+              continue;
+            }
+
             pulse.t += dt * pulse.speed;
-            if (pulse.t >= 1) {
-              pulse.t -= 1;
-              pulse.reverse = !pulse.reverse;
+            if (pulse.t < 1) continue;
+
+            const currentEdge = edges[pulse.edgeIdx];
+            if (!currentEdge) {
+              s.pulses.splice(i, 1);
+              continue;
+            }
+
+            const arrivedNodeIdx = pulse.reverse ? currentEdge.a : currentEdge.b;
+
+            if (pulse.oneShot) {
+              if (pulse.hopsLeft > 0) {
+                const next = pickNextEdge(arrivedNodeIdx, pulse.edgeIdx);
+                if (next) {
+                  pulse.edgeIdx = next.edgeIdx;
+                  pulse.reverse = next.reverse;
+                  pulse.t = 0;
+                  pulse.hopsLeft -= 1;
+                  pulse.delay = 0.04 + Math.random() * 0.16;
+                  pulse.speed = 0.65 + Math.random() * 0.65;
+                  continue;
+                }
+              }
+              s.pulses.splice(i, 1);
+            } else {
+              const next = pickNextEdge(arrivedNodeIdx, pulse.edgeIdx);
+              if (!next) {
+                pulse.t = 0;
+                pulse.reverse = !pulse.reverse;
+                pulse.delay = 0.08 + Math.random() * 0.55;
+                continue;
+              }
+              const nextEdge = edges[next.edgeIdx];
+              const destNodeIdx = next.reverse ? nextEdge.a : nextEdge.b;
+              pulse.edgeIdx = next.edgeIdx;
+              pulse.reverse = next.reverse;
+              pulse.t = 0;
+              pulse.delay = 0.08 + Math.random() * 0.55;
+              pulse.speed = 0.36 + Math.random() * 0.56;
+              pulse.color = nodeClusterColor(destNodeIdx);
             }
           }
 
@@ -560,33 +663,44 @@ export const NeuralCortexCanvas: React.FC<INeuralCortexCanvasProps> = ({
       if (s.flow) {
         ctx.save();
         for (const pulse of s.pulses) {
+          if (pulse.delay > 0) continue;
           const edge = edges[pulse.edgeIdx];
           if (!edge) continue;
           const pa = projected[edge.a];
           const pb = projected[edge.b];
-          const p = pulse.reverse ? 1 - pulse.t : pulse.t;
+          const clampedT = Math.min(1, Math.max(0, pulse.t));
+          const envelope = Math.sin(clampedT * Math.PI);
+          if (envelope <= 0.02) continue;
+
+          const p = pulse.reverse ? 1 - clampedT : clampedT;
           const x = pa.x + (pb.x - pa.x) * p;
           const y = pa.y + (pb.y - pa.y) * p;
           const tailP = pulse.reverse
-            ? Math.min(1, p + 0.16)
-            : Math.max(0, p - 0.16);
+            ? Math.min(1, p + pulse.tailLength)
+            : Math.max(0, p - pulse.tailLength);
           const tx = pa.x + (pb.x - pa.x) * tailP;
           const ty = pa.y + (pb.y - pa.y) * tailP;
 
+          const depthScale = Math.max(
+            0.6,
+            Math.min(1.3, (pa.scale + pb.scale) * 0.5),
+          );
+          const dotRadius = Math.max(1.3, 2.0 * depthScale);
+
           ctx.strokeStyle = pulse.color;
-          ctx.lineWidth = 1.8;
-          ctx.globalAlpha = 0.72;
+          ctx.lineWidth = 1.6 * depthScale;
+          ctx.globalAlpha = 0.72 * envelope;
           ctx.beginPath();
           ctx.moveTo(tx, ty);
           ctx.lineTo(x, y);
           ctx.stroke();
 
           ctx.fillStyle = "#F0FDF4";
-          ctx.globalAlpha = 0.95;
-          ctx.shadowBlur = 10;
+          ctx.globalAlpha = 0.95 * envelope;
+          ctx.shadowBlur = 10 * depthScale;
           ctx.shadowColor = pulse.color;
           ctx.beginPath();
-          ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+          ctx.arc(x, y, dotRadius, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.restore();
