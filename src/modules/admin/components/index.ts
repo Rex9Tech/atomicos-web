@@ -14,6 +14,8 @@ export type { IAdminKpiCardProps } from "./AdminKpiCard";
 export { AdminEmptyRecycleBinButton } from "./AdminEmptyRecycleBinButton";
 export type { IAdminEmptyRecycleBinButtonProps } from "./AdminEmptyRecycleBinButton";
 export { AdminBatchActionBar } from "./AdminBatchActionBar";
+export { VoiceSampleCard } from "./VoiceSampleCard";
+export type { IVoiceSampleCardProps } from "./VoiceSampleCard";
 export type {
   IAdminBatchAction,
   IAdminBatchActionBarProps,

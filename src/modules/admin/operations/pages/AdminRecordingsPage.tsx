@@ -313,18 +313,7 @@ export const AdminRecordingsPage: React.FC<IAdminRecordingsPageProps> = ({
       key: ADMIN_RECORDING_COLUMNS.ACTIONS,
       header: "",
       render: (rec) => {
-        const actions: IAdminTableAction[] = [
-          {
-            type: ADMIN_ACTIONS.INSPECT,
-            onClick: () =>
-              navigate(
-                AppRoutes.withId(
-                  AppRoutes.client.protected.admin.RECORDING_DETAIL,
-                  rec.id,
-                ),
-              ),
-          },
-        ];
+        const actions: IAdminTableAction[] = [];
 
         if (isActive && can(ADMIN_ACTIONS.UPDATE, ADMIN_RESOURCES.RECORDINGS)) {
           actions.push({

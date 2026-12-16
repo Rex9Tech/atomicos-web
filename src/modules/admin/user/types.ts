@@ -8,6 +8,8 @@ export interface IAdminUser extends IUser {
   locked?: boolean;
   avatar_asset_id?: string | null;
   avatar_url?: string;
+  has_voice_profile?: boolean;
+  voice_sample?: string | null;
 }
 
 export interface IAdminUserFormValues {

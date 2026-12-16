@@ -461,14 +461,6 @@ export const AdminProductForm: React.FC<IAdminProductFormProps> = ({
         </div>
 
         <Checkbox
-          checked={values.active}
-          onChange={(event) => updateValue("active", event.target.checked)}
-          containerClassName="min-h-10 md:self-end"
-        >
-          <span>{t(AppLocales.Admin.Products.Form.ActiveForPurchase)}</span>
-        </Checkbox>
-
-        <Checkbox
           checked={!!values.available_on_myanmyanpay}
           onChange={(event) =>
             updateValue("available_on_myanmyanpay", event.target.checked)

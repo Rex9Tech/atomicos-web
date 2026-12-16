@@ -12,7 +12,7 @@ import {
   Image,
   StatusBadge,
 } from "../../../../design";
-import { AdminState } from "../../components";
+import { AdminState, VoiceSampleCard } from "../../components";
 import { useAdminDetail } from "../../hooks/useAdminDetail";
 import { AppLocales, t } from "../../../../locales";
 import UserController from "../user.controller";
@@ -173,6 +173,12 @@ export const AdminUserDetailPage: React.FC = () => {
               )}
             </div>
           </DetailSection>
+          <VoiceSampleCard
+            hasVoiceProfile={Boolean(user.has_voice_profile)}
+            voiceSample={user.voice_sample}
+            source="user"
+            className="lg:col-span-3"
+          />
         </div>
       ) : null}
     </div>

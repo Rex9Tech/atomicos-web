@@ -507,6 +507,15 @@
         "metadata": "Metadata",
         "provider": "Provider"
       },
+      "voice_sample": {
+        "title": "Voice Sample",
+        "enrolled": "Voice Enrolled",
+        "not_enrolled": "Not Enrolled",
+        "source_linked_user": "Linked User Profile",
+        "source_contact": "Contact Enrollment",
+        "source_user": "Account Voiceprint",
+        "empty_desc": "No voice sample audio clip is stored yet for this profile."
+      },
       "actions": {
         "create": "Create",
         "edit": "Edit",
@@ -1047,7 +1056,6 @@
         "interval_monthly": "Monthly",
         "interval_yearly": "Yearly",
         "interval_one_time": "One-Time",
-        "active_for_purchase": "Active for Purchase",
         "thumbnail_label": "Product Thumbnail",
         "thumbnail_helper": "Assign an uploaded thumbnail asset to this product.",
         "choose_thumbnail": "Choose Thumbnail",
@@ -1904,6 +1912,8 @@
         "smart_notes": "Smart Notes",
         "summary_blocks": "Summary Blocks",
         "transcript_segments": "Transcript Segments",
+        "meeting_contacts": "Meeting Contacts",
+        "no_meeting_contacts": "No meeting contacts linked to this atom.",
         "table": {
           "title": "Atom",
           "owner": "Owner",
@@ -1970,7 +1980,11 @@
       "contacts": {
         "title": "Contacts",
         "recycle_title": "Discarded Contacts",
+        "detail_title": "Contact Details",
         "description": "Inspect and manage workspace contacts synced from calendars and meetings.",
+        "overview": "Contact Overview",
+        "meetings": "Linked Meetings",
+        "no_meetings": "No meetings linked to this contact yet.",
         "search_placeholder": "Search contacts by email, name, or owner...",
         "create_button": "New Contact",
         "create_modal_title": "Create Contact",
@@ -1996,7 +2010,11 @@
       "atom_contacts": {
         "title": "Meeting Contacts",
         "recycle_title": "Discarded Meeting Contacts",
+        "detail_title": "Meeting Contact Details",
         "description": "Manage contact associations, RSVP states, and speaker labels per atom.",
+        "overview": "Participant Link",
+        "linked_meeting": "Linked Meeting",
+        "linked_contact": "Linked Contact",
         "search_placeholder": "Search by atom title, contact email, or speaker...",
         "create_button": "Link Contact",
         "create_modal_title": "Link Contact to Atom",

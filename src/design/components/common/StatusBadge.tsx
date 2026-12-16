@@ -35,6 +35,7 @@ const STATUS_VARIANT_MAP: Record<string, BadgeVariant> = {
 
   // Danger / Error / Critical
   inactive: BadgeVariants.SECONDARY,
+  discarded: BadgeVariants.SECONDARY,
   revoked: BadgeVariants.ERROR,
   failed: BadgeVariants.ERROR,
   rejected: BadgeVariants.ERROR,

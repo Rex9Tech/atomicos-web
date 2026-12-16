@@ -378,18 +378,7 @@ export const AdminAtomsPage: React.FC<IAdminAtomsPageProps> = ({
       key: ADMIN_ATOM_COLUMNS.ACTIONS,
       header: "",
       render: (atom) => {
-        const actions: IAdminTableAction[] = [
-          {
-            type: ADMIN_ACTIONS.INSPECT,
-            onClick: () =>
-              navigate(
-                AppRoutes.withId(
-                  AppRoutes.client.protected.admin.ATOM_DETAIL,
-                  atom.id,
-                ),
-              ),
-          },
-        ];
+        const actions: IAdminTableAction[] = [];
 
         if (isActive && can(ADMIN_ACTIONS.UPDATE, ADMIN_RESOURCES.ATOMS)) {
           actions.push({

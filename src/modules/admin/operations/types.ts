@@ -38,6 +38,18 @@ export interface IAdminAtom {
   updated_at: string;
 }
 
+export interface IAdminAtomMeetingContact {
+  id: string;
+  contact_id: string;
+  display_name: string | null;
+  email: string | null;
+  source: string;
+  rsvp_status: string | null;
+  speaker_label: string | null;
+  linked: boolean;
+  has_voice_profile: boolean;
+}
+
 export interface IAdminAtomDetail extends IAdminAtom {
   note: string | null;
   summary_blocks: Record<string, unknown>[];
@@ -46,6 +58,7 @@ export interface IAdminAtomDetail extends IAdminAtom {
   entities: Record<string, unknown>[];
   metadata: Record<string, unknown>;
   assets: IAsset[];
+  atom_contacts?: IAdminAtomMeetingContact[];
 }
 
 export interface IAdminRecordingTranscript {
@@ -140,6 +153,18 @@ export interface IAdminCategoryListParams extends IAdminBaseListParams {
   discarded?: string;
 }
 
+export interface IAdminContactMeetingEntry {
+  id: string;
+  atom_id: string;
+  atom_title: string | null;
+  atom_source: string | null;
+  meeting_started_at: string | null;
+  source: string;
+  rsvp_status: string | null;
+  speaker_label: string | null;
+  created_at: string;
+}
+
 export interface IAdminContact {
   id: string;
   email: string | null;
@@ -155,6 +180,10 @@ export interface IAdminContact {
   has_voice_profile?: boolean;
   atoms_count: number;
   last_met_at: string | null;
+  metadata?: Record<string, unknown>;
+  voice_sample?: string | null;
+  voice_sample_source?: "linked_user" | "contact" | null;
+  atom_contacts?: IAdminContactMeetingEntry[];
   discarded_at: string | null;
   created_at: string;
   updated_at: string;
@@ -177,14 +206,22 @@ export interface IAdminAtomContact {
   id: string;
   atom_id: string;
   atom_title: string | null;
+  atom_source?: string | null;
+  atom_status?: string | null;
+  meeting_started_at?: string | null;
   contact_id: string;
   contact_email: string | null;
   contact_display_name: string | null;
+  contact_linked?: boolean;
+  contact_linked_user_email?: string | null;
   user_id: string | null;
   user_email: string | null;
   source: string;
   rsvp_status: string | null;
   speaker_label: string | null;
+  has_voice_profile?: boolean;
+  voice_sample?: string | null;
+  voice_sample_source?: "linked_user" | "contact" | null;
   discarded_at: string | null;
   created_at: string;
   updated_at: string;

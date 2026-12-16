@@ -229,6 +229,81 @@ export const AdminAtomDetailPage: React.FC = () => {
             </DetailGrid>
           </DetailSection>
 
+          <DetailSection
+            title={t(AppLocales.Admin.Operations.Atoms.MeetingContacts)}
+            icon={iconsLib.userGroup}
+          >
+            {atom.atom_contacts && atom.atom_contacts.length > 0 ? (
+              <div className="space-y-2.5">
+                {atom.atom_contacts.map((entry) => (
+                  <div
+                    key={entry.id}
+                    onClick={() =>
+                      navigate(
+                        AppRoutes.withId(
+                          AppRoutes.client.protected.admin.ATOM_CONTACT_DETAIL,
+                          entry.id,
+                        ),
+                      )
+                    }
+                    className="flex cursor-pointer flex-col gap-2 rounded-xl border border-base-300 bg-base-200/50 p-3.5 transition-colors hover:border-primary/40 sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <div className="min-w-0 space-y-1">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          navigate(
+                            AppRoutes.withId(
+                              AppRoutes.client.protected.admin.CONTACT_DETAIL,
+                              entry.contact_id,
+                            ),
+                          );
+                        }}
+                        className="block truncate text-left font-semibold text-base-content hover:text-primary hover:underline"
+                      >
+                        {entry.display_name || entry.email || entry.contact_id}
+                      </button>
+                      <div className="flex flex-wrap items-center gap-2 text-caption text-base-content/65">
+                        {entry.speaker_label && (
+                          <span className="font-mono text-primary">
+                            {entry.speaker_label}
+                          </span>
+                        )}
+                        {entry.email && <span>{entry.email}</span>}
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                      <Badge variant={BadgeVariants.DEFAULT} size={ComponentSizes.XS}>
+                        {entry.source}
+                      </Badge>
+                      {entry.rsvp_status && (
+                        <Badge variant={BadgeVariants.INFO} size={ComponentSizes.XS}>
+                          {entry.rsvp_status}
+                        </Badge>
+                      )}
+                      {entry.linked && (
+                        <Badge variant={BadgeVariants.SUCCESS} size={ComponentSizes.XS}>
+                          {t(AppLocales.Admin.Operations.Contacts.LinkedBadge)}
+                        </Badge>
+                      )}
+                      {entry.has_voice_profile && (
+                        <Badge variant={BadgeVariants.PRIMARY} size={ComponentSizes.XS}>
+                          {t(AppLocales.Admin.Common.VoiceSample.Enrolled)}
+                        </Badge>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-body-s text-base-content/60">
+                {t(AppLocales.Admin.Operations.Atoms.NoMeetingContacts)}
+              </p>
+            )}
+          </DetailSection>
+
           {(atom.keywords?.length > 0 || atom.entities?.length > 0) && (
             <DetailSection
               title={t(AppLocales.Admin.Operations.Atoms.KeywordsAndEntities)}

@@ -110,9 +110,11 @@ import {
   AdminCategoryCreatePage,
   AdminCategoryEditPage,
   AdminContactsPage,
+  AdminContactDetailPage,
   AdminContactCreatePage,
   AdminContactEditPage,
   AdminAtomContactsPage,
+  AdminAtomContactDetailPage,
   AdminAtomContactCreatePage,
   AdminAtomContactEditPage,
   AdminSettingsPage,
@@ -1101,6 +1103,19 @@ const router = createBrowserRouter(
               element={
                 <AdminRootRoute
                   action={ADMIN_ACTIONS.READ}
+                  resource={ADMIN_RESOURCES.CONTACTS}
+                />
+              }
+            >
+              <Route
+                path={AppRoutes.client.protected.admin.CONTACT_DETAIL}
+                element={<AdminContactDetailPage />}
+              />
+            </Route>
+            <Route
+              element={
+                <AdminRootRoute
+                  action={ADMIN_ACTIONS.READ}
                   resource={ADMIN_RESOURCES.ATOM_CONTACTS}
                 />
               }
@@ -1149,6 +1164,19 @@ const router = createBrowserRouter(
                 element={
                   <AdminAtomContactsPage view={ADMIN_VIEW_MODES.DISCARDED} />
                 }
+              />
+            </Route>
+            <Route
+              element={
+                <AdminRootRoute
+                  action={ADMIN_ACTIONS.READ}
+                  resource={ADMIN_RESOURCES.ATOM_CONTACTS}
+                />
+              }
+            >
+              <Route
+                path={AppRoutes.client.protected.admin.ATOM_CONTACT_DETAIL}
+                element={<AdminAtomContactDetailPage />}
               />
             </Route>
             <Route

@@ -507,6 +507,17 @@ export const AdminContactsPage: React.FC<IAdminContactsPageProps> = ({
             sortBy={sortBy}
             sortOrder={sortOrder}
             onSort={handleSort}
+            onRowClick={
+              isActive
+                ? (contact) =>
+                    navigate(
+                      AppRoutes.withId(
+                        AppRoutes.client.protected.admin.CONTACT_DETAIL,
+                        contact.id,
+                      ),
+                    )
+                : undefined
+            }
           />
           <AdminPagination
             pagination={pagination}
