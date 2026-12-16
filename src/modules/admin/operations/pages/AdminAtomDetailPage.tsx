@@ -265,6 +265,32 @@ export const AdminAtomDetailPage: React.FC = () => {
             </DetailSection>
           )}
 
+          {(() => {
+            const smartNotes = Array.isArray(atom.metadata?.smart_notes)
+              ? atom.metadata.smart_notes.filter(
+                  (entry): entry is string =>
+                    typeof entry === "string" && entry.trim().length > 0,
+                )
+              : [];
+            if (smartNotes.length === 0) return null;
+
+            return (
+              <DetailSection
+                title={t(AppLocales.Admin.Operations.Atoms.SmartNotes)}
+                icon={iconsLib.sparkles}
+              >
+                <ul className="space-y-1.5 rounded-md bg-base-200 p-4 text-body-s text-base-content">
+                  {smartNotes.map((entry, idx) => (
+                    <li key={`smart-note-${idx}`} className="flex items-start gap-2">
+                      <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" />
+                      <span>{entry}</span>
+                    </li>
+                  ))}
+                </ul>
+              </DetailSection>
+            );
+          })()}
+
           {atom.note && (
             <DetailSection
               title={t(AppLocales.Admin.Operations.Atoms.Note)}

@@ -1901,6 +1901,7 @@
         "meeting_ended": "Meeting Ended",
         "keywords_and_entities": "Keywords & Entities",
         "note": "Note Content",
+        "smart_notes": "Smart Notes",
         "summary_blocks": "Summary Blocks",
         "transcript_segments": "Transcript Segments",
         "table": {

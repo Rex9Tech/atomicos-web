@@ -1747,6 +1747,7 @@ export const AppLocales = {
         MeetingEnded: "admin.operations.atoms.meeting_ended",
         KeywordsAndEntities: "admin.operations.atoms.keywords_and_entities",
         Note: "admin.operations.atoms.note",
+        SmartNotes: "admin.operations.atoms.smart_notes",
         SummaryBlocks: "admin.operations.atoms.summary_blocks",
         TranscriptSegments: "admin.operations.atoms.transcript_segments",
         Table: {
