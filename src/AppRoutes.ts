@@ -192,7 +192,7 @@ class AppRoutes {
       IAM_ROLES: AppRoutes.api("/iam/roles/current"), // GET
 
       // Media
-      UPLOAD_ASSET: AppRoutes.api("/assets/upload"), // POST
+      UPLOAD_ASSET: AppRoutes.api("/assets/uploads"), // POST
       UPLOAD_ASSET_INIT: AppRoutes.api("/assets/uploads/init"), // POST
       UPLOAD_ASSET_PARTS: AppRoutes.api("/assets/uploads/:id/parts"), // POST
       UPLOAD_ASSET_COMPLETE: AppRoutes.api("/assets/uploads/:id/complete"), // POST
@@ -337,7 +337,7 @@ class AppRoutes {
         SETTING_SYNC: AppRoutes.adminApi("/settings/sync"), // POST
         ASSETS: AppRoutes.adminApi("/assets"), // GET
         ASSET_DETAIL: AppRoutes.adminApi("/assets/:id"), // GET, PUT, DELETE
-        ASSET_UPLOAD: AppRoutes.adminApi("/assets/upload"), // POST
+        ASSET_UPLOAD: AppRoutes.adminApi("/assets/uploads"), // POST
         ASSET_UPLOAD_INIT: AppRoutes.adminApi("/assets/uploads/init"), // POST
         ASSET_UPLOAD_PARTS: AppRoutes.adminApi(
           "/assets/uploads/:id/parts",
