@@ -99,7 +99,7 @@ export const AdminAtomDetailPage: React.FC = () => {
           atom ? (
             <StatusBadge
               status={atom.status}
-              label={atom.status.toUpperCase()}
+              label={(atom.status || "").toUpperCase()}
             />
           ) : undefined
         }
@@ -140,10 +140,14 @@ export const AdminAtomDetailPage: React.FC = () => {
               <DetailField
                 label={t(AppLocales.Admin.Operations.Atoms.RecordingStatus)}
                 value={
-                  <StatusBadge
-                    status={atom.recording_status}
-                    label={atom.recording_status.toUpperCase()}
-                  />
+                  atom.recording_status ? (
+                    <StatusBadge
+                      status={atom.recording_status}
+                      label={atom.recording_status.toUpperCase()}
+                    />
+                  ) : (
+                    "-"
+                  )
                 }
               />
               <DetailField
