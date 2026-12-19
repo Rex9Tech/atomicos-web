@@ -107,6 +107,9 @@ export const ADMIN_AI_FEATURE_OPTIONS = [
   { value: "translate", label: "Translate" },
   { value: "analyze", label: "Analyze" },
   { value: "transcribe", label: "Live Transcribe" },
+  { value: "diarize", label: "Diarize" },
+  { value: "ocr", label: "Document OCR" },
+  { value: "tts", label: "Text-to-Speech" },
 ] as const;
 
 export const ADMIN_AI_PROFILE_STATUS_OPTIONS = [
